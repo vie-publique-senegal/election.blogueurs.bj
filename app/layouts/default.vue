@@ -20,13 +20,13 @@
                 Accueil
               </NuxtLink>
               <NuxtLink
-                to="/elections-senegal"
+                to="/elections-benin/legislation"
                 class="text-sm font-medium text-gray-600 hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400 transition-colors"
               >
-                Élections Sénégal
+                Législation
               </NuxtLink>
               <NuxtLink
-                to="/elections-senegal/guide-electoral"
+                to="/elections-benin/guide-electoral"
                 class="text-sm font-medium text-gray-600 hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400 transition-colors"
               >
                 Guide Électoral
@@ -67,14 +67,14 @@
                 Accueil
               </NuxtLink>
               <NuxtLink
-                to="/elections-senegal"
+                to="/elections-benin"
                 class="text-sm font-medium text-gray-600 hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400 transition-colors px-2 py-1"
                 @click="isMobileMenuOpen = false"
               >
                 Élections Sénégal
               </NuxtLink>
               <NuxtLink
-                to="/elections-senegal/guide-electoral"
+                to="/elections-benin/guide-electoral"
                 class="text-sm font-medium text-gray-600 hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400 transition-colors px-2 py-1"
                 @click="isMobileMenuOpen = false"
               >

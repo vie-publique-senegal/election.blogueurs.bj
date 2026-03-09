@@ -1,13 +1,12 @@
 <template>
-  <UApp>
-    <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+  <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
       <!-- Header -->
       <header class="sticky top-0 z-50 border-b bg-white dark:bg-gray-950 dark:border-gray-800">
         <div class="container mx-auto px-4">
           <div class="flex h-16 items-center justify-between">
             <!-- Logo -->
             <NuxtLink to="/elections-benin" class="flex items-center gap-3 font-bold text-xl text-gray-900 dark:text-white hover:text-primary-600 transition-colors">
-              <UIcon name="i-heroicons-building-library" class="h-8 w-8 text-primary-600" />
+              <img src="/images/logo-abb.png" alt="Logo Association des Blogueurs du Bénin" class="h-10 w-auto" />
               <span class="hidden sm:inline">Élections Bénin</span>
             </NuxtLink>
 
@@ -104,7 +103,6 @@
         </div>
       </footer>
     </div>
-  </UApp>
 </template>
 
 <script setup lang="ts">

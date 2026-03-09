@@ -6,10 +6,17 @@ export default defineAppConfig({
       code: 'BJ',
     },
 
+    // Configuration des endpoints API
+    api: {
+      baseUrl: '/api/elections',
+    },
+
     // Configuration des liens
+    // Note: Les liens sont générés dynamiquement via useElectionRoutes()
+    // basé sur le nom du pays → /elections-benin, /elections-benin/dashboard, etc.
     links: {
-      home: '/elections-benin',
-      dashboard: '/elections/dashboard',
+      // Décommenter pour override les liens auto-générés si nécessaire
+      // home: '/elections-benin',
     },
 
     // Labels adaptés au contexte béninois
@@ -45,16 +52,27 @@ export default defineAppConfig({
       documents: 'Documents Officiels',
     },
 
-    // Features - Adaptées au contexte béninois
+    // Types d'élections actifs dans l'interface
+    // Mettre à false pour masquer un type partout (sélecteur, liste d'années, élection par défaut)
     features: {
-      showDiaspora: true,  // Béninois de l'extérieur
-      showLocalElections: true,  // Élections communales
-      showGuide: true,
-      showLegislation: true,
-      showStatistics: true,
-      showMaps: true,
-      showDocuments: true,
-      showNews: true,
+      showPresidential: true,
+      showLegislative: false,
+      showLocale: false,
+
+      // Masquer le sélecteur de type d'élection sur toutes les pages
+      // Utile quand un seul type est actif
+      hideTypeFilter: true,
+
+      // Masquer le sélecteur d'année sur toutes les pages de /elections-benin
+      hideYearFilter: true,
+    },
+
+    // Personnalisation du thème visuel du dashboard
+    // primaryColor : couleur hex qui remplace la couleur primaire de Nuxt UI sur tout
+    // le dashboard électoral (boutons, accents, icônes, textes colorés, etc.)
+    theme: {
+      // primaryColor: '#008751',
+      primaryColor: '#0e2c0d',
     },
 
     // Configuration UI spécifique au Bénin
@@ -83,21 +101,24 @@ export default defineAppConfig({
       allLanguages: 'Toutes les langues',
       noVideosAvailable: 'Aucune vidéo disponible actuellement.',
 
-      // Pagination
+      // Note de bas de page sur les sources officielles des données
+      officialSourcesNote: 'Toutes les informations sont issues de sources officielles : CENA, Cour Constitutionnelle du Bénin.',
+
+      // Nombre d'items par page
       itemsPerPage: {
         coalitions: 12,
         documents: 12,
         news: 3,
       },
 
-      // Cache
+      // Cache duration (en secondes)
       cache: {
-        config: 3600,
-        coalitions: 1800,
-        constituencies: 1800,
-        professions: 3600,
-        documents: 3600,
-        guide: 3600,
+        config: 3600, // 1h
+        coalitions: 1800, // 30min
+        constituencies: 1800, // 30min
+        professions: 3600, // 1h
+        documents: 3600, // 1h
+        guide: 3600, // 1h
       },
     },
 

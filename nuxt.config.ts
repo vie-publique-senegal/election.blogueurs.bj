@@ -7,9 +7,9 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
 
   extends: [
-    process.env.NODE_ENV === 'production'
-      ? 'github:vie-publique-senegal/vie-publique.sn/layers/vpsn-elections#chore/elections-layers',
-      '../vpsn/layers/vpsn-elections',
+    process.env.NODE_ENV === 'dev'
+    ? '../vpsn/layers/vpsn-elections'
+    : 'github:vie-publique-senegal/vie-publique.sn/layers/vpsn-elections#chore/elections-layers'
   ],
 
   app: {

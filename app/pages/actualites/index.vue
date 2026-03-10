@@ -1,125 +1,48 @@
-<script setup lang="ts">
-import { useNews } from '../../composables/news/useNews';
-
-const appConfig = useAppConfig();
-const countryName = appConfig.vpsnElections?.country?.name ?? 'Bénin';
-
-useSeoMeta({
-  title: `Actualités Électorales ${countryName}`,
-  description: `Suivez toute l'actualité électorale du ${countryName} : résultats, campagnes, CENA, Cour Constitutionnelle.`,
-});
-
-const {
-  articles,
-  loading,
-  error,
-  searchQuery,
-  selectedCategory,
-  currentPage,
-  totalPages,
-  totalItems,
-  paginatedNews,
-  setSearchQuery,
-  setSelectedCategory,
-} = useNews({ syncUrl: true });
-
-const formatNewsUrl = (article: { id: string; slug?: string; title?: string }) => {
-  const slug =
-    article.slug ||
-    (article.title
-      ? article.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
-      : 'actualite');
-  return `/actualites/${article.id}/${slug}`;
-};
-
-const formatDate = (date: string) =>
-  new Date(date).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
-</script>
-
 <template>
-  <div class="container mx-auto px-4 max-w-6xl py-8">
-    <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Actualités</h1>
-
-    <!-- Barre de recherche -->
-    <UInput
-      :model-value="searchQuery"
-      placeholder="Rechercher une actualité..."
-      icon="i-heroicons-magnifying-glass"
-      class="mb-6 w-full"
-      size="lg"
-      @update:model-value="setSearchQuery"
-    />
-
-    <!-- Skeleton chargement -->
-    <div v-if="loading" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <div v-for="n in 6" :key="n" class="animate-pulse">
-        <div class="aspect-[16/9] rounded-xl bg-gray-200 dark:bg-gray-700 mb-4"></div>
-        <div class="space-y-2">
-          <div class="h-4 w-24 rounded bg-gray-200 dark:bg-gray-700"></div>
-          <div class="h-5 w-full rounded bg-gray-200 dark:bg-gray-700"></div>
-          <div class="h-4 w-2/3 rounded bg-gray-200 dark:bg-gray-700"></div>
-        </div>
-      </div>
+  <div class="py-16 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl space-y-12">
+    <div class="flex flex-col items-center text-center space-y-3 max-w-3xl mx-auto">
+      <h2 class="text-xs font-black uppercase tracking-[0.3em] text-primary">Actualité</h2>
+      <h1 class="text-3xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tighter text-balance">
+        L'essentiel de l'<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">information</span> électorale
+      </h1>
+      <p class="text-base text-gray-500 font-medium leading-relaxed">Suivez en temps réel les développements majeurs du processus électoral au Bénin.</p>
     </div>
 
-    <!-- Erreur -->
-    <UAlert
-      v-else-if="error"
-      icon="i-heroicons-exclamation-triangle"
-      color="red"
-      title="Erreur de chargement"
-      description="Impossible de charger les actualités."
-    />
-
-    <!-- Vide -->
-    <div
-      v-else-if="!paginatedNews.length"
-      class="py-16 text-center text-gray-400"
-    >
-      <UIcon name="i-heroicons-newspaper" class="mx-auto mb-4 h-12 w-12" />
-      <p class="text-lg">Aucun article disponible</p>
+    <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div v-for="n in 6" :key="n" class="h-80 rounded-3xl bg-gray-100 dark:bg-gray-800 animate-pulse" />
     </div>
 
-    <!-- Grille d'articles -->
-    <div v-else>
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <NuxtLink
-          v-for="article in paginatedNews"
-          :key="article.id"
-          :to="formatNewsUrl(article)"
-          class="group overflow-hidden rounded-2xl border dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all"
-        >
-          <CmsImage
-            :src="article.cover_image"
-            :alt="article.title || 'Actualité'"
-            fallback="/default-image-2.gif"
-            class="h-48 w-full object-cover"
-            loading="lazy"
-          />
-          <div class="p-4 space-y-2">
-            <span
-              v-if="article.category?.name"
-              class="inline-block rounded-full bg-primary-50 dark:bg-primary-900/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400"
-            >
-              {{ article.category.name }}
-            </span>
-            <h2 class="line-clamp-2 font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 transition-colors">
-              {{ article.title }}
-            </h2>
-            <p class="text-xs text-gray-400">{{ formatDate(article.date_published) }}</p>
-          </div>
-        </NuxtLink>
-      </div>
+    <div v-else-if="articles.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <NewsCard
+        v-for="article in articles"
+        :key="article.id"
+        :article="article"
+      />
+    </div>
 
-      <!-- Pagination -->
-      <div v-if="totalPages > 1" class="mt-8 flex justify-center">
+    <div v-else class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-50 dark:bg-gray-900 rounded-3xl">Aucune actualité trouvée</div>
+
+    <div class="flex justify-center mt-12">
         <UPagination
+          v-if="totalPages > 1"
           v-model="currentPage"
-          :total="totalItems"
-          :show-edges="true"
-          :sibling-count="2"
+          :total="totalPages"
+          :page-count="1"
+          class="rounded-full shadow-lg"
         />
-      </div>
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import { useNews } from '~/composables/useNews';
+
+const { articles, loading, currentPage, totalPages } = useNews();
+
+useSeoMeta({
+  title: 'Actualités électorales — Élections Bénin 2026',
+  description: 'Suivez en temps réel l\'actualité de l\'élection présidentielle du Bénin 2026 : campagne, résultats, communiqués officiels.',
+  ogTitle: 'Actualités électorales — Élections Bénin 2026',
+  ogDescription: 'Toute l\'information sur l\'élection présidentielle béninoise de 2026.',
+});
+</script>

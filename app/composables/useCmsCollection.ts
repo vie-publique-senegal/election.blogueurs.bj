@@ -70,26 +70,14 @@ export const useCmsCollection = <T>(options: CmsCollectionOptions) => {
 
   // Appel API
   const { data, pending, error, refresh } = useFetch(url, {
-    query: computed(() => (unref(id) ? undefined : query.value)), // Pas de query params pour les détails
+    query: computed(() => (unref(id) ? undefined : query.value)),
     transform: (response: any) => {
-      // Transformation par défaut selon le type de collection
       let items: any[] = [];
       let paginationData = {};
 
       if (unref(id)) {
         // Pour les détails
-        items = [
-          response.document ||
-            response.nomination ||
-            response.media ||
-            response.commission ||
-            response.group ||
-            response.question ||
-            response.vote ||
-            response.deputy ||
-            response.item ||
-            response.data,
-        ];
+        items = [response.data || response.item || response];
         paginationData = {
           page: 1,
           limit: 1,
@@ -97,44 +85,13 @@ export const useCmsCollection = <T>(options: CmsCollectionOptions) => {
           totalPages: 1,
         };
       } else {
-        // Pour les collections - structure standardisée
-        items =
-          response.documents ||
-          response.news ||
-          response.nominations ||
-          response.medias ||
-          response.media ||
-          response.commissions ||
-          response.groups ||
-          response.office ||
-          response.questions ||
-          response.votes ||
-          response.deputies ||
-          response.items ||
-          response.data ||
-          [];
+        // Pour les collections
+        items = response.data || response.items || [];
         paginationData = response.pagination || {
           page: unref(page),
           limit: unref(limit),
-          total:
-            response.total ||
-            response.totalCount ||
-            response.totalCommissions ||
-            response.totalGroups ||
-            response.totalQuestions ||
-            response.totalVotes ||
-            response.totalDeputies ||
-            0,
-          totalPages: Math.ceil(
-            (response.total ||
-              response.totalCount ||
-              response.totalCommissions ||
-              response.totalGroups ||
-              response.totalQuestions ||
-              response.totalVotes ||
-              response.totalDeputies ||
-              0) / unref(limit),
-          ),
+          total: response.total || items.length,
+          totalPages: response.totalPages || Math.ceil((response.total || items.length) / unref(limit)),
         };
       }
 

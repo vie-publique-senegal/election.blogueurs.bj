@@ -6,14 +6,12 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
-  extends: [
-    process.env.NODE_ENV === 'dev'
-    ? '../vpsn/layers/vpsn-elections'
-    : 'github:vie-publique-senegal/vie-publique.sn/layers/vpsn-elections#chore/elections-layers'
-  ],
-
   app: {
     head: {
+      title: 'Guide Électoral Bénin',
+      meta: [
+        { name: 'description', content: 'Votre guide complet pour les élections au Bénin.' },
+      ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/images/logo-abb.png' },
         { rel: 'apple-touch-icon', href: '/images/logo-abb.png' },
@@ -31,10 +29,12 @@ export default defineNuxtConfig({
     '@nuxtjs/leaflet',
   ],
 
-  css: ['~/assets/css/app.css'],
+  css: ['~/assets/css/main.css'],
 
   colorMode: {
-    preference: 'light',
+    preference: 'system',
+    fallback: 'light',
+    classSuffix: '',
   },
 
   image: {
@@ -56,17 +56,12 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-  devProxy: process.env.CMS_API_URL
+    devProxy: process.env.CMS_API_URL
       ? {
           '/cms': {
             target: `${process.env.CMS_API_URL}/assets`,
             changeOrigin: true,
             rewrite: (path) => path.replace(/^\/cms/, ''),
-          },
-          '/docs': {
-            target: `${process.env.CMS_API_URL}/assets`,
-            changeOrigin: true,
-            rewrite: (path) => path.replace(/^\/docs/, ''),
           },
         }
       : {},
@@ -80,37 +75,14 @@ export default defineNuxtConfig({
 
   tailwindcss: {
     configPath: './tailwind.config.ts',
-    quiet: true,
-  },
-
-  vite: {
-    build: {
-      chunkSizeWarningLimit: 1000,
-    },
-    server: {
-      fs: {
-        strict: false,
-        allow: [process.cwd(), `${process.cwd()}/node_modules`],
-      },
-    },
+    viewer: true,
   },
 
   runtimeConfig: {
     cmsApiUrl: process.env.CMS_API_URL,
     cmsApiKey: process.env.CMS_API_KEY,
-  },
-
-  hooks: {
-    // Crée les routes /elections-benin/* en miroir des pages /elections-senegal/* du layer
-    'pages:extend'(pages) {
-      const electionPages = pages.filter(p => p.path.startsWith('/elections-senegal'));
-      for (const page of electionPages) {
-        pages.push({
-          ...page,
-          path: page.path.replace('/elections-senegal', '/elections-benin'),
-          name: (page.name || '').replace('elections-senegal', 'elections-benin') || undefined,
-        });
-      }
-    },
+    public: {
+      directusUrl: process.env.CMS_API_URL,
+    }
   },
 })

@@ -7,9 +7,16 @@ export const getCmsClient = () => {
   const config = useRuntimeConfig();
 
   if (!cmsClient) {
-    cmsClient = createDirectus(config.cmsApiUrl)
+    const url = config.cmsApiUrl || config.public.directusUrl;
+    const token = config.cmsApiKey;
+
+    if (!url) {
+      throw new Error("CMS API URL is not defined in runtime config");
+    }
+
+    cmsClient = createDirectus(url)
       .with(rest())
-      .with(staticToken(config.cmsApiKey));
+      .with(staticToken(token));
   }
 
   return cmsClient;

@@ -16,14 +16,6 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/png', href: '/images/logo-abb.png' },
         { rel: 'apple-touch-icon', href: '/images/logo-abb.png' },
       ],
-      script: [
-        {
-          src: `${process.env.NUXT_PUBLIC_UMAMI_URL}/script.js`,
-          async: true,
-          defer: true,
-          'data-website-id': 'f6317adf-58f0-428f-9686-70ce4e744b27',
-        },
-      ],
     },
   },
 
@@ -91,6 +83,7 @@ export default defineNuxtConfig({
     cmsApiKey: process.env.CMS_API_KEY,
     public: {
       directusUrl: process.env.CMS_API_URL,
+      umamiUrl: process.env.NUXT_PUBLIC_UMAMI_URL,
     }
   },
 })

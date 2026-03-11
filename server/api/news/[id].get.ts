@@ -47,9 +47,8 @@ export default defineEventHandler(async (event) => {
     };
   } catch (error: any) {
     if (error.statusCode) throw error;
-    throw createError({
-      statusCode: error.errors?.[0]?.extensions?.code || 500,
-      message: error.errors?.[0]?.message || "Impossible de récupérer l'actualité",
-    });
+    throw createError(
+      safeErrorMessage(error, "Impossible de récupérer l'actualité")
+    );
   }
 });

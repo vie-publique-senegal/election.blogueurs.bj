@@ -61,10 +61,9 @@ export default cachedHandler(
         data: candidatesData,
       };
     } catch (error: any) {
-      throw createError({
-        statusCode: error.errors?.[0]?.extensions?.code || 500,
-        message: error.errors?.[0]?.message || "Une erreur est survenue lors de la récupération des candidats",
-      });
+      throw createError(
+        safeErrorMessage(error, "Une erreur est survenue lors de la récupération des candidats")
+      );
     }
   },
   {

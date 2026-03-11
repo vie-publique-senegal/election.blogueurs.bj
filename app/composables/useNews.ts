@@ -5,6 +5,8 @@ export interface NewsArticle {
   date_published: string;
   cover_image?: string;
   description?: string;
+  tags?: string[];
+  featured?: boolean;
   category?: {
     name: string;
     slug?: string;
@@ -19,8 +21,8 @@ export interface NewsOptions {
 export const useNews = (options: NewsOptions = {}) => {
   const state = useCollectionState({
     defaultSort: '-date_published',
-    defaultItemsPerPage: options.limit || 9,
-    syncUrl: !options.id, // Only sync URL if not fetching a specific ID
+    defaultItemsPerPage: options.limit || 12,
+    syncUrl: !options.id,
   });
 
   const collection = useCmsCollection<NewsArticle>({
@@ -40,6 +42,13 @@ export const useNews = (options: NewsOptions = {}) => {
     refresh: collection.refresh,
     currentPage: state.currentPage,
     totalPages: computed(() => collection.pagination.value?.totalPages || 1),
+    totalItems: computed(() => (collection.pagination.value as any)?.total || 0),
     setCurrentPage: state.setCurrentPage,
+    searchQuery: state.searchQuery,
+    setSearchQuery: state.setSearchQuery,
+    sortBy: state.sortBy,
+    setSortBy: state.setSortBy,
+    hasActiveFilters: state.hasActiveFilters,
+    resetFilters: state.resetFilters,
   };
 };

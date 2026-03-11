@@ -29,15 +29,16 @@
             size="xl"
             color="white"
             variant="solid"
-            to="/elections"
+            to="/candidats"
             class="rounded-full px-8 py-3 font-bold text-primary hover:text-primary shadow-xl"
           >
-            Découvrir les élections
+            Voir les candidats
           </UButton>
           <!-- Bouton Actualités : toujours lisible en light comme dark -->
           <UButton
             size="xl"
             variant="outline"
+            color="white"
             to="/actualites"
             class="hidden text-white border-white hover:bg-white hover:text-primary sm:flex sm:items-center transition-all duration-200 rounded-full px-8"
           >

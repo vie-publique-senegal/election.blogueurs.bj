@@ -1,5 +1,5 @@
 <template>
-  <UCard class="card-elevated group overflow-hidden transition-all duration-300 dark:bg-gray-800/90 border-none">
+  <div class="card-elevated group overflow-hidden rounded-3xl bg-white shadow-sm transition-all duration-300 dark:bg-gray-800/90">
     <div class="flex flex-col">
       <!-- Combined Photo Container -->
       <div class="relative h-72 w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
@@ -92,7 +92,7 @@
         </UButton>
       </div>
     </div>
-  </UCard>
+  </div>
 </template>
 
 <script setup lang="ts">

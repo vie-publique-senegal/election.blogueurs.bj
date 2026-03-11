@@ -52,15 +52,16 @@ export default defineEventHandler(async (event) => {
     // Définir les headers de cache pour optimiser les performances
     setHeaders(event, {
       'Content-Type': contentType,
-      'Cache-Control': 'public, max-age=31536000, immutable', // Cache pendant 1 an
-      'X-Proxied-From': new URL(targetUrl).hostname,
+      'Cache-Control': 'public, max-age=31536000, immutable',
       'X-Content-Type-Options': 'nosniff'
     })
 
     // Retourner l'asset
     return response._data
   } catch (error) {
-    console.error('Erreur lors de la récupération de l\'asset CMS:', error)
+    if (process.dev) {
+      console.error('Erreur lors de la récupération de l\'asset CMS:', error)
+    }
 
     // En cas d'erreur, retourner une erreur 404
     throw createError({

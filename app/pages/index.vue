@@ -1,23 +1,17 @@
 <template>
-  <div class="space-y-16 pb-24">
+  <div class="space-y-10 pb-24">
     <!-- Hero Section -->
     <CandidateHero />
 
     <!-- Summary Section -->
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="relative overflow-hidden rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/10 dark:border-primary/20 p-5 sm:p-8 shadow-xl backdrop-blur-xl group">
-        <!-- Floating shapes -->
-        <div class="absolute -top-10 -right-10 h-24 w-24 bg-primary/10 rounded-full blur-3xl animate-pulse" />
-        <div class="absolute -bottom-10 -left-10 h-20 w-20 bg-accent/20 rounded-full blur-2xl animate-pulse" />
-
-        <div class="grid grid-cols-3 gap-4 divide-x divide-primary/10 relative z-10">
-          <div v-for="stat in stats" :key="stat.label" class="flex flex-col items-center text-center space-y-2 p-3 hover:scale-105 transition-transform duration-500">
-            <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-white dark:bg-gray-800 shadow-lg border border-gray-100 dark:border-gray-700">
-              <UIcon :name="stat.icon" class="h-4 w-4 text-primary" />
-            </div>
-            <div class="space-y-0.5">
-              <span class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tighter">{{ stat.value }}</span>
-              <p class="text-[9px] font-black uppercase tracking-[0.15em] text-primary leading-tight">{{ stat.label }}</p>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-4">
+      <div class="relative overflow-hidden rounded-lg bg-primary/5 dark:bg-primary/10 border border-primary/10 dark:border-primary/20 px-3 py-2 shadow-sm">
+        <div class="grid grid-cols-3 divide-x divide-primary/10">
+          <div v-for="stat in stats" :key="stat.label" class="flex items-center justify-center gap-2 px-2 py-1.5">
+            <UIcon :name="stat.icon" class="h-3.5 w-3.5 text-primary shrink-0" />
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-base sm:text-lg font-black text-gray-900 dark:text-white tracking-tighter leading-none">{{ stat.value }}</span>
+              <span class="text-[8px] font-bold uppercase tracking-wider text-primary/80 leading-none hidden sm:inline">{{ stat.label }}</span>
             </div>
           </div>
         </div>
@@ -25,20 +19,20 @@
     </div>
 
     <!-- Featured Tickets (Candidates) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-      <div class="flex flex-col items-center text-center space-y-3 max-w-3xl mx-auto">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col items-center text-center space-y-2 max-w-3xl mx-auto">
         <h2 class="text-xs font-black uppercase tracking-[0.3em] text-primary">Les Tickets Présidentiels</h2>
-        <h3 class="text-2xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tighter text-balance">
+        <h3 class="text-xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tighter text-balance">
           Découvrez les <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">binômes</span> en lice
         </h3>
         <p class="text-sm text-gray-500 font-medium leading-relaxed">Parcourez les profils des binômes de candidats pour l'élection présidentielle.</p>
       </div>
 
-      <div v-if="loadingCandidates" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-        <div v-for="n in 3" :key="n" class="h-[450px] rounded-3xl bg-gray-100 dark:bg-gray-800 animate-pulse" />
+      <div v-if="loadingCandidates" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div v-for="n in 3" :key="n" class="h-[400px] rounded-3xl bg-gray-100 dark:bg-gray-800 animate-pulse" />
       </div>
 
-      <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+      <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <CandidateCard
           v-for="ticket in featuredTickets"
           :key="ticket.list.id"
@@ -48,7 +42,7 @@
         />
       </div>
       
-      <div class="flex justify-center pt-8">
+      <div class="flex justify-center pt-4">
         <UButton
           size="xl"
           color="gray"
@@ -63,13 +57,13 @@
     </section>
 
     <!-- Map Placeholder Section -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
        <ElectionMapPlaceholder />
     </section>
 
     <!-- Actualités & Documents -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
         <!-- Actualités (Col 2/3) -->
         <div class="lg:col-span-2 space-y-10">
           <div class="flex items-end justify-between border-b pb-6 border-gray-100 dark:border-gray-800">
@@ -118,22 +112,48 @@
             </UButton>
           </div>
 
-          <div v-if="loadingDocs" class="space-y-6">
-            <div v-for="n in 3" :key="n" class="h-28 rounded-2xl bg-gray-100 dark:bg-gray-800 animate-pulse" />
+          <div v-if="loadingDocs" class="space-y-2">
+            <div v-for="n in 3" :key="n" class="flex gap-3 rounded-xl bg-white p-2.5 shadow-sm dark:bg-gray-800">
+              <div class="h-14 w-16 shrink-0 rounded-lg bg-gray-200 dark:bg-gray-700 animate-pulse" />
+              <div class="flex flex-1 flex-col justify-between py-0.5 space-y-2">
+                <div class="h-3.5 w-full bg-gray-200 dark:bg-gray-700 animate-pulse rounded" />
+                <div class="h-2.5 w-24 bg-gray-200 dark:bg-gray-700 animate-pulse rounded" />
+              </div>
+            </div>
           </div>
 
-          <div v-else class="space-y-6">
-            <DocumentCard
+          <div v-else class="space-y-2">
+            <NuxtLink
               v-for="doc in latestDocs.slice(0, 5)"
               :key="doc.id"
-              :document="doc"
-            />
+              :to="`/documents/${doc.slug}`"
+              class="group flex gap-3 rounded-xl bg-white p-2.5 shadow-sm ring-1 ring-gray-100 transition-all active:scale-[0.98] hover:shadow-md dark:bg-gray-800 dark:ring-gray-600"
+            >
+              <div class="h-14 w-16 shrink-0 overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-700">
+                <CmsImage
+                  v-if="doc.cover_image"
+                  :src="doc.cover_image"
+                  :alt="doc.title"
+                  class="h-full w-full object-cover"
+                  loading="lazy"
+                  sizes="100px"
+                />
+                <div v-else class="flex h-full w-full items-center justify-center">
+                  <UIcon name="i-heroicons-document-text" class="h-5 w-5 text-gray-300 dark:text-gray-600" />
+                </div>
+              </div>
+              <div class="flex min-w-0 flex-1 flex-col justify-between py-0.5">
+                <h4 class="line-clamp-2 text-xs font-semibold leading-snug text-gray-900 group-hover:text-primary dark:text-white">{{ doc.title }}</h4>
+                <time v-if="doc.publish_date" :datetime="doc.publish_date" class="text-[10px] text-gray-400 dark:text-gray-500">{{ formatDate(doc.publish_date) }}</time>
+              </div>
+              <UIcon name="i-heroicons-chevron-right" class="h-4 w-4 shrink-0 self-center text-gray-300 dark:text-gray-600" />
+            </NuxtLink>
           </div>
           
           <!-- CTA Panel -->
           <div class="p-8 rounded-3xl bg-gradient-to-br from-gray-900 to-black text-white shadow-2xl relative overflow-hidden group">
             <div class="absolute -top-12 -right-12 h-32 w-32 bg-primary/20 rounded-full blur-3xl" />
-            <h4 class="text-xl font-black tracking-tight leading-tight relative z-10 text-balance uppercase tracking-widest">Guide Électoral Complet (PDF)</h4>
+            <h4 class="text-xl font-black tracking-tight leading-tight relative z-10 text-balance uppercase">Guide Électoral Complet (PDF)</h4>
             <p class="text-xs font-medium text-gray-400 mt-4 leading-relaxed uppercase tracking-wider">Téléchargez le kit complet de l'électeur béninois pour 2026.</p>
             <UButton
               block
@@ -169,6 +189,15 @@ const featuredTickets = computed(() => {
   return presidentialTickets.value.slice(0, 3);
 });
 
+const formatDate = (dateString: string) => {
+  if (!dateString) return '';
+  return new Date(dateString).toLocaleDateString('fr-FR', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+};
+
 const stats = computed(() => [
   {
     label: 'Tickets candidats',
@@ -181,7 +210,7 @@ const stats = computed(() => [
     icon: 'i-heroicons-document-duplicate',
   },
   {
-    label: 'Actualités',
+    label: 'Articles',
     value: statsData.value?.news ? `${statsData.value.news}+` : '—',
     icon: 'i-heroicons-newspaper',
   },

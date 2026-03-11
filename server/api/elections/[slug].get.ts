@@ -13,9 +13,14 @@ export default cachedHandler(
       const results = await directus.request(
         readItems("elections", {
           filter: {
-            _or: [
-              { slug: { _eq: slug } },
-              { id: { _eq: Number(slug) || 0 } },
+            _and: [
+              {
+                _or: [
+                  { slug: { _eq: slug } },
+                  { id: { _eq: Number(slug) || 0 } },
+                ],
+              },
+              { status: { _neq: "archived" } },
             ],
           },
           fields: [
@@ -37,10 +42,9 @@ export default cachedHandler(
       return { data: election };
     } catch (error: any) {
       if (error.statusCode) throw error;
-      throw createError({
-        statusCode: error.errors?.[0]?.extensions?.code || 500,
-        message: error.errors?.[0]?.message || "Impossible de récupérer l'élection",
-      });
+      throw createError(
+        safeErrorMessage(error, "Impossible de récupérer l'élection")
+      );
     }
   },
   {

@@ -18,10 +18,9 @@ export default cachedHandler(
 
       return { data: elections };
     } catch (error: any) {
-      throw createError({
-        statusCode: error.errors?.[0]?.extensions?.code || 500,
-        message: error.errors?.[0]?.message || "Une erreur est survenue lors de la récupération des élections",
-      });
+      throw createError(
+        safeErrorMessage(error, "Une erreur est survenue lors de la récupération des élections")
+      );
     }
   },
   {

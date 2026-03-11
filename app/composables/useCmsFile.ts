@@ -24,7 +24,7 @@ export const useCmsFile = (filePath: string | null | undefined): string => {
   }
 
   // Sinon, c'est un ID du CMS, transformer en URL proxy SEO-friendly
-  return `/docs/${filePath}`;
+  return `/cms/${filePath}`;
 };
 
 /**

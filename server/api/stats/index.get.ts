@@ -54,7 +54,9 @@ export default cachedHandler(
         candidates: parseCount(candidatesResult),
       };
     } catch (error: any) {
-      console.error("[stats] erreur:", error?.errors ?? error?.message ?? error);
+      if (process.dev) {
+        console.error("[stats] erreur:", error?.errors ?? error?.message ?? error);
+      }
       return { news: 0, documents: 0, candidates: 0 };
     }
   },

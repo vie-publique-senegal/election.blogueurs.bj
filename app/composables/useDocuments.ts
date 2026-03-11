@@ -17,8 +17,8 @@ export interface DocOptions {
 export const useDocuments = (options: DocOptions = {}) => {
   const state = useCollectionState({
     defaultSort: '-publish_date',
-    defaultItemsPerPage: options.limit || 9,
-    syncUrl: !options.id, // Only sync URL if not fetching a specific ID
+    defaultItemsPerPage: options.limit || 12,
+    syncUrl: !options.id,
   });
 
   const collection = useCmsCollection<Doc>({
@@ -38,6 +38,13 @@ export const useDocuments = (options: DocOptions = {}) => {
     refresh: collection.refresh,
     currentPage: state.currentPage,
     totalPages: computed(() => collection.pagination.value?.totalPages || 1),
+    totalItems: computed(() => (collection.pagination.value as any)?.total || 0),
     setCurrentPage: state.setCurrentPage,
+    searchQuery: state.searchQuery,
+    setSearchQuery: state.setSearchQuery,
+    sortBy: state.sortBy,
+    setSortBy: state.setSortBy,
+    hasActiveFilters: state.hasActiveFilters,
+    resetFilters: state.resetFilters,
   };
 };

@@ -1,16 +1,17 @@
 <template>
-  <div class="card-elevated group overflow-hidden rounded-3xl bg-white shadow-sm transition-all duration-300 dark:bg-gray-800/90">
+  <div class="card-elevated overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-gray-800/90">
     <div class="flex flex-col">
       <!-- Combined Photo Container -->
-      <div class="relative h-72 w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
+      <NuxtLink :to="`/candidats/${list?.slug || list?.id}`" class="relative block h-52 w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
         <!-- President Photo (Left) -->
         <div class="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r-2 border-white dark:border-gray-800">
           <CmsImage
             v-if="president?.photo"
             :src="president.photo"
             :alt="`${president.first_name} ${president.last_name}`"
-            class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            class="h-full w-full object-cover object-top"
             sizes="300px"
+            loading="eager"
           />
           <div v-else class="flex h-full w-full items-center justify-center bg-gray-200 dark:bg-gray-600">
             <UIcon name="i-heroicons-user" class="h-16 w-16 text-gray-400" />
@@ -27,8 +28,9 @@
             v-if="vicePresident?.photo"
             :src="vicePresident.photo"
             :alt="`${vicePresident.first_name} ${vicePresident.last_name}`"
-            class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            class="h-full w-full object-cover object-top"
             sizes="300px"
+            loading="eager"
           />
           <div v-else class="flex h-full w-full items-center justify-center bg-gray-200 dark:bg-gray-600">
             <UIcon name="i-heroicons-user" class="h-16 w-16 text-gray-400" />
@@ -52,11 +54,11 @@
           />
           <span class="text-[11px] uppercase tracking-widest truncate">{{ list?.coalition?.name || list?.name }}</span>
         </div>
-      </div>
+      </NuxtLink>
 
       <!-- Content -->
-      <div class="p-5 space-y-3">
-        <div class="space-y-2">
+      <div class="p-4 space-y-2">
+        <div class="space-y-1.5">
           <!-- Président -->
           <div>
             <h3 class="text-base font-bold text-gray-900 dark:text-white line-clamp-1 leading-tight tracking-tight">
@@ -85,7 +87,7 @@
           variant="outline"
           color="primary"
           :to="`/candidats/${list?.slug || list?.id}`"
-          class="rounded-full font-bold text-xs uppercase tracking-widest mt-2 group-hover:bg-primary group-hover:text-white transition-all duration-300"
+          class="rounded-full font-bold text-xs uppercase tracking-widest mt-2 hover:bg-primary hover:text-white transition-all duration-300"
         >
           Voir le programme
           <UIcon name="i-heroicons-arrow-right" class="ml-1 h-3.5 w-3.5" />

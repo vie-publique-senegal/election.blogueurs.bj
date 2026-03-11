@@ -160,6 +160,12 @@
                 <p class="text-sm">Aucun fichier disponible</p>
               </div>
             </div>
+
+            <!-- Partage -->
+            <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-3">Partager</p>
+              <ShareButtons :title="document.title" />
+            </div>
           </div>
         </aside>
       </div>

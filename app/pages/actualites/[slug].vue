@@ -36,6 +36,12 @@
       </div>
 
       <div class="prose prose-lg dark:prose-invert max-w-none prose-primary" v-html="article.content" />
+
+      <!-- Partage -->
+      <div class="flex items-center gap-3 pt-6 border-t border-gray-200 dark:border-gray-700">
+        <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Partager</span>
+        <ShareButtons :title="article.title" />
+      </div>
     </div>
 
     <div v-else class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-50 dark:bg-gray-900 rounded-3xl">

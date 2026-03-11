@@ -106,7 +106,9 @@
 <script setup lang="ts">
 const navLinks = [
   { text: 'Accueil', to: '/' },
-  { text: 'Élections', to: '/elections' },
+  { text: 'Candidats', to: '/candidats' },
+  { text: 'Carte', to: '/carte-electorale' },
+  { text: 'Guide', to: '/guide-electoral' },
   { text: 'Actualités', to: '/actualites' },
   { text: 'Documents', to: '/documents' },
 ];

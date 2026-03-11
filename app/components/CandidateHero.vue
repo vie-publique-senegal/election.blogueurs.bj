@@ -54,7 +54,13 @@
 <script setup lang="ts">
 import { useElectionCandidates } from '~/composables/useElectionCandidates';
 
-const { presidentialTickets } = useElectionCandidates();
+const candidatesStore = useElectionCandidates();
+const { presidentialTickets } = candidatesStore;
+
+// Await data for SSR
+if (candidatesStore.refresh) {
+  await candidatesStore.refresh();
+}
 
 // Photos des présidents en fond
 const topCandidates = computed(() =>

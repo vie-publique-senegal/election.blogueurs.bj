@@ -18,9 +18,9 @@
 <script setup lang="ts">
 const navLinks = [
   { text: 'Accueil', to: '/', icon: 'i-heroicons-home' },
-  { text: 'Élections', to: '/elections', icon: 'i-heroicons-ticket' },
   { text: 'Candidats', to: '/candidats', icon: 'i-heroicons-user-group' },
-  { text: 'Actualités', to: '/actualites', icon: 'i-heroicons-newspaper' },
-  { text: 'Documents', to: '/documents', icon: 'i-heroicons-document-text' },
+  { text: 'Carte', to: '/carte-electorale', icon: 'i-heroicons-map' },
+  { text: 'Guide', to: '/guide-electoral', icon: 'i-heroicons-book-open' },
+  { text: 'Actus', to: '/actualites', icon: 'i-heroicons-newspaper' },
 ];
 </script>

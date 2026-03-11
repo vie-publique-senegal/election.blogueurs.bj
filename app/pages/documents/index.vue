@@ -24,8 +24,6 @@
             </span>
           </div>
           <div class="flex items-center gap-2">
-            <!-- Share -->
-            <ShareButtons title="Documents officiels - Élections Bénin" class="hidden sm:flex" />
             <!-- Sort (desktop) -->
             <div class="relative hidden sm:block">
               <select

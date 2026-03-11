@@ -37,7 +37,7 @@
       </div>
     </header>
 
-    <main id="main-content" class="relative z-10 min-h-[calc(100vh-80px-400px)] pb-16 lg:pb-0">
+    <main id="main-content" class="relative min-h-[calc(100vh-80px-400px)] pb-16 lg:pb-0">
       <slot />
     </main>
 

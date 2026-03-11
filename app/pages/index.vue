@@ -57,18 +57,7 @@
         </p>
       </div>
 
-      <div
-        v-if="loadingCandidates"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-      >
-        <div
-          v-for="n in 3"
-          :key="n"
-          class="h-[320px] rounded-3xl bg-gray-100 dark:bg-gray-800 animate-pulse"
-        />
-      </div>
-
-      <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <CandidateCard
           v-for="ticket in featuredTickets"
           :key="ticket.list.id"
@@ -76,6 +65,14 @@
           :vice-president="ticket.vicePresident"
           :list="ticket.list"
         />
+        <!-- Static placeholders if still loading on client -->
+        <template v-if="loadingCandidates && featuredTickets.length === 0">
+          <div
+            v-for="n in 3"
+            :key="n"
+            class="h-[320px] rounded-3xl bg-gray-50 dark:bg-gray-800/50"
+          />
+        </template>
       </div>
 
       <div class="flex justify-center pt-4">
@@ -160,20 +157,19 @@
             </UButton>
           </div>
 
-          <div v-if="loadingNews" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div
-              v-for="n in 2"
-              :key="n"
-              class="h-72 rounded-3xl bg-gray-100 dark:bg-gray-800 animate-pulse"
-            />
-          </div>
-
-          <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <NewsCard
               v-for="article in latestNews.slice(0, 4)"
               :key="article.id"
               :article="article"
             />
+            <template v-if="loadingNews && latestNews.length === 0">
+              <div
+                v-for="n in 2"
+                :key="n"
+                class="h-72 rounded-3xl bg-gray-50 dark:bg-gray-800/50"
+              />
+            </template>
           </div>
         </div>
 
@@ -204,23 +200,23 @@
             </UButton>
           </div>
 
-          <div v-if="loadingDocs" class="space-y-2">
+          <div v-if="loadingDocs && latestDocs.length === 0" class="space-y-2">
             <div
               v-for="n in 3"
               :key="n"
               class="flex gap-3 rounded-xl bg-white p-2.5 shadow-sm dark:bg-gray-800"
             >
               <div
-                class="h-14 w-16 shrink-0 rounded-lg bg-gray-200 dark:bg-gray-700 animate-pulse"
+                class="h-14 w-16 shrink-0 rounded-lg bg-gray-100 dark:bg-gray-700"
               />
               <div
                 class="flex flex-1 flex-col justify-between py-0.5 space-y-2"
               >
                 <div
-                  class="h-3.5 w-full bg-gray-200 dark:bg-gray-700 animate-pulse rounded"
+                  class="h-3.5 w-full bg-gray-100 dark:bg-gray-700 rounded"
                 />
                 <div
-                  class="h-2.5 w-24 bg-gray-200 dark:bg-gray-700 animate-pulse rounded"
+                  class="h-2.5 w-24 bg-gray-100 dark:bg-gray-700 rounded"
                 />
               </div>
             </div>

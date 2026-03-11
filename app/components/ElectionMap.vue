@@ -2,7 +2,6 @@
 /**
  * ElectionMap — Carte choroplèthe Leaflet affichant les départements du Bénin.
  * Consomme un GeoJSON FeatureCollection depuis /api/carte.
- * Léger : utilise @nuxtjs/leaflet (déjà installé) sans dépendance lourde.
  */
 
 interface Props {
@@ -121,9 +120,11 @@ function formatNumber(n: number | null | undefined): string {
   return n.toLocaleString('fr-FR')
 }
 
-function formatPercent(n: number | null | undefined): string {
-  if (n == null) return '—'
-  return `${n.toFixed(1)}%`
+function formatPercent(n: any): string {
+  if (n == null || n === '') return '—'
+  const val = typeof n === 'string' ? parseFloat(n) : n
+  if (isNaN(val)) return '—'
+  return `${val.toFixed(1)}%`
 }
 
 // Fermer le panneau
@@ -311,7 +312,7 @@ const stats = computed(() => {
     >
       <div
         v-if="selectedDepartement && isMobile"
-        class="fixed inset-0 z-30 bg-black/20"
+        class="fixed inset-0 z-[55] bg-black/40 backdrop-blur-sm"
         @click="closePanel"
       />
     </Transition>
@@ -327,7 +328,7 @@ const stats = computed(() => {
     >
       <div
         v-if="selectedDepartement && isMobile"
-        class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md rounded-t-2xl shadow-2xl border-t border-gray-200 dark:border-gray-700 max-h-[70vh] overflow-y-auto"
+        class="fixed bottom-0 left-0 right-0 z-[60] bg-white dark:bg-gray-900 rounded-t-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.12)] border-t border-gray-200 dark:border-gray-800 max-h-[85vh] overflow-y-auto"
         style="-webkit-overflow-scrolling: touch;"
       >
         <!-- Drag handle -->
@@ -335,7 +336,7 @@ const stats = computed(() => {
           <div class="h-1 w-10 rounded-full bg-gray-300 dark:bg-gray-600" />
         </div>
 
-        <div class="px-5 pb-6 space-y-4">
+        <div class="px-5 pb-28 space-y-6 pb-safe">
           <div class="flex items-start justify-between">
             <div>
               <h3 class="text-lg font-black text-gray-900 dark:text-white tracking-tight">

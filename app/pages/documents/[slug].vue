@@ -85,7 +85,7 @@
           </div>
 
           <!-- Content HTML -->
-          <div v-if="document.content_html" class="prose prose-sm prose-gray max-w-none rounded-xl bg-white p-4 shadow-sm ring-1 ring-gray-100 dark:prose-invert dark:bg-gray-800 dark:ring-gray-700 sm:p-6" v-html="document.content_html" />
+          <div v-if="renderedContent" class="prose-document rounded-xl bg-white p-4 shadow-sm ring-1 ring-gray-100 dark:bg-gray-800 dark:ring-gray-700 sm:p-6" v-html="renderedContent" />
 
           <!-- Inline PDF Viewer -->
           <ClientOnly>
@@ -167,6 +167,8 @@
         @close="showPdfViewer = false"
       />
     </ClientOnly>
+
+    <ScrollToTopButton />
   </div>
 </template>
 
@@ -197,6 +199,23 @@ const fileUrl = computed(() => {
   return useCmsFile(document.value.file);
 });
 
+// Decode HTML entities if the content was stored escaped
+const renderedContent = computed(() => {
+  const doc = document.value as any;
+  const html = doc?.content_html;
+  if (!html) return '';
+  // If content contains visible HTML entity-encoded tags, decode them
+  if (html.includes('&lt;') || html.includes('&gt;')) {
+    return html
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'");
+  }
+  return html;
+});
+
 watchEffect(() => {
   if (!document.value) return;
   useSeoMeta({
@@ -207,3 +226,42 @@ watchEffect(() => {
   });
 });
 </script>
+
+<style scoped>
+.prose-document {
+  @apply text-sm leading-relaxed text-gray-700 dark:text-gray-300;
+}
+.prose-document :deep(h1),
+.prose-document :deep(h2),
+.prose-document :deep(h3),
+.prose-document :deep(h4),
+.prose-document :deep(h5),
+.prose-document :deep(h6) {
+  @apply font-bold text-gray-900 dark:text-white mt-4 mb-1.5;
+}
+.prose-document :deep(h1) { @apply text-xl; }
+.prose-document :deep(h2) { @apply text-lg; }
+.prose-document :deep(h3) { @apply text-base; }
+.prose-document :deep(p) {
+  @apply my-1.5;
+}
+.prose-document :deep(ul),
+.prose-document :deep(ol) {
+  @apply my-1.5 pl-5;
+}
+.prose-document :deep(li) {
+  @apply my-0.5;
+}
+.prose-document :deep(a) {
+  @apply text-blue-600 dark:text-blue-400 underline;
+}
+.prose-document :deep(blockquote) {
+  @apply border-l-4 border-gray-300 dark:border-gray-600 pl-3 my-2 italic text-gray-500 dark:text-gray-400;
+}
+.prose-document :deep(hr) {
+  @apply my-3 border-gray-200 dark:border-gray-700;
+}
+.prose-document :deep(strong) {
+  @apply font-semibold text-gray-900 dark:text-white;
+}
+</style>

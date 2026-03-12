@@ -1,50 +1,117 @@
 <template>
-  <div class="relative overflow-hidden bg-primary py-24 sm:py-32 hero-gradient">
-    <!-- Background Candidates - plus visibles en light et dark -->
-    <div class="absolute inset-0 z-0 flex justify-center">
-      <div v-for="candidate in topCandidates" :key="candidate.id" class="relative h-full w-full max-w-lg overflow-hidden">
-        <!-- Overlay gradients pour lisibilité en light ET dark -->
-        <div class="absolute inset-0 z-10 bg-gradient-to-t from-primary/80 via-primary/30 to-primary/20" />
-        <div class="absolute inset-0 z-10 bg-gradient-to-r from-primary/40 via-transparent to-primary/40" />
-        <CmsImage
-          :src="candidate?.photo"
-          class="h-full w-full object-cover object-top opacity-60 dark:opacity-50 transition-opacity duration-700"
-          sizes="600px"
-          loading="eager"
-        />
-      </div>
-    </div>
+  <div class="relative overflow-hidden bg-gradient-to-br from-[#1a5c2a] via-[#1e6b31] to-[#145224] py-12 sm:py-16 lg:py-20">
+    <!-- Subtle pattern overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,0.05)_0%,transparent_60%)]" />
 
-    <!-- Content Overlay -->
     <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl text-center">
-        <h1 class="text-4xl font-bold tracking-tight text-white sm:text-6xl text-balance drop-shadow-lg">
-          Tout savoir sur les élections au Bénin
-        </h1>
-        <p class="mt-6 text-lg leading-8 text-white/90 drop-shadow">
-          Suivez l'actualité électorale, consultez les documents officiels et découvrez les candidats qui façonneront l'avenir du pays.
-        </p>
-        <div class="mt-10 flex items-center justify-center gap-x-6">
-          <UButton
-            size="xl"
-            color="white"
-            variant="solid"
-            to="/candidats"
-            class="rounded-full px-8 py-3 font-bold text-primary hover:text-primary shadow-xl"
-          >
-            Voir les candidats
-          </UButton>
-          <!-- Bouton Actualités : toujours lisible en light comme dark -->
-          <UButton
-            size="xl"
-            variant="outline"
-            color="white"
-            to="/actualites"
-            class="hidden text-white border-white hover:bg-white hover:text-primary sm:flex sm:items-center transition-all duration-200 rounded-full px-8"
-          >
-            Dernières actualités
-            <UIcon name="i-heroicons-arrow-right" class="ml-2 h-5 w-5" />
-          </UButton>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+        <!-- Left: Text Content -->
+        <div class="space-y-6 text-center lg:text-left" :class="{ 'hero-fade-in': visible }">
+          <!-- Date Badge -->
+          <div class="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 px-4 py-1.5">
+            <UIcon name="i-heroicons-calendar-days" class="h-4 w-4 text-white/80" />
+            <span class="text-sm font-bold text-white/90 tracking-wide">12 avril 2026</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tighter leading-[1.05]">
+            Élection Présidentielle
+            <br />
+            <span class="text-yellow-400">Bénin 2026</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-white/80 leading-relaxed max-w-lg mx-auto lg:mx-0">
+            Accédez à des informations vérifiées sur les candidats, programmes et procédures électorales.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <UButton
+              size="xl"
+              variant="solid"
+              to="/candidats"
+              class="rounded-full px-8 py-3 font-bold shadow-xl bg-yellow-400 hover:bg-yellow-300 text-gray-900 border-0"
+            >
+              Découvrir les candidats
+              <UIcon name="i-heroicons-arrow-right" class="ml-2 h-5 w-5" />
+            </UButton>
+            <UButton
+              size="xl"
+              variant="link"
+              to="/guide-electoral"
+              class="text-white hover:text-yellow-300 font-bold px-4"
+            >
+              Guide électoral
+            </UButton>
+          </div>
+        </div>
+
+        <!-- Right: Candidate Cards -->
+        <div v-if="ticket1 && ticket2" class="relative flex items-center justify-center h-[340px] sm:h-[380px] lg:h-[420px]" :class="{ 'hero-cards-in': visible }">
+          <!-- Card Left (first ticket) -->
+          <div class="hero-card-left absolute w-[190px] sm:w-[230px] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 bg-gradient-to-b from-blue-900 to-blue-800 transform -rotate-3 -translate-x-20 sm:-translate-x-28 z-10 transition-all duration-700">
+            <div class="relative h-[220px] sm:h-[260px] overflow-hidden">
+              <CmsImage
+                v-if="ticket1.president?.photo"
+                :src="ticket1.president.photo"
+                :alt="`${ticket1.president.first_name} ${ticket1.president.last_name}`"
+                class="h-full w-full object-cover object-top"
+                sizes="300px"
+                loading="eager"
+              />
+              <div v-else class="flex h-full w-full items-center justify-center bg-blue-800">
+                <UIcon name="i-heroicons-user" class="h-20 w-20 text-blue-400" />
+              </div>
+            </div>
+            <div class="px-4 py-3 space-y-1">
+              <span
+                class="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider"
+                :style="{ backgroundColor: ticket1.list?.coalition?.color || '#3b82f6', color: 'white' }"
+              >
+                {{ ticket1.list?.coalition?.name || 'Coalition' }}
+              </span>
+              <p class="text-sm font-black text-white leading-tight">
+                {{ ticket1.president?.first_name }} {{ ticket1.president?.last_name }}
+              </p>
+              <p v-if="ticket1.vicePresident" class="text-xs text-white/60 font-medium">
+                &amp; {{ ticket1.vicePresident.first_name }} {{ ticket1.vicePresident.last_name }}
+              </p>
+            </div>
+          </div>
+
+          <!-- VS Badge -->
+          <div class="absolute z-30 flex h-12 w-12 items-center justify-center rounded-full bg-yellow-400 shadow-xl border-2 border-white/30 font-black text-sm text-gray-900">
+            VS
+          </div>
+
+          <!-- Card Right (second ticket) -->
+          <div class="hero-card-right absolute w-[190px] sm:w-[230px] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 bg-gradient-to-b from-gray-100 to-white transform rotate-3 translate-x-20 sm:translate-x-28 z-20 transition-all duration-700">
+            <div class="relative h-[220px] sm:h-[260px] overflow-hidden">
+              <CmsImage
+                v-if="ticket2.president?.photo"
+                :src="ticket2.president.photo"
+                :alt="`${ticket2.president.first_name} ${ticket2.president.last_name}`"
+                class="h-full w-full object-cover object-top"
+                sizes="300px"
+                loading="eager"
+              />
+              <div v-else class="flex h-full w-full items-center justify-center bg-gray-200">
+                <UIcon name="i-heroicons-user" class="h-20 w-20 text-gray-400" />
+              </div>
+            </div>
+            <div class="px-4 py-3 space-y-1">
+              <span
+                class="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider"
+                :style="{ backgroundColor: ticket2.list?.coalition?.color || '#ef4444', color: 'white' }"
+              >
+                {{ ticket2.list?.coalition?.name || 'Coalition' }}
+              </span>
+              <p class="text-sm font-black text-gray-900 leading-tight">
+                {{ ticket2.president?.first_name }} {{ ticket2.president?.last_name }}
+              </p>
+              <p v-if="ticket2.vicePresident" class="text-xs text-gray-500 font-medium">
+                &amp; {{ ticket2.vicePresident.first_name }} {{ ticket2.vicePresident.last_name }}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -57,16 +124,90 @@ import { useElectionCandidates } from '~/composables/useElectionCandidates';
 const candidatesStore = useElectionCandidates();
 const { presidentialTickets } = candidatesStore;
 
-// Await data for SSR
 if (candidatesStore.refresh) {
   await candidatesStore.refresh();
 }
 
-// Photos des présidents en fond
-const topCandidates = computed(() =>
-  presidentialTickets.value
-    .filter(t => t.president?.photo)
-    .map(t => t.president)
-    .slice(0, 4)
-);
+const heroTickets = computed(() => presidentialTickets.value.slice(0, 2));
+const ticket1 = computed(() => heroTickets.value[0]);
+const ticket2 = computed(() => heroTickets.value[1]);
+
+// Entrance animation trigger
+const visible = ref(false);
+onMounted(() => {
+  requestAnimationFrame(() => {
+    visible.value = true;
+  });
+});
 </script>
+
+<style scoped>
+/* Text fade-in from left */
+.hero-fade-in {
+  animation: fadeSlideUp 0.8s ease-out both;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cards entrance animation */
+.hero-cards-in .hero-card-left {
+  animation: cardSlideLeft 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+.hero-cards-in .hero-card-right {
+  animation: cardSlideRight 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+
+@keyframes cardSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px) rotate(-8deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-5rem) rotate(-3deg) scale(1);
+  }
+}
+
+@keyframes cardSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px) rotate(8deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(5rem) rotate(3deg) scale(1);
+  }
+}
+
+@media (min-width: 640px) {
+  @keyframes cardSlideLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-80px) rotate(-8deg) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-7rem) rotate(-3deg) scale(1);
+    }
+  }
+  @keyframes cardSlideRight {
+    from {
+      opacity: 0;
+      transform: translateX(80px) rotate(8deg) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(7rem) rotate(3deg) scale(1);
+    }
+  }
+}
+</style>

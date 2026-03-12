@@ -7,15 +7,15 @@
     <header class="sticky top-0 z-50 transition-all duration-300 backdrop-blur-3xl bg-background/70 border-b border-border shadow-sm">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex h-20 items-center justify-between">
-          <div class="flex items-center gap-1.5 group">
-            <NuxtLink to="/" class="flex h-11 w-11 items-center justify-center rounded-xl transition-transform group-hover:scale-105 shrink-0">
-              <img src="/images/logo-abb.png" alt="Elections Bénin Logo" class="h-10 w-10 object-contain rounded-xl" />
-            </NuxtLink>
-            <div class="hidden sm:flex flex-col">
-              <span class="text-sm font-black tracking-tighter text-gray-900 dark:text-white uppercase leading-none">Guide Électoral</span>
-              <span class="text-[9px] font-bold tracking-[0.2em] text-primary uppercase leading-none mt-1">République du Bénin</span>
+          <NuxtLink to="/" class="flex items-center gap-2 group">
+            <div class="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl transition-transform group-hover:scale-105 shrink-0">
+              <img src="/images/logo-abb.png" alt="Elections Bénin Logo" class="h-12 w-12 sm:h-14 sm:w-14 object-contain rounded-xl" />
             </div>
-          </div>
+            <div class="flex flex-col">
+              <span class="text-xs sm:text-sm font-black tracking-tighter text-gray-900 dark:text-white uppercase leading-none">Election Bénin</span>
+              <span class="text-[8px] sm:text-[9px] font-bold tracking-[0.2em] text-primary uppercase leading-none mt-1">2026</span>
+            </div>
+          </NuxtLink>
           
           <nav class="hidden lg:flex items-center gap-1">
             <template v-for="link in navLinks" :key="link.to">

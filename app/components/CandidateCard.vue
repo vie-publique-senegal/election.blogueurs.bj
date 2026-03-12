@@ -57,8 +57,8 @@
       </NuxtLink>
 
       <!-- Content -->
-      <div class="p-4 space-y-2">
-        <div class="space-y-1.5">
+      <div class="p-5 space-y-4">
+        <div class="space-y-3">
           <!-- Président -->
           <div>
             <h3 class="text-base font-bold text-gray-900 dark:text-white line-clamp-1 leading-tight tracking-tight">
@@ -87,7 +87,7 @@
           variant="outline"
           color="primary"
           :to="`/candidats/${list?.slug || list?.id}`"
-          class="rounded-full font-bold text-xs uppercase tracking-widest mt-2 hover:bg-primary hover:text-white transition-all duration-300"
+          class="rounded-full font-bold text-xs uppercase tracking-widest hover:bg-primary hover:text-white transition-all duration-300"
         >
           Voir le programme
           <UIcon name="i-heroicons-arrow-right" class="ml-1 h-3.5 w-3.5" />

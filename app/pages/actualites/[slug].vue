@@ -47,6 +47,8 @@
     <div v-else class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-50 dark:bg-gray-900 rounded-3xl">
       Actualité introuvable
     </div>
+
+    <ScrollToTopButton />
   </div>
 </template>
 

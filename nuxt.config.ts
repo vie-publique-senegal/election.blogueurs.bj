@@ -90,6 +90,7 @@ export default defineNuxtConfig({
     public: {
       directusUrl: process.env.CMS_API_URL,
       umamiUrl: process.env.NUXT_PUBLIC_UMAMI_URL,
+      maintenanceMode: process.env.NUXT_PUBLIC_MAINTENANCE_MODE === 'true',
     }
   },
 })

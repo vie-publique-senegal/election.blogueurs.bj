@@ -6,7 +6,7 @@
         :links="[
           { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
           { label: 'Documents', to: '/documents' },
-          { label: document?.title || 'Document' },
+          { label: 'Document' },
         ]"
         class="text-xs"
       />
@@ -88,40 +88,15 @@
           <div v-if="document.content_html" class="prose prose-sm prose-gray max-w-none rounded-xl bg-white p-4 shadow-sm ring-1 ring-gray-100 dark:prose-invert dark:bg-gray-800 dark:ring-gray-700 sm:p-6" v-html="document.content_html" />
 
           <!-- Inline PDF Viewer -->
-          <div v-if="fileUrl" class="mt-8">
-            <div class="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
-              <div class="flex items-center justify-between px-4 py-2 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-600 dark:text-gray-400">
-                  <UIcon name="i-heroicons-document-text" class="h-4 w-4" />
-                  Aperçu du document
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    class="flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-gray-600 hover:bg-gray-200 dark:text-gray-400 dark:hover:bg-gray-800 transition-colors"
-                    @click="showPdfViewer = true"
-                  >
-                    <UIcon name="i-heroicons-arrows-pointing-out" class="h-3.5 w-3.5" />
-                    Plein écran
-                  </button>
-                  <a
-                    :href="fileUrl"
-                    target="_blank"
-                    class="flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-gray-600 hover:bg-gray-200 dark:text-gray-400 dark:hover:bg-gray-800 transition-colors"
-                  >
-                    <UIcon name="i-heroicons-arrow-down-tray" class="h-3.5 w-3.5" />
-                    Télécharger
-                  </a>
-                </div>
-              </div>
-              <iframe
+          <ClientOnly>
+            <div v-if="fileUrl" class="mt-8">
+              <PdfViewerInline
                 :src="fileUrl"
-                class="w-full border-0"
-                style="height: 600px;"
-                :title="document.title"
+                max-height="700px"
+                @open-fullscreen="showPdfViewer = true"
               />
             </div>
-          </div>
+          </ClientOnly>
         </div>
 
         <!-- Sidebar Desktop -->
@@ -184,35 +159,14 @@
     </div>
 
     <!-- PDF Viewer Modal (Fullscreen) -->
-    <Teleport to="body">
-      <div v-if="showPdfViewer && fileUrl" class="fixed inset-0 z-[100] flex flex-col bg-black/90">
-        <div class="flex items-center justify-between px-4 py-3 bg-gray-900">
-          <h3 class="text-sm font-medium text-white truncate max-w-[70%]">{{ document?.title }}</h3>
-          <div class="flex items-center gap-2">
-            <a
-              :href="fileUrl"
-              target="_blank"
-              class="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition-colors"
-            >
-              <UIcon name="i-heroicons-arrow-down-tray" class="h-4 w-4" />
-              Télécharger
-            </a>
-            <button
-              type="button"
-              class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors"
-              @click="showPdfViewer = false"
-            >
-              <UIcon name="i-heroicons-x-mark" class="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-        <iframe
-          :src="fileUrl"
-          class="flex-1 w-full border-0 bg-white"
-          :title="document?.title || 'Document PDF'"
-        />
-      </div>
-    </Teleport>
+    <ClientOnly>
+      <PdfViewerModal
+        v-if="showPdfViewer && fileUrl"
+        :src="fileUrl"
+        :title="document?.title || 'Document PDF'"
+        @close="showPdfViewer = false"
+      />
+    </ClientOnly>
   </div>
 </template>
 

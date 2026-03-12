@@ -5,7 +5,7 @@
       :links="[
         { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
         { label: 'Actualités', to: '/actualites' },
-        { label: article?.title || 'Article' },
+        { label: 'Article' },
       ]"
       class="pt-2 text-xs"
     />

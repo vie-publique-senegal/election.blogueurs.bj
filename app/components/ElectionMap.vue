@@ -132,6 +132,21 @@ function closePanel() {
   selectedDepartement.value = null
 }
 
+// Navigation vers les communes du département
+const router = useRouter()
+function navigateToDepartment() {
+  if (!selectedDepartement.value) return
+  const dept = selectedDepartement.value.properties.departement
+  const query: Record<string, string> = {}
+  if (props.electionId) {
+    query.electionId = String(props.electionId)
+  }
+  router.push({
+    path: `/carte-electorale/${encodeURIComponent(dept)}`,
+    query,
+  })
+}
+
 // Stats agrégées — nombre de départements uniques
 const stats = computed(() => {
   const features = geojson.value?.features ?? []
@@ -297,6 +312,16 @@ const stats = computed(() => {
               </div>
             </div>
           </div>
+
+          <!-- Bouton communes (desktop) -->
+          <button
+            type="button"
+            class="w-full mt-2 flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:opacity-90 transition-opacity"
+            @click="navigateToDepartment"
+          >
+            <UIcon name="i-heroicons-building-office-2" class="h-4 w-4" />
+            Voir les communes
+          </button>
         </div>
       </div>
     </Transition>
@@ -403,6 +428,16 @@ const stats = computed(() => {
               </div>
             </div>
           </div>
+
+          <!-- Bouton communes (mobile) -->
+          <button
+            type="button"
+            class="w-full mt-2 flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:opacity-90 transition-opacity"
+            @click="navigateToDepartment"
+          >
+            <UIcon name="i-heroicons-building-office-2" class="h-4 w-4" />
+            Voir les communes
+          </button>
         </div>
       </div>
     </Transition>

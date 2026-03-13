@@ -20,7 +20,7 @@ const navLinks = [
   { text: 'Accueil', to: '/', icon: 'i-heroicons-home' },
   { text: 'Candidats', to: '/candidats', icon: 'i-heroicons-user-group' },
   { text: 'Carte', to: '/carte-electorale', icon: 'i-heroicons-map' },
-  { text: 'Guide', to: '/guide-electoral', icon: 'i-heroicons-book-open' },
+  { text: 'PVs', to: '/pvs', icon: 'i-heroicons-document-check' },
   { text: 'Actus', to: '/actualites', icon: 'i-heroicons-newspaper' },
 ];
 </script>

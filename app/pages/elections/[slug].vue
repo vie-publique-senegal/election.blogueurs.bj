@@ -25,7 +25,7 @@
             {{ election.year }}
           </span>
           <span class="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-[10px] font-black uppercase tracking-widest text-gray-500 rounded-full border border-gray-200 dark:border-gray-700">
-            {{ election.status }}
+            {{ translateStatus(election.status) }}
           </span>
           <span v-if="election.type" class="px-3 py-1 bg-accent/10 text-accent text-[10px] font-black uppercase tracking-widest rounded-full">
             {{ election.type }}
@@ -85,27 +85,7 @@
       </div>
 
       <!-- Statistiques électorales -->
-      <div v-if="hasStats" class="space-y-4">
-        <h2 class="text-xs font-black uppercase tracking-[0.25em] text-gray-400">Statistiques</h2>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          <div v-if="election.registered_voters" class="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
-            <p class="text-2xl font-black text-gray-900 dark:text-white tracking-tighter">{{ formatNumber(election.registered_voters) }}</p>
-            <p class="text-[9px] font-black uppercase tracking-widest text-gray-400 mt-1">Inscrits</p>
-          </div>
-          <div v-if="election.voters_count" class="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
-            <p class="text-2xl font-black text-gray-900 dark:text-white tracking-tighter">{{ formatNumber(election.voters_count) }}</p>
-            <p class="text-[9px] font-black uppercase tracking-widest text-gray-400 mt-1">Votants</p>
-          </div>
-          <div v-if="election.valid_votes" class="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
-            <p class="text-2xl font-black text-gray-900 dark:text-white tracking-tighter">{{ formatNumber(election.valid_votes) }}</p>
-            <p class="text-[9px] font-black uppercase tracking-widest text-gray-400 mt-1">Suffrages valides</p>
-          </div>
-          <div v-if="election.participation_rate" class="p-5 bg-primary/5 dark:bg-primary/10 rounded-2xl border border-primary/10 text-center">
-            <p class="text-2xl font-black text-primary tracking-tighter">{{ election.participation_rate.toFixed(1) }}%</p>
-            <p class="text-[9px] font-black uppercase tracking-widest text-primary/70 mt-1">Participation</p>
-          </div>
-        </div>
-      </div>
+      <ElectionStatsKPI v-if="hasStats && election" :election="election" />
 
       <!-- Tickets candidats liés -->
       <div class="space-y-6">
@@ -163,7 +143,9 @@ const tickets = computed(() => presidentialTickets.value);
 
 const hasStats = computed(() =>
   !!(election.value?.registered_voters || election.value?.voters_count ||
-     election.value?.valid_votes || election.value?.participation_rate)
+     election.value?.null_ballots || election.value?.valid_votes ||
+     election.value?.absolute_majority || election.value?.national_quotient ||
+     election.value?.participation_rate)
 );
 
 const formatDate = (d?: string) => {
@@ -171,10 +153,18 @@ const formatDate = (d?: string) => {
   return new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 };
 
-const formatNumber = (n?: number) => {
-  if (!n) return '';
-  return new Intl.NumberFormat('fr-FR').format(n);
+const statusLabels: Record<string, string> = {
+  draft: 'Brouillon',
+  published: 'Publié',
+  archived: 'Archivé',
+  scheduled: 'Planifiée',
+  registration: 'Inscriptions en cours',
+  campaign: 'Campagne électorale',
+  ongoing: 'En cours',
+  completed: 'Terminée',
 };
+
+const translateStatus = (status: string) => statusLabels[status] ?? status;
 
 watchEffect(() => {
   if (!election.value) return;

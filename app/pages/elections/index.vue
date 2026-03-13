@@ -24,7 +24,7 @@
                  <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest">{{ election.type }}</p>
               </div>
               <div v-if="election.status" class="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-[9px] font-black uppercase tracking-widest text-gray-500 rounded-full border border-gray-200 dark:border-gray-700">
-                  {{ election.status }}
+                  {{ translateStatus(election.status) }}
               </div>
               <UButton
                 block
@@ -55,6 +55,19 @@ useSeoMeta({
   ogTitle: 'Calendrier électoral — Bénin 2026',
   ogDescription: 'Toutes les élections au Bénin : présidentielle, législatives et communales.',
 });
+
+const statusLabels: Record<string, string> = {
+  draft: 'Brouillon',
+  published: 'Publié',
+  archived: 'Archivé',
+  scheduled: 'Planifiée',
+  registration: 'Inscriptions en cours',
+  campaign: 'Campagne électorale',
+  ongoing: 'En cours',
+  completed: 'Terminée',
+};
+
+const translateStatus = (status: string) => statusLabels[status] ?? status;
 
 const getElectionIcon = (type: string) => {
   const t = type?.toLowerCase() || '';

@@ -60,5 +60,5 @@ export default cachedHandler(
       return { news: 0, documents: 0, candidates: 0 };
     }
   },
-  { maxAge: 60 * 30, name: "stats", getKey: () => "homepage-stats" }
+  { maxAge: 60, staleMaxAge: -1, name: "stats", getKey: () => "homepage-stats" }
 );

@@ -60,7 +60,8 @@ export default cachedHandler(
     }
   },
   {
-    maxAge: 60 * 60,
+    maxAge: 60,
+    staleMaxAge: -1,
     name: "documents",
     getKey: (event) => `documents-${JSON.stringify(getQuery(event))}`,
   }

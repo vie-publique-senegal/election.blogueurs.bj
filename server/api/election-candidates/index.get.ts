@@ -67,7 +67,8 @@ export default cachedHandler(
     }
   },
   {
-    maxAge: 60 * 60, // 1 hour
+    maxAge: 60, // 1 min fresh, puis SWR en arrière-plan
+    staleMaxAge: -1,
     name: "election_candidates",
     getKey: (event) => {
       const query = getQuery(event);

@@ -24,7 +24,8 @@ export default cachedHandler(
     }
   },
   {
-    maxAge: 60 * 60,
+    maxAge: 60,
+    staleMaxAge: -1,
     name: "elections",
     getKey: () => "elections-list",
   }

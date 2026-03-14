@@ -115,7 +115,8 @@ export default cachedHandler(
     }
   },
   {
-    maxAge: 60 * 60,
+    maxAge: 60 * 5,
+    staleMaxAge: -1,
     name: "carte",
     getKey: (event: H3Event) => {
       const query = getQuery(event);

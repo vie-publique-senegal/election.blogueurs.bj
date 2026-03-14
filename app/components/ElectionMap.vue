@@ -443,7 +443,7 @@ const stats = computed(() => {
     </Transition>
 
     <!-- Légende -->
-    <div class="absolute bottom-4 left-4 z-20" :class="{ 'hidden': selectedDepartement && isMobile }">
+    <!-- <div class="absolute bottom-4 left-4 z-20" :class="{ 'hidden': selectedDepartement && isMobile }">
       <div class="bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl px-4 py-3 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700">
         <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">Départements</p>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1">
@@ -453,7 +453,7 @@ const stats = computed(() => {
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 

@@ -12,6 +12,7 @@ export default cachedHandler(
     const sort = ALLOWED_DOC_SORTS.includes(query.sortBy as string)
       ? (query.sortBy as string)
       : "-publish_date";
+    const typeFilter = ((query.type as string) || "").trim();
 
     try {
       const directus = getCmsClient();
@@ -39,6 +40,9 @@ export default cachedHandler(
       const filter: any = { status: { _eq: "published" } };
       if (excludedDocIds.length > 0) {
         filter.id = { _nin: excludedDocIds };
+      }
+      if (typeFilter) {
+        filter.type = { _eq: typeFilter };
       }
 
       const docsData = await directus.request(

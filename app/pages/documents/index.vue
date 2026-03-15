@@ -12,7 +12,7 @@
     </div>
 
     <!-- Sticky Header -->
-    <header class="sticky top-0 z-40 border-b border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+    <header class="sticky top-20 z-40 border-b border-gray-200 bg-white/90 backdrop-blur-xl shadow-sm dark:border-gray-800 dark:bg-gray-900/90">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4">
         <!-- Title + Controls -->
         <div class="flex items-center justify-between">
@@ -24,6 +24,19 @@
             </span>
           </div>
           <div class="flex items-center gap-2">
+            <!-- Type Filter (desktop) -->
+            <div v-if="docTypes.length > 0" class="relative hidden sm:block">
+              <select
+                :value="filterValue"
+                class="appearance-none rounded-lg border-0 bg-gray-100 dark:bg-gray-800 py-1.5 pl-3 pr-8 text-xs font-medium text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40"
+                @change="(e) => setType((e.target as HTMLSelectElement).value)"
+              >
+                <option value="all">Tous les types</option>
+                <option v-for="type in docTypes" :key="type" :value="type">{{ formatType(type) }}</option>
+              </select>
+              <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
+            </div>
+
             <!-- Sort (desktop) -->
             <div class="relative hidden sm:block">
               <select
@@ -81,17 +94,33 @@
           </button>
         </div>
 
-        <!-- Mobile Sort -->
-        <div class="mt-2 flex items-center gap-2 sm:hidden">
-          <div class="relative">
-            <select
-              :value="sortBy"
-              class="appearance-none rounded-full border-0 bg-gray-100 dark:bg-gray-800 py-1.5 pl-3 pr-7 text-xs font-medium text-gray-700 dark:text-gray-300 focus:outline-none"
-              @change="(e) => setSortBy((e.target as HTMLSelectElement).value)"
-            >
-              <option v-for="opt in sortOptions" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
-            </select>
-            <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
+        <!-- Mobile Controls -->
+        <div class="mt-2 flex flex-col gap-2 sm:hidden">
+          <div class="flex items-center gap-2">
+            <!-- Filter Type -->
+            <div v-if="docTypes.length > 0" class="relative flex-1">
+              <select
+                :value="filterValue"
+                class="w-full appearance-none rounded-full border-0 bg-gray-100 dark:bg-gray-800 py-1.5 pl-3 pr-7 text-xs font-medium text-gray-700 dark:text-gray-300 focus:outline-none"
+                @change="(e) => setType((e.target as HTMLSelectElement).value)"
+              >
+                <option value="all">Tous types</option>
+                <option v-for="type in docTypes" :key="type" :value="type">{{ formatType(type) }}</option>
+              </select>
+              <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
+            </div>
+
+            <!-- Sort -->
+            <div class="relative flex-1">
+              <select
+                :value="sortBy"
+                class="w-full appearance-none rounded-full border-0 bg-gray-100 dark:bg-gray-800 py-1.5 pl-3 pr-7 text-xs font-medium text-gray-700 dark:text-gray-300 focus:outline-none"
+                @change="(e) => setSortBy((e.target as HTMLSelectElement).value)"
+              >
+                <option v-for="opt in sortOptions" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
+              </select>
+              <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
+            </div>
           </div>
           <p v-if="totalItems" class="text-xs text-gray-500 dark:text-gray-400">{{ totalItems }} document{{ totalItems > 1 ? 's' : '' }}</p>
         </div>
@@ -155,10 +184,11 @@
       <template v-else>
         <!-- Grid View -->
         <div v-if="viewMode === 'grid'" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
-          <NuxtLink
+          <component
+            :is="doc.slug ? NuxtLinkComp : 'a'"
             v-for="doc in documents"
             :key="doc.id"
-            :to="`/documents/${doc.slug || doc.id}`"
+            v-bind="docLinkProps(doc)"
             class="group overflow-hidden rounded-xl bg-white dark:bg-gray-800 shadow-sm ring-1 ring-gray-100 dark:ring-gray-700 transition-all hover:shadow-md active:scale-[0.98]"
           >
             <div class="aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-700">
@@ -181,15 +211,16 @@
                 {{ formatDate(doc.publish_date) }}
               </time>
             </div>
-          </NuxtLink>
+          </component>
         </div>
 
         <!-- List View -->
         <div v-else class="space-y-2">
-          <NuxtLink
+          <component
+            :is="doc.slug ? NuxtLinkComp : 'a'"
             v-for="doc in documents"
             :key="doc.id"
-            :to="`/documents/${doc.slug || doc.id}`"
+            v-bind="docLinkProps(doc)"
             class="group flex gap-3 rounded-xl bg-white dark:bg-gray-800 p-2.5 shadow-sm ring-1 ring-gray-100 dark:ring-gray-700 transition-all hover:shadow-md active:scale-[0.98]"
           >
             <div class="h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-700 sm:h-20 sm:w-24">
@@ -215,7 +246,7 @@
               </time>
             </div>
             <UIcon name="i-heroicons-chevron-right" class="h-5 w-5 shrink-0 self-center text-gray-300 dark:text-gray-600" />
-          </NuxtLink>
+          </component>
         </div>
 
         <!-- Pagination -->
@@ -236,6 +267,8 @@
 <script setup lang="ts">
 import { useDocuments } from '~/composables/useDocuments';
 
+const NuxtLinkComp = resolveComponent('NuxtLink');
+
 const viewMode = ref<'grid' | 'list'>('list');
 
 const {
@@ -251,7 +284,28 @@ const {
   setSearchQuery,
   sortBy,
   setSortBy,
+  filterValue,
+  setFilterValue,
 } = useDocuments({ limit: 12 });
+
+// Fetch document types from CMS
+const { data: typesData } = await useFetch<{ data: string[] }>('/api/documents/types');
+const docTypes = computed(() => typesData.value?.data ?? []);
+
+function setType(type: string) {
+  setFilterValue(type);
+  setCurrentPage(1);
+}
+
+function docLinkProps(doc: { slug?: string; file?: string }) {
+  if (doc.slug) {
+    return { to: `/documents/${doc.slug}` };
+  }
+  if (doc.file) {
+    return { href: `/cms/${doc.file}`, target: '_blank', rel: 'noopener noreferrer' };
+  }
+  return { href: '#', onClick: (e: Event) => e.preventDefault(), style: 'cursor: default' };
+}
 
 const sortOptions = [
   { label: 'Plus récents', value: '-publish_date' },

@@ -2,7 +2,7 @@ export interface CmsCollectionOptions {
   collection: string;
   id?: string | Ref<string>;
   fields?: string[];
-  filters?: Record<string, any>;
+  filters?: Record<string, any> | Ref<Record<string, any>>;
   sort?: Ref<string> | string;
   limit?: Ref<number> | number;
   page?: Ref<number> | number;
@@ -103,6 +103,11 @@ export const useCmsCollection = <T>(options: CmsCollectionOptions) => {
       return transform ? transform(baseData) : baseData;
     },
   });
+
+  // Vue native watch on the query computed: fires whenever query.value changes
+  // (new object reference = new filter/page/sort/search). More reliable than
+  // Nuxt's built-in watch option which can miss changes in computed-returned objects.
+  watch(query, () => refresh());
 
   return {
     items: computed(() => data.value?.items || []) as ComputedRef<T[]>,

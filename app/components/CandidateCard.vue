@@ -57,24 +57,24 @@
       </NuxtLink>
 
       <!-- Content -->
-      <div class="p-5 space-y-4">
-        <div class="space-y-3">
+      <div class="p-5 space-y-5 text-center">
+        <div class="space-y-4">
           <!-- Président -->
           <div>
-            <h3 class="text-base font-bold text-gray-900 dark:text-white line-clamp-1 leading-tight tracking-tight">
+            <h3 class="text-[1.7rem] font-black text-gray-900 dark:text-white leading-tight tracking-tight sm:text-[2rem] text-balance break-words">
               {{ president?.first_name }} {{ president?.last_name }}
             </h3>
-            <p class="text-[10px] text-primary/80 font-bold uppercase tracking-widest mt-0.5">Candidat à la Présidence</p>
+            <p class="mt-2 text-xs text-primary/90 font-bold uppercase tracking-[0.18em]">Candidat à la Présidence</p>
           </div>
 
-          <div class="h-px w-8 bg-gray-200 dark:bg-gray-700" />
+          <div class="mx-auto h-px w-12 bg-gray-200 dark:bg-gray-700" />
 
           <!-- VP -->
           <div v-if="vicePresident">
-            <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-200 line-clamp-1 leading-tight">
+            <h4 class="text-[1.35rem] font-bold text-gray-700 dark:text-gray-100 leading-tight tracking-tight sm:text-[1.6rem] text-balance break-words">
               {{ vicePresident?.first_name }} {{ vicePresident?.last_name }}
             </h4>
-            <p class="text-[9px] text-accent font-bold uppercase tracking-widest mt-0.5">
+            <p class="mt-2 text-[11px] text-accent font-bold uppercase tracking-[0.16em]">
               {{ vicePresident?.gender === 'female' ? 'Vice-Présidente' : 'Vice-Président' }}
             </p>
           </div>

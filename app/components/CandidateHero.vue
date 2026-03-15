@@ -28,7 +28,7 @@
               size="xl"
               variant="solid"
               to="/candidats"
-              class="rounded-full px-8 py-3 font-bold shadow-xl bg-yellow-400 hover:bg-yellow-300 text-gray-900 border-0"
+              class="rounded-full px-8 py-3 font-bold shadow-xl bg-yellow-400 hover:bg-yellow-300 text-gray-900 border-0 dark:bg-yellow-400 dark:hover:bg-yellow-300"
             >
               Découvrir les candidats
               <UIcon name="i-heroicons-arrow-right" class="ml-2 h-5 w-5" />
@@ -37,7 +37,7 @@
               size="xl"
               variant="link"
               to="/guide-electoral"
-              class="text-white hover:text-yellow-300 font-bold px-4"
+              class="text-white hover:text-yellow-300 font-bold px-4 dark:text-white dark:hover:text-yellow-300"
             >
               Guide électoral
             </UButton>
@@ -45,35 +45,31 @@
         </div>
 
         <!-- Right: Candidate Cards -->
-        <div v-if="ticket1 && ticket2" class="relative flex items-center justify-center h-[340px] sm:h-[380px] lg:h-[420px]" :class="{ 'hero-cards-in': visible }">
+        <div v-if="ticket1 && ticket2" class="relative hidden sm:flex items-center justify-center h-[340px] sm:h-[380px] lg:h-[420px]" :class="{ 'hero-cards-in': visible }">
           <!-- Card Left (first ticket) -->
-          <div class="hero-card-left absolute w-[190px] sm:w-[230px] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 bg-gradient-to-b from-blue-900 to-blue-800 transform -rotate-3 -translate-x-20 sm:-translate-x-28 z-10 transition-all duration-700">
-            <div class="relative h-[220px] sm:h-[260px] overflow-hidden">
-              <CmsImage
-                v-if="ticket1.president?.photo"
-                :src="ticket1.president.photo"
-                :alt="`${ticket1.president.first_name} ${ticket1.president.last_name}`"
-                class="h-full w-full object-cover object-top"
-                sizes="300px"
-                loading="eager"
-              />
+          <div class="hero-card-left absolute w-[190px] sm:w-[230px] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 transform -rotate-3 -translate-x-20 sm:-translate-x-28 z-10 transition-all duration-700">
+            <div class="relative h-[300px] sm:h-[340px] overflow-hidden">
+              <template v-if="ticket1.president?.photo">
+                <CmsImage
+                  :src="ticket1.president.photo"
+                  :alt="`${ticket1.president.first_name} ${ticket1.president.last_name}`"
+                  class="h-full w-full object-cover object-top"
+                  sizes="300px"
+                  loading="eager"
+                />
+              </template>
               <div v-else class="flex h-full w-full items-center justify-center bg-blue-800">
                 <UIcon name="i-heroicons-user" class="h-20 w-20 text-blue-400" />
               </div>
-            </div>
-            <div class="px-4 py-3 space-y-1">
-              <span
-                class="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider"
-                :style="{ backgroundColor: ticket1.list?.coalition?.color || '#3b82f6', color: 'white' }"
-              >
-                {{ ticket1.list?.coalition?.name || 'Coalition' }}
-              </span>
-              <p class="text-sm font-black text-white leading-tight">
-                {{ ticket1.president?.first_name }} {{ ticket1.president?.last_name }}
-              </p>
-              <p v-if="ticket1.vicePresident" class="text-xs text-white/60 font-medium">
-                &amp; {{ ticket1.vicePresident.first_name }} {{ ticket1.vicePresident.last_name }}
-              </p>
+              <!-- Name overlay -->
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-4 pt-10">
+                <p class="text-sm font-black text-white leading-snug tracking-tight" style="text-shadow: 0 2px 8px rgba(0,0,0,0.6)">
+                  {{ ticket1.president?.first_name }} {{ ticket1.president?.last_name }}
+                </p>
+                <p v-if="ticket1.vicePresident" class="mt-0.5 text-xs font-medium" style="color: rgba(255,255,255,0.6); text-shadow: 0 1px 4px rgba(0,0,0,0.5)">
+                  &amp; {{ ticket1.vicePresident.first_name }} {{ ticket1.vicePresident.last_name }}
+                </p>
+              </div>
             </div>
           </div>
 
@@ -83,33 +79,29 @@
           </div>
 
           <!-- Card Right (second ticket) -->
-          <div class="hero-card-right absolute w-[190px] sm:w-[230px] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 bg-gradient-to-b from-gray-100 to-white transform rotate-3 translate-x-20 sm:translate-x-28 z-20 transition-all duration-700">
-            <div class="relative h-[220px] sm:h-[260px] overflow-hidden">
-              <CmsImage
-                v-if="ticket2.president?.photo"
-                :src="ticket2.president.photo"
-                :alt="`${ticket2.president.first_name} ${ticket2.president.last_name}`"
-                class="h-full w-full object-cover object-top"
-                sizes="300px"
-                loading="eager"
-              />
+          <div class="hero-card-right absolute w-[190px] sm:w-[230px] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 transform rotate-3 translate-x-20 sm:translate-x-28 z-20 transition-all duration-700">
+            <div class="relative h-[300px] sm:h-[340px] overflow-hidden">
+              <template v-if="ticket2.president?.photo">
+                <CmsImage
+                  :src="ticket2.president.photo"
+                  :alt="`${ticket2.president.first_name} ${ticket2.president.last_name}`"
+                  class="h-full w-full object-cover object-top"
+                  sizes="300px"
+                  loading="eager"
+                />
+              </template>
               <div v-else class="flex h-full w-full items-center justify-center bg-gray-200">
                 <UIcon name="i-heroicons-user" class="h-20 w-20 text-gray-400" />
               </div>
-            </div>
-            <div class="px-4 py-3 space-y-1">
-              <span
-                class="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider"
-                :style="{ backgroundColor: ticket2.list?.coalition?.color || '#ef4444', color: 'white' }"
-              >
-                {{ ticket2.list?.coalition?.name || 'Coalition' }}
-              </span>
-              <p class="text-sm font-black text-gray-900 leading-tight">
-                {{ ticket2.president?.first_name }} {{ ticket2.president?.last_name }}
-              </p>
-              <p v-if="ticket2.vicePresident" class="text-xs text-gray-500 font-medium">
-                &amp; {{ ticket2.vicePresident.first_name }} {{ ticket2.vicePresident.last_name }}
-              </p>
+              <!-- Name overlay -->
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-4 pt-10">
+                <p class="text-sm font-black text-white leading-snug tracking-tight" style="text-shadow: 0 2px 8px rgba(0,0,0,0.6)">
+                  {{ ticket2.president?.first_name }} {{ ticket2.president?.last_name }}
+                </p>
+                <p v-if="ticket2.vicePresident" class="mt-0.5 text-xs font-medium" style="color: rgba(255,255,255,0.6); text-shadow: 0 1px 4px rgba(0,0,0,0.5)">
+                  &amp; {{ ticket2.vicePresident.first_name }} {{ ticket2.vicePresident.last_name }}
+                </p>
+              </div>
             </div>
           </div>
         </div>

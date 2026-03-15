@@ -44,19 +44,6 @@
           />
         </template>
       </div>
-
-      <div class="flex justify-center pt-4">
-        <UButton
-          size="xl"
-          color="gray"
-          variant="outline"
-          to="/candidats"
-          class="rounded-full px-10 py-4 font-black text-xs uppercase tracking-[0.2em] hover:bg-primary/5 hover:border-primary transition-all duration-300"
-        >
-          Voir tous les candidats
-          <UIcon name="i-heroicons-user-group" class="ml-2 h-5 w-5" />
-        </UButton>
-      </div>
     </section>
 
     <!-- Carte électorale -->
@@ -182,6 +169,12 @@
             </div>
           </div>
           <div class="p-4 space-y-2">
+            <span
+              v-if="doc.type"
+              class="inline-flex items-center rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.14em] text-accent"
+            >
+              {{ formatDocumentType(doc.type) }}
+            </span>
             <h4 class="line-clamp-2 text-sm font-bold leading-snug text-gray-900 group-hover:text-primary dark:text-white">
               {{ doc.title }}
             </h4>
@@ -243,6 +236,11 @@ const formatDate = (dateString: string) => {
     month: "short",
     year: "numeric",
   });
+};
+
+const formatDocumentType = (type: string) => {
+  if (!type) return "";
+  return type.replace(/_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
 };
 
 definePageMeta({

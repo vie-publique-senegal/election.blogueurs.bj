@@ -55,15 +55,17 @@ const DEPT_COLORS: Record<string, string> = {
   Kouffo: '#be185d',
   Littoral: '#ea580c',
   Mono: '#4f46e5',
+  Oueme: '#16a34a',
   'Ouémé': '#16a34a',
   Plateau: '#ca8a04',
   Zou: '#9333ea',
 }
 
 function getFeatureColor(feature: any): string {
-  const coalition = feature.properties?.coalition_gagnante
-  if (coalition?.color) return coalition.color
-  return DEPT_COLORS[feature.properties?.departement] || '#6b7280'
+  const dept = String(feature.properties?.departement || '').trim()
+  if (!dept) return '#6b7280'
+  const normalizedDept = dept.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  return DEPT_COLORS[dept] || DEPT_COLORS[normalizedDept] || '#6b7280'
 }
 
 function style(feature: any) {
@@ -81,9 +83,9 @@ function style(feature: any) {
 function onEachFeature(feature: any, layer: any) {
   // Tooltip avec le nom du département
   layer.bindTooltip(feature.properties?.departement || '', {
-    permanent: false,
+    permanent: true,
     direction: 'center',
-    className: 'dept-tooltip',
+    className: 'dept-label',
   })
 
   layer.on({
@@ -458,18 +460,19 @@ const stats = computed(() => {
 </template>
 
 <style>
-.dept-tooltip {
-  background: rgba(17, 24, 39, 0.9) !important;
-  color: #fff !important;
+.dept-label {
+  background: transparent !important;
   border: none !important;
-  border-radius: 8px !important;
-  padding: 4px 10px !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+  box-shadow: none !important;
+  color: #f9fafb !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
   letter-spacing: 0.02em;
+  padding: 0 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
 }
-.dept-tooltip::before {
+.dept-label::before {
   display: none !important;
 }
 </style>

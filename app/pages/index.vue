@@ -94,17 +94,18 @@
         </h3>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="flex overflow-x-auto gap-6 pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         <NewsCard
           v-for="article in latestNews.slice(0, 3)"
           :key="article.id"
           :article="article"
+          class="w-[280px] sm:w-[320px] shrink-0 snap-start"
         />
         <template v-if="loadingNews && latestNews.length === 0">
           <div
             v-for="n in 3"
             :key="n"
-            class="h-72 rounded-3xl bg-gray-50 dark:bg-gray-800/50"
+            class="h-72 w-[280px] sm:w-[320px] shrink-0 snap-start rounded-3xl bg-gray-50 dark:bg-gray-800/50"
           />
         </template>
       </div>
@@ -131,11 +132,11 @@
         </h2>
       </div>
 
-      <div v-if="loadingDocs && latestDocs.length === 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div v-if="loadingDocs && latestDocs.length === 0" class="flex overflow-x-auto gap-6 pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         <div
           v-for="n in 3"
           :key="n"
-          class="flex gap-3 rounded-xl bg-white p-2.5 shadow-sm dark:bg-gray-800"
+          class="flex w-[280px] sm:w-[320px] shrink-0 snap-start gap-3 rounded-xl bg-white p-2.5 shadow-sm dark:bg-gray-800"
         >
           <div class="h-14 w-16 shrink-0 rounded-lg bg-gray-100 dark:bg-gray-700" />
           <div class="flex flex-1 flex-col justify-between py-0.5 space-y-2">
@@ -145,12 +146,12 @@
         </div>
       </div>
 
-      <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div v-else class="flex overflow-x-auto gap-6 pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         <NuxtLink
           v-for="doc in latestDocs.filter(d => d.type !== 'pv').slice(0, 3)"
           :key="doc.id"
           :to="`/documents/${doc.slug}`"
-          class="group flex flex-col rounded-2xl bg-white shadow-sm ring-1 ring-gray-100 overflow-hidden transition-all active:scale-[0.98] hover:shadow-md dark:bg-gray-800 dark:ring-gray-600"
+          class="w-[260px] sm:w-[280px] shrink-0 snap-start group flex flex-col rounded-2xl bg-white shadow-sm ring-1 ring-gray-100 overflow-hidden transition-all active:scale-[0.98] hover:shadow-md dark:bg-gray-800 dark:ring-gray-600"
         >
           <div class="h-40 w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
             <CmsImage

@@ -204,23 +204,23 @@ const stats = computed(() => {
     </LMap>
 
     <!-- Barre stats en haut -->
-    <div class="absolute top-4 left-4 right-4 z-20 pointer-events-none">
-      <div class="inline-flex items-center gap-4 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl px-4 py-2.5 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 pointer-events-auto">
-        <div class="flex items-center gap-2">
+    <div class="absolute top-4 left-4 right-4 z-20 pointer-events-none flex justify-center">
+      <div class="flex md:inline-flex overflow-x-auto items-center gap-4 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl px-4 py-2.5 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-gray-200 dark:border-gray-700 pointer-events-auto max-w-full [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <div class="flex items-center gap-2 shrink-0">
           <span class="text-lg">🗳️</span>
           <div>
             <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Départements</p>
             <p class="text-sm font-black text-gray-900 dark:text-white">{{ stats.departments }}</p>
           </div>
         </div>
-        <div v-if="stats.totalVoters" class="flex items-center gap-2 border-l pl-4 border-gray-200 dark:border-gray-700">
+        <div v-if="stats.totalVoters" class="flex items-center gap-2 border-l pl-4 border-gray-200 dark:border-gray-700 shrink-0">
           <span class="text-lg">👥</span>
           <div>
             <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Électeurs</p>
             <p class="text-sm font-black text-gray-900 dark:text-white">{{ formatNumber(stats.totalVoters) }}</p>
           </div>
         </div>
-        <div v-if="stats.totalOffices" class="flex items-center gap-2 border-l pl-4 border-gray-200 dark:border-gray-700">
+        <div v-if="stats.totalOffices" class="flex items-center gap-2 border-l pl-4 border-gray-200 dark:border-gray-700 shrink-0">
           <span class="text-lg">🏛️</span>
           <div>
             <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Bureaux</p>

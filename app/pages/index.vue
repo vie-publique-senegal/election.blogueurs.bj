@@ -147,7 +147,7 @@
 
       <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <NuxtLink
-          v-for="doc in latestDocs.slice(0, 3)"
+          v-for="doc in latestDocs.filter(d => d.type !== 'pv').slice(0, 3)"
           :key="doc.id"
           :to="`/documents/${doc.slug}`"
           class="group flex flex-col rounded-2xl bg-white shadow-sm ring-1 ring-gray-100 overflow-hidden transition-all active:scale-[0.98] hover:shadow-md dark:bg-gray-800 dark:ring-gray-600"
@@ -211,7 +211,7 @@ import { useNews } from "~/composables/useNews";
 // Data Logic
 const candidatesStore = useElectionCandidates();
 const newsStore = useNews({ limit: 3 });
-const docsStore = useDocuments({ limit: 3 });
+const docsStore = useDocuments({ limit: 9 });
 
 // Extraction des données réactives
 const { presidentialTickets, loading: loadingCandidates } = candidatesStore;

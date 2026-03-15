@@ -13,7 +13,8 @@ const props = defineProps<Props>()
 const selectedDepartement = ref<any>(null)
 const isMobile = ref(false)
 const geojsonLayerRef = ref<any>(null)
-const darkTiles = ref(true)
+const colorMode = useColorMode()
+const darkTiles = computed(() => colorMode.value === 'dark')
 
 const tileUrl = computed(() =>
   darkTiles.value
@@ -205,16 +206,6 @@ const stats = computed(() => {
     <!-- Barre stats en haut -->
     <div class="absolute top-4 left-4 right-4 z-20 pointer-events-none">
       <div class="inline-flex items-center gap-4 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl px-4 py-2.5 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 pointer-events-auto">
-        <!-- Theme toggle -->
-        <button
-          type="button"
-          class="flex h-7 w-7 items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-          title="Changer le thème de la carte"
-          @click="darkTiles = !darkTiles"
-        >
-          <UIcon :name="darkTiles ? 'i-heroicons-sun' : 'i-heroicons-moon'" class="h-4 w-4 text-gray-700 dark:text-gray-300" />
-        </button>
-        <div class="h-6 w-px bg-gray-200 dark:bg-gray-700" />
         <div class="flex items-center gap-2">
           <span class="text-lg">🗳️</span>
           <div>

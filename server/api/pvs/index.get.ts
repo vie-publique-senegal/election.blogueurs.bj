@@ -1,59 +1,57 @@
 import { readItems } from "@directus/sdk";
 
-const ALLOWED_SORTS = ["-publish_date", "publish_date", "title", "-title"];
-
 export default defineEventHandler(async (event) => {
   const query = getQuery(event);
   const limit = parseInt(query.limit as string) || 12;
   const page = parseInt(query.page as string) || 1;
   const offset = (page - 1) * limit;
-  const searchValue = ((query.search as string) || "").trim();
-  const electionId = query.election_id as string | undefined;
-  const sort = ALLOWED_SORTS.includes(query.sortBy as string)
-    ? (query.sortBy as string)
-    : "-publish_date";
+  const department = (query.department as string || "").trim();
+  const municipality = (query.municipality as string || "").trim();
+  const tour = (query.tour as string || "").trim();
 
   try {
     const directus = getCmsClient();
 
-    const filter: any = {
-      _and: [
-        { status: { _eq: "published" } },
-        { type: { _eq: "pv" } },
-      ],
-    };
+    const filter: any = { _and: [{ status: { _eq: "published" } }] };
 
-    // Filtrer par élection si demandé (via junction elections_documents)
-    if (electionId) {
-      const junctions = await directus.request(
-        readItems("elections_documents", {
-          fields: ["documents_id"],
-          filter: { elections_id: { _eq: Number(electionId) || electionId } },
+    if (department) filter._and.push({ department: { _eq: department } });
+    if (municipality) filter._and.push({ municipality: { _eq: municipality } });
+    if (tour) filter._and.push({ tour: { _eq: tour } });
+
+    const [data, countItems] = await Promise.all([
+      directus.request(
+        readItems("election_pvs", {
+          fields: [
+            "id",
+            "date_created",
+            "tour",
+            "department",
+            "municipality",
+            "bureau",
+            "image.id",
+            "election.id",
+            "election.name",
+            "election.year",
+          ],
+          filter,
+          limit,
+          offset,
+          sort: ["-date_created"],
+        })
+      ),
+      directus.request(
+        readItems("election_pvs", {
+          fields: ["id"],
+          filter,
           limit: -1,
         })
-      );
-      const docIds = junctions.map((j: any) => j.documents_id).filter(Boolean);
-      if (docIds.length === 0) {
-        return { data: [], total: 0 };
-      }
-      filter._and.push({ id: { _in: docIds } });
-    }
+      ),
+    ]);
 
-    const data = await directus.request(
-      readItems("documents", {
-        fields: ["id", "title", "slug", "publish_date", "file.id", "file.type", "file.filename_download", "description", "type", "cover_image"],
-        filter,
-        limit,
-        offset,
-        sort: [sort],
-        ...(searchValue ? { search: searchValue } : {}),
-      })
-    );
+    const total = (countItems as any[]).length;
 
-    return { data, total: data.length + offset };
+    return { data, total };
   } catch (error: any) {
-    throw createError(
-      safeErrorMessage(error, "Impossible de récupérer les PVs")
-    );
+    throw createError(safeErrorMessage(error, "Impossible de récupérer les PVs"));
   }
 });

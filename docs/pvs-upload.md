@@ -2,13 +2,19 @@
 
 ## Vue d'ensemble
 
-Les observateurs électoraux authentifiés peuvent soumettre des Procès-Verbaux (PDF ou image) depuis la page `/pvs`. Les PVs soumis arrivent en `draft` dans Directus et sont publiés manuellement par un administrateur.
+Les observateurs électoraux authentifiés peuvent soumettre des photos de Procès-Verbaux depuis la page `/pvs`. Les PVs soumis arrivent en `draft` dans Directus et sont publiés manuellement par un administrateur. Le feature est contrôlé par un toggle par élection (`pv_upload_active`).
 
 ---
 
 ## Configuration Directus (à faire une seule fois)
 
-### 1. Créer le rôle
+### 1. Appliquer le schéma
+
+Utiliser `docs/election_pvs-schema.json` pour créer la collection `election_pvs` via `PATCH /schema/apply`.
+
+Ajouter également le champ `pv_upload_active` (boolean, défaut `false`) à la collection `elections` (décrit dans `_comment_elections_patch` du même fichier).
+
+### 2. Créer le rôle
 
 **Settings → Roles & Permissions → Create Role**
 
@@ -17,18 +23,21 @@ Nom : `Observateur Electoral`
 | Collection | Permission | Notes |
 |---|---|---|
 | `directus_files` | Create | — |
-| `documents` | Create | Limiter aux champs : `title`, `description`, `file`, `publish_date` |
-| `elections_documents` | Create | — |
+| `election_pvs` | Create | Limiter aux champs : `tour`, `department`, `municipality`, `bureau`, `image` |
 
-> Dans les presets de champ du rôle, forcer `type = "pv"` et `status = "draft"` pour que les observateurs ne puissent pas publier directement.
+> Dans les presets du rôle, forcer `status = "draft"` pour que les observateurs ne puissent pas publier directement.
 
-### 2. Créer les utilisateurs autorisés
+### 3. Créer les utilisateurs autorisés
 
 **User Management → Create User**
 
 - Email + mot de passe → communiquer à l'observateur
 - Rôle : `Observateur Electoral`
 - Statut : `Active`
+
+### 4. Activer le feature toggle
+
+Dans l'élection concernée : cocher **"Upload de PVs activé"** (`pv_upload_active = true`). Une seule élection active à la fois.
 
 ---
 
@@ -38,39 +47,43 @@ Nom : `Observateur Electoral`
 1. L'observateur va sur /pvs → clique "Connexion"
 2. Saisit ses identifiants Directus
 3. Le token est stocké dans un cookie httpOnly (session ~15 min à 1h)
-4. Clique "Uploader un PV" → remplit le formulaire :
-   - Titre (ex: "PV Bureau 001 — Cotonou 1er")
-   - Élection (optionnel, depuis la liste)
-   - Localité / Bureau de vote (optionnel)
-   - Fichier : PDF ou image (max 20 Mo)
-5. Soumission → le PV est créé en status=draft dans Directus
+4. Clique "Uploader un PV" (visible uniquement si pv_upload_active = true) → remplit le formulaire :
+   - Tour (1er ou 2ème tour)
+   - Département (dropdown depuis election_map_national)
+   - Commune (cascade filtrée par département)
+   - Bureau de vote (texte libre, ex: "Bureau 003")
+   - Photo du PV (JPG, PNG, WEBP — max 20 Mo)
+5. Soumission → PV créé en status=draft dans election_pvs (élection auto-détectée)
 6. L'administrateur publie le PV dans Directus → il apparaît sur /pvs
 ```
 
 ---
 
-## Fichiers créés
+## Fichiers
 
 ```
 server/api/auth/
-  login.post.ts       # Proxy Directus auth → cookie httpOnly
-  logout.post.ts      # Révocation de session
-  me.get.ts           # Validation du cookie
+  login.post.ts              # Proxy Directus auth → cookie httpOnly (avec rate limiting)
+  logout.post.ts             # Clear cookie
+  me.get.ts                  # Validation du cookie courant
 
 server/api/pvs/
-  index.get.ts        # Liste des PVs publiés (search, filtre élection, pagination)
-  upload.post.ts      # Upload fichier + création document Directus
+  index.get.ts               # Liste des PVs publiés (filtre dept/commune/tour, pagination)
+  upload.post.ts             # Upload image + création election_pvs
+  active-election.get.ts     # Élection active (pv_upload_active = true)
+  departments.get.ts         # Départements distincts (depuis election_map_national)
+  municipalities.get.ts      # Communes filtrées par département
 
 app/composables/
-  useAuth.ts          # État d'authentification partagé (useState)
-  usePvs.ts           # Fetch + filtres PVs
+  useAuth.ts                 # État d'authentification partagé (useState)
+  usePvs.ts                  # Fetch + filtres PVs (ElectionPv interface)
 
 app/components/
-  PvLoginModal.vue    # Formulaire de connexion
-  PvUploadModal.vue   # Formulaire d'upload
+  PvLoginModal.vue           # Formulaire de connexion (avec countdown lockout)
+  PvUploadModal.vue          # Formulaire d'upload (tour, dept/commune cascade, bureau, image)
 
 app/pages/pvs/
-  index.vue           # Page /pvs (grille + filtres + visionneuse)
+  index.vue                  # Page /pvs (grille + filtres + lightbox)
 ```
 
 ---
@@ -78,8 +91,11 @@ app/pages/pvs/
 ## Notes techniques
 
 - **Token** : seul l'`access_token` est stocké (cookie `cms_token`, httpOnly). Pas de refresh automatique — l'observateur se reconnecte si la session expire.
-- **Attribution** : le fichier ET le document sont créés avec le token de l'observateur. `user_created` est correctement attribué dans Directus (pas le super admin). Les contraintes du rôle Directus s'appliquent côté serveur.
-- **Rate limiting** : 5 tentatives de connexion échouées par IP déclenchent un blocage de 15 minutes (stocké en mémoire Nitro). Messages progressifs : nombre de tentatives restantes → avertissement à la dernière → blocage avec countdown visuel.
-- **Erreurs** : aucun détail technique n'est exposé à l'utilisateur. Les messages d'erreur proviennent exclusivement de `createError` côté serveur.
-- **Visionneuse** : PDF → `PdfViewerModal` (pdfjs-dist, `<ClientOnly>`). Image → lightbox natif.
+- **Attribution** : l'image ET le document `election_pvs` sont créés avec le token de l'observateur. `user_created` est correctement attribué dans Directus.
+- **Feature toggle** : le bouton "Uploader un PV" n'apparaît que si `pv_upload_active = true` sur une élection. Le serveur vérifie aussi côté API — même si l'UI est contournée, l'upload est bloqué.
+- **Collection** : `election_pvs` (dédié, pas `documents`). Schéma : `docs/election_pvs-schema.json`.
+- **Données géographiques** : départements et communes viennent de `election_map_national` (filtrés sur l'élection active). Dropdown en cascade : département → commune.
+- **Images uniquement** : JPG, PNG, WEBP. Validation côté client + côté serveur (MIME type).
+- **Rate limiting** : 5 tentatives de connexion échouées par IP déclenchent un blocage de 15 minutes. Messages progressifs + countdown visuel.
+- **Erreurs** : aucun détail technique exposé à l'utilisateur. Messages depuis `createError` côté serveur.
 - **BottomNav** : le lien "Guide" a été remplacé par "PVs" (`i-heroicons-document-check`).

@@ -28,6 +28,7 @@
           <div class="flex items-center gap-2 shrink-0">
             <template v-if="isAuthenticated">
               <UButton
+                v-if="activeElection"
                 size="xs"
                 color="primary"
                 icon="i-heroicons-arrow-up-tray"
@@ -37,6 +38,7 @@
                 Uploader un PV
               </UButton>
               <UButton
+                v-if="activeElection"
                 size="xs"
                 color="primary"
                 icon="i-heroicons-arrow-up-tray"
@@ -71,43 +73,59 @@
         </div>
 
         <!-- Filtres -->
-        <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
-          <!-- Recherche -->
-          <div class="group relative flex-1">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-              <UIcon name="i-heroicons-magnifying-glass-20-solid" class="h-4 w-4 text-gray-400 group-focus-within:text-primary transition-colors" />
-            </div>
-            <input
-              type="search"
-              :value="searchQuery"
-              placeholder="Rechercher un PV..."
-              class="block w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 py-2.5 pl-10 pr-10 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:bg-white dark:focus:bg-gray-800/80 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
-              @input="(e) => setSearchQuery((e.target as HTMLInputElement).value)"
-            />
-            <button
-              v-if="searchQuery"
-              type="button"
-              class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600"
-              @click="setSearchQuery('')"
-            >
-              <UIcon name="i-heroicons-x-mark-20-solid" class="h-4 w-4" />
-            </button>
-          </div>
-
-          <!-- Filtre par élection -->
+        <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:flex-wrap">
+          <!-- Département -->
           <div class="relative">
             <select
-              :value="electionId"
+              :value="department"
               class="appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 py-2.5 pl-3 pr-8 text-sm text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40 w-full sm:w-auto"
-              @change="(e) => setElectionId((e.target as HTMLSelectElement).value)"
+              @change="onDeptChange"
             >
-              <option value="">Toutes les élections</option>
-              <option v-for="el in elections" :key="el.id" :value="el.id">
-                {{ el.name }} ({{ el.year }})
-              </option>
+              <option value="">Tous les départements</option>
+              <option v-for="dept in departments" :key="dept" :value="dept">{{ dept }}</option>
             </select>
             <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
           </div>
+
+          <!-- Commune (cascade) -->
+          <div class="relative">
+            <select
+              :value="municipality"
+              :disabled="!department || filterMunicipalities.length === 0"
+              class="appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 py-2.5 pl-3 pr-8 text-sm text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40 w-full sm:w-auto disabled:opacity-50"
+              @change="(e) => setMunicipality((e.target as HTMLSelectElement).value)"
+            >
+              <option value="">Toutes les communes</option>
+              <option v-for="m in filterMunicipalities" :key="m" :value="m">{{ m }}</option>
+            </select>
+            <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
+          </div>
+
+          <!-- Tour -->
+          <div class="relative">
+            <select
+              :value="tour"
+              class="appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 py-2.5 pl-3 pr-8 text-sm text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40 w-full sm:w-auto"
+              @change="(e) => setTour((e.target as HTMLSelectElement).value)"
+            >
+              <option value="">Tous les tours</option>
+              <option value="1">1er tour</option>
+              <option value="2">2ème tour</option>
+            </select>
+            <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
+          </div>
+
+          <!-- Reset -->
+          <UButton
+            v-if="hasActiveFilters"
+            size="xs"
+            color="gray"
+            variant="ghost"
+            icon="i-heroicons-x-mark"
+            @click="resetFilters()"
+          >
+            Réinitialiser
+          </UButton>
         </div>
       </div>
     </header>
@@ -144,7 +162,7 @@
         </div>
         <p class="text-sm font-bold text-gray-700 dark:text-gray-300">Aucun PV disponible</p>
         <p class="mt-1 text-xs text-gray-500">
-          {{ searchQuery || electionId ? 'Aucun résultat pour ces filtres.' : 'Aucun procès-verbal publié pour le moment.' }}
+          {{ hasActiveFilters ? 'Aucun résultat pour ces filtres.' : 'Aucun procès-verbal publié pour le moment.' }}
         </p>
         <UButton v-if="hasActiveFilters" color="gray" variant="soft" size="sm" class="mt-4" @click="resetFilters()">
           Réinitialiser les filtres
@@ -162,38 +180,34 @@
           >
             <!-- Thumbnail -->
             <div class="aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-700">
-              <CmsImage
-                v-if="pv.cover_image"
-                :src="pv.cover_image"
-                :quality="40"
-                :alt="pv.title"
-                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                loading="lazy"
-              />
               <img
-                v-else-if="pv.file && isImage(pv.file.type)"
-                :src="useCmsFile(pv.file.id)"
-                :alt="pv.title"
+                v-if="pv.image?.id"
+                :src="useCmsFile(pv.image.id)"
+                :alt="`PV ${pv.municipality} · Bureau ${pv.bureau}`"
                 class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
               />
               <div v-else class="flex h-full w-full flex-col items-center justify-center gap-2 bg-primary/5">
                 <UIcon name="i-heroicons-document-check" class="h-10 w-10 text-primary/40" />
-                <span class="text-[9px] font-black uppercase tracking-widest text-primary/40">PDF</span>
               </div>
             </div>
 
             <!-- Infos -->
             <div class="p-2.5">
-              <span class="mb-1 inline-block text-[9px] font-black uppercase tracking-widest text-accent">PV</span>
-              <h3 class="line-clamp-2 text-xs font-semibold leading-snug text-gray-900 dark:text-white group-hover:text-accent sm:text-sm">
-                {{ pv.title }}
+              <div class="mb-1 flex items-center gap-1.5">
+                <span
+                  class="inline-block text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded"
+                  :class="pv.tour === '2' ? 'bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400' : 'bg-primary/10 text-primary'"
+                >
+                  {{ pv.tour === '2' ? '2ème tour' : '1er tour' }}
+                </span>
+              </div>
+              <h3 class="line-clamp-1 text-xs font-semibold leading-snug text-gray-900 dark:text-white group-hover:text-accent">
+                {{ pv.municipality }}
               </h3>
-              <p v-if="pv.description" class="mt-0.5 line-clamp-1 text-[10px] text-gray-400 dark:text-gray-500">
-                {{ pv.description }}
-              </p>
-              <time v-if="pv.publish_date" :datetime="pv.publish_date" class="mt-1.5 block text-[10px] text-gray-400 dark:text-gray-500">
-                {{ formatDate(pv.publish_date) }}
+              <p class="mt-0.5 text-[10px] text-gray-500 dark:text-gray-400">{{ pv.bureau }}</p>
+              <time :datetime="pv.date_created" class="mt-1.5 block text-[10px] text-gray-400 dark:text-gray-500">
+                {{ formatDate(pv.date_created) }}
               </time>
             </div>
           </div>
@@ -203,8 +217,8 @@
         <div v-if="totalPages > 1" class="mt-8 flex justify-center">
           <UPagination
             :model-value="currentPage"
-            :total="totalPages"
-            :page-count="1"
+            :total="total"
+            :page-count="12"
             size="sm"
             @update:model-value="setCurrentPage"
           />
@@ -212,10 +226,10 @@
       </template>
     </main>
 
-    <!-- Visionneuse image -->
+    <!-- Lightbox image -->
     <Teleport to="body">
       <div
-        v-if="selectedPv && selectedPvIsImage"
+        v-if="selectedPv"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
         @click.self="selectedPv = null"
       >
@@ -226,66 +240,74 @@
         >
           <UIcon name="i-heroicons-x-mark" class="h-5 w-5" />
         </button>
-        <img
-          v-if="selectedPv.file"
-          :src="useCmsFile(selectedPv.file.id)"
-          :alt="selectedPv.title"
-          class="max-h-[90vh] max-w-full rounded-lg object-contain shadow-2xl"
-        />
+        <div class="text-center">
+          <img
+            v-if="selectedPv.image?.id"
+            :src="useCmsFile(selectedPv.image.id)"
+            :alt="`PV ${selectedPv.municipality} · ${selectedPv.bureau}`"
+            class="max-h-[85vh] max-w-full rounded-lg object-contain shadow-2xl"
+          />
+          <p class="mt-3 text-sm font-bold text-white">{{ selectedPv.municipality }} · {{ selectedPv.bureau }}</p>
+          <p class="text-xs text-gray-400">{{ selectedPv.tour === '2' ? '2ème tour' : '1er tour' }}</p>
+        </div>
       </div>
     </Teleport>
 
-    <!-- Visionneuse PDF -->
-    <ClientOnly>
-      <PdfViewerModal
-        v-if="selectedPv && !selectedPvIsImage && selectedPvUrl"
-        :src="selectedPvUrl"
-        :title="selectedPv.title"
-        @close="selectedPv = null"
-      />
-    </ClientOnly>
-
     <!-- Modals -->
     <PvLoginModal v-model="showLoginModal" @success="showLoginModal = false" />
-    <PvUploadModal v-model="showUploadModal" :elections="elections" @success="refresh()" />
+    <PvUploadModal v-model="showUploadModal" @success="refresh()" />
   </div>
 </template>
 
 <script setup lang="ts">
-import type { Election } from '~/composables/useElections';
-import type { Pv } from '~/composables/usePvs';
+import type { ElectionPv } from '~/composables/usePvs';
 
 const { isAuthenticated, displayName, checkAuth, logout } = useAuth();
 const {
   pvs, loading, error, refresh, total, totalPages,
   currentPage, setCurrentPage,
-  searchQuery, setSearchQuery,
-  electionId, setElectionId,
+  department, municipality, tour,
+  setDepartment, setMunicipality, setTour,
   hasActiveFilters, resetFilters,
 } = usePvs({ limit: 12 });
 
 const showLoginModal = ref(false);
 const showUploadModal = ref(false);
-const selectedPv = ref<Pv | null>(null);
+const selectedPv = ref<ElectionPv | null>(null);
 
-const isImage = (mimeType?: string) =>
-  !!mimeType && mimeType.startsWith("image/");
+// Active election (pour conditionner le bouton upload)
+const { data: electionData } = useFetch("/api/pvs/active-election");
+const activeElection = computed(() => (electionData.value as any)?.data ?? null);
 
-const selectedPvIsImage = computed(() =>
-  selectedPv.value ? isImage(selectedPv.value.file?.type) : false
-);
+// Départements (pour le filtre)
+const { data: deptsData } = useFetch("/api/pvs/departments");
+const departments = computed<string[]>(() => (deptsData.value as any)?.data || []);
 
-const selectedPvUrl = computed(() =>
-  selectedPv.value?.file ? useCmsFile(selectedPv.value.file.id) : ""
-);
+// Communes en cascade sur le filtre
+const filterMunicipalities = ref<string[]>([]);
+const fetchFilterMunicipalities = async (dept: string) => {
+  if (!dept) { filterMunicipalities.value = []; return; }
+  try {
+    const res = await $fetch<any>(`/api/pvs/municipalities?department=${encodeURIComponent(dept)}`);
+    filterMunicipalities.value = res?.data || [];
+  } catch {
+    filterMunicipalities.value = [];
+  }
+};
 
-const { data: electionsData } = await useFetch<{ data: Election[] }>("/api/elections");
-const elections = computed(() => electionsData.value?.data || []);
+const onDeptChange = async (e: Event) => {
+  const val = (e.target as HTMLSelectElement).value;
+  setDepartment(val);
+  await fetchFilterMunicipalities(val);
+};
 
-onMounted(() => checkAuth());
+onMounted(() => {
+  checkAuth();
+  if (department.value) fetchFilterMunicipalities(department.value);
+});
 
-const openPv = (pv: Pv) => {
-  if (!pv.file) return;
+const openPv = (pv: ElectionPv) => {
+  if (!pv.image?.id) return;
   selectedPv.value = pv;
 };
 

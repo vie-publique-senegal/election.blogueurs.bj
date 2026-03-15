@@ -1,5 +1,7 @@
-import { createItem } from "@directus/sdk";
+import { createItem, readItems, uploadFiles } from "@directus/sdk";
 import { createDirectus, rest, staticToken } from "@directus/sdk";
+
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
@@ -11,8 +13,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 401, message: "Authentification requise" });
   }
 
-  // Valider le token et créer le client Directus avec le token utilisateur
-  // (user_created sera correctement attribué + permissions du rôle appliquées)
+  // Valider le token
   let userClient: ReturnType<typeof createDirectus>;
   try {
     await $fetch(`${cmsUrl}/users/me`, {
@@ -24,6 +25,21 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 401, message: "Session expirée, veuillez vous reconnecter" });
   }
 
+  // Vérifier qu'une élection active existe (feature toggle)
+  const adminDirectus = getCmsClient();
+  const activeElections = await adminDirectus.request(
+    readItems("elections", {
+      fields: ["id", "name"],
+      filter: { pv_upload_active: { _eq: true } },
+      limit: 1,
+    })
+  ).catch(() => []);
+
+  const activeElection = (activeElections as any[])[0];
+  if (!activeElection) {
+    throw createError({ statusCode: 403, message: "L'upload de PVs n'est pas activé pour le moment." });
+  }
+
   // Lire le formulaire multipart
   const form = await readMultipartFormData(event);
   if (!form) {
@@ -32,65 +48,70 @@ export default defineEventHandler(async (event) => {
 
   const getField = (name: string) => form.find((f) => f.name === name);
 
-  const titleField = getField("title");
   const fileField = getField("file");
+  const tourField = getField("tour");
+  const departmentField = getField("department");
+  const municipalityField = getField("municipality");
+  const bureauField = getField("bureau");
 
-  if (!titleField?.data || !fileField?.data) {
-    throw createError({ statusCode: 400, message: "Titre et fichier sont requis" });
+  if (!fileField?.data) {
+    throw createError({ statusCode: 400, message: "Le fichier est requis" });
   }
 
-  const title = titleField.data.toString("utf-8").trim();
-  const description = getField("description")?.data?.toString("utf-8").trim() || undefined;
-  const electionId = getField("election_id")?.data?.toString("utf-8").trim() || undefined;
+  const tour = tourField?.data?.toString("utf-8").trim();
+  const department = departmentField?.data?.toString("utf-8").trim();
+  const municipality = municipalityField?.data?.toString("utf-8").trim();
+  const bureau = bureauField?.data?.toString("utf-8").trim();
 
-  // 1. Upload le fichier avec le token utilisateur
+  if (!tour || !department || !municipality || !bureau) {
+    throw createError({ statusCode: 400, message: "Tour, département, commune et bureau sont requis" });
+  }
+
+  // Valider le type d'image
+  const mimeType = fileField.type || "";
+  if (!ALLOWED_IMAGE_TYPES.includes(mimeType)) {
+    throw createError({ statusCode: 400, message: "Seules les images JPG, PNG et WEBP sont acceptées" });
+  }
+
+  // 1. Upload l'image avec le token utilisateur (SDK Directus, gestion multipart correcte)
   const fileFormData = new FormData();
   fileFormData.append(
     "file",
-    new Blob([fileField.data], { type: fileField.type || "application/octet-stream" }),
-    fileField.filename || "pv"
+    new File([fileField.data], fileField.filename || "pv.jpg", { type: mimeType }),
   );
 
-  let fileId: string;
+  let imageId: string;
   try {
-    const uploadRes = await $fetch<any>(`${cmsUrl}/files`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-      body: fileFormData,
-    });
-    fileId = uploadRes?.data?.id;
-    if (!fileId) throw new Error();
-  } catch {
-    throw createError({ statusCode: 500, message: "L'upload du fichier a échoué. Vérifiez le format et la taille (max 20 Mo)." });
+    const uploaded = await userClient.request(uploadFiles(fileFormData));
+    // uploadFiles peut retourner un objet ou un tableau selon la version du SDK
+    const fileObj = Array.isArray(uploaded) ? uploaded[0] : uploaded;
+    imageId = (fileObj as any)?.id ?? (fileObj as any)?.data?.id;
+    if (!imageId) throw new Error("Directus n'a pas retourné d'ID de fichier");
+  } catch (err: any) {
+    const directusMsg = err?.errors?.[0]?.message || err?.message || String(err);
+    console.error("[pvs/upload] Erreur upload fichier Directus:", directusMsg);
+    const statusCode = err?.response?.status === 403 ? 403 : 500;
+    const userMsg = statusCode === 403
+      ? "Permissions insuffisantes pour uploader le fichier. Vérifiez le rôle Directus (directus_files.create)."
+      : "L'upload de l'image a échoué. Vérifiez le format et la taille (max 20 Mo).";
+    throw createError({ statusCode, message: userMsg });
   }
 
-  // 2. Créer le document avec le token utilisateur (user_created = observateur)
-  let docId: string | number;
+  // 2. Créer l'enregistrement election_pvs avec le token utilisateur
   try {
-    const doc = await userClient.request(
-      createItem("documents", {
-        title,
-        description,
-        type: "pv",
+    const pv = await userClient.request(
+      createItem("election_pvs", {
+        election: activeElection.id,
+        tour,
+        department,
+        municipality,
+        bureau,
+        image: imageId,
         status: "draft",
-        file: fileId,
-        publish_date: new Date().toISOString().split("T")[0],
       })
     );
-    docId = (doc as any).id;
+    return { success: true, pv_id: (pv as any).id };
   } catch {
-    throw createError({ statusCode: 403, message: "Permissions insuffisantes pour créer le document. Contactez un administrateur." });
+    throw createError({ statusCode: 403, message: "Permissions insuffisantes pour soumettre le PV. Contactez un administrateur." });
   }
-
-  // 3. Lier à l'élection si fourni (non bloquant)
-  if (electionId && docId) {
-    await userClient.request(
-      createItem("elections_documents", {
-        elections_id: Number(electionId) || electionId,
-        documents_id: docId,
-      })
-    ).catch(() => {});
-  }
-
-  return { success: true, document_id: docId };
 });

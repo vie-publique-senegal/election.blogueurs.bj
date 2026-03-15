@@ -8,12 +8,10 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex h-20 items-center justify-between">
           <NuxtLink to="/" class="flex items-center gap-2 group">
-            <div class="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl transition-transform group-hover:scale-105 shrink-0">
-              <img src="/images/logo-abb.png" alt="Elections Bénin Logo" class="h-12 w-12 sm:h-14 sm:w-14 object-contain rounded-xl" />
-            </div>
-            <div class="flex flex-col">
-              <span class="text-xs sm:text-sm font-black tracking-tighter text-gray-900 dark:text-white uppercase leading-none">Election Bénin</span>
-              <span class="text-[8px] sm:text-[9px] font-bold tracking-[0.2em] text-primary uppercase leading-none mt-1">2026</span>
+            <img src="https://blogueurs.bj/wp-content/uploads/elementor/thumbs/cropped-LOGO-AB-BENIN-scaled-1-r8y8sohj3mkavatue2ozrkdcev4cigfthhbvvt0m8i.png" alt="Elections Bénin Logo" class="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105 shrink-0 dark:bg-white/95 dark:p-1 dark:rounded-lg" />
+            <div class="hidden sm:flex flex-col mt-0.5">
+              <span class="text-[13px] sm:text-sm font-black tracking-tight text-gray-900 dark:text-white uppercase leading-none">Election Bénin</span>
+              <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.15em] text-primary uppercase leading-none mt-1">2026</span>
             </div>
           </NuxtLink>
           
@@ -47,13 +45,13 @@
         <div class="grid grid-cols-1 gap-12 lg:grid-cols-4">
           <!-- Mission -->
           <div class="space-y-6 lg:col-span-1">
-            <div class="flex items-center gap-2 group">
-              <NuxtLink to="/" class="flex h-10 w-10 items-center justify-center rounded-lg transition-transform group-hover:scale-110">
-                <img src="/images/logo-abb.png" alt="Logo ABB" class="h-9 w-9 object-contain rounded-lg" />
+            <div class="flex items-center gap-3 group">
+              <NuxtLink to="/" class="flex transition-transform group-hover:scale-110">
+                <img src="https://blogueurs.bj/wp-content/uploads/elementor/thumbs/cropped-LOGO-AB-BENIN-scaled-1-r8y8sohj3mkavatue2ozrkdcev4cigfthhbvvt0m8i.png" alt="Logo ABB" class="h-12 w-auto object-contain dark:bg-white/95 dark:p-1 dark:rounded-lg" />
               </NuxtLink>
               <div class="flex flex-col">
-                <span class="text-sm font-black tracking-tighter text-gray-900 dark:text-white uppercase leading-none">ABB</span>
-                <span class="text-[8px] font-bold tracking-[0.15em] text-primary uppercase leading-none mt-1">Guide Officiel</span>
+                <span class="text-base font-black tracking-tight text-gray-900 dark:text-white uppercase leading-none">ABB</span>
+                <span class="text-[9px] font-bold tracking-[0.2em] text-primary uppercase leading-none mt-1.5">Guide Officiel</span>
               </div>
             </div>
             <p class="text-xs font-medium leading-relaxed text-gray-500 dark:text-gray-400 max-w-xs uppercase tracking-wider">

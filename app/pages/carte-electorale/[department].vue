@@ -200,25 +200,69 @@ const localStats = computed(() => {
         <template v-else>
           <!-- Statistiques du département -->
           <div v-if="stats" class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
-            <div class="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4 text-center shadow-sm">
-              <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Communes</p>
-              <p class="mt-1 text-2xl font-black text-gray-900 dark:text-white">{{ stats.communesCount }}</p>
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 p-5 shadow-sm ring-1 ring-gray-200 dark:ring-gray-700/50 group hover:shadow-md transition-all">
+              <div class="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-primary/10 dark:bg-primary/20 transition-transform group-hover:scale-150" />
+              <div class="relative flex flex-col">
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="flex h-6 w-6 items-center justify-center rounded-md bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400">
+                    <UIcon name="i-heroicons-building-office-2" class="h-3.5 w-3.5" />
+                  </div>
+                  <p class="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">Communes</p>
+                </div>
+                <p class="text-3xl font-black tracking-tight text-gray-900 dark:text-white drop-shadow-sm">{{ stats.communesCount }}</p>
+              </div>
             </div>
-            <div class="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4 text-center shadow-sm">
-              <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Électeurs</p>
-              <p class="mt-1 text-2xl font-black text-red-600 dark:text-red-500">{{ formatNumber(stats.totalVoters) }}</p>
+
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 p-5 shadow-sm ring-1 ring-gray-200 dark:ring-gray-700/50 group hover:shadow-md transition-all">
+              <div class="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-red-500/10 dark:bg-red-500/20 transition-transform group-hover:scale-150" />
+              <div class="relative flex flex-col">
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="flex h-6 w-6 items-center justify-center rounded-md bg-red-50 dark:bg-red-900/30 text-red-500 dark:text-red-400">
+                    <UIcon name="i-heroicons-users" class="h-3.5 w-3.5" />
+                  </div>
+                  <p class="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">Électeurs</p>
+                </div>
+                <p class="text-3xl font-black tracking-tight text-red-600 dark:text-red-500 drop-shadow-sm">{{ formatNumber(stats.totalVoters) }}</p>
+              </div>
             </div>
-            <div class="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4 text-center shadow-sm">
-              <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Bureaux</p>
-              <p class="mt-1 text-2xl font-black text-gray-900 dark:text-white">{{ formatNumber(stats.totalOffices) }}</p>
+
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 p-5 shadow-sm ring-1 ring-gray-200 dark:ring-gray-700/50 group hover:shadow-md transition-all">
+              <div class="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-blue-500/10 dark:bg-blue-500/20 transition-transform group-hover:scale-150" />
+              <div class="relative flex flex-col">
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="flex h-6 w-6 items-center justify-center rounded-md bg-blue-50 dark:bg-blue-900/30 text-blue-500 dark:text-blue-400">
+                    <UIcon name="i-heroicons-inbox-arrow-down" class="h-3.5 w-3.5" />
+                  </div>
+                  <p class="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">Bureaux</p>
+                </div>
+                <p class="text-3xl font-black tracking-tight text-gray-900 dark:text-white drop-shadow-sm">{{ formatNumber(stats.totalOffices) }}</p>
+              </div>
             </div>
-            <div class="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4 text-center shadow-sm">
-              <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Lieux de vote</p>
-              <p class="mt-1 text-2xl font-black text-gray-900 dark:text-white">{{ formatNumber(stats.totalPlaces) }}</p>
+
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 p-5 shadow-sm ring-1 ring-gray-200 dark:ring-gray-700/50 group hover:shadow-md transition-all">
+              <div class="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-amber-500/10 dark:bg-amber-500/20 transition-transform group-hover:scale-150" />
+              <div class="relative flex flex-col">
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="flex h-6 w-6 items-center justify-center rounded-md bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-500">
+                    <UIcon name="i-heroicons-map-pin" class="h-3.5 w-3.5" />
+                  </div>
+                  <p class="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">Lieux</p>
+                </div>
+                <p class="text-3xl font-black tracking-tight text-gray-900 dark:text-white drop-shadow-sm">{{ formatNumber(stats.totalPlaces) }}</p>
+              </div>
             </div>
-            <div class="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4 text-center shadow-sm hidden lg:block">
-              <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Population</p>
-              <p class="mt-1 text-2xl font-black text-gray-900 dark:text-white">{{ formatNumber(stats.totalPopulation) }}</p>
+
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 p-5 shadow-sm ring-1 ring-gray-200 dark:ring-gray-700/50 group hover:shadow-md transition-all hidden lg:block">
+              <div class="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-emerald-500/10 dark:bg-emerald-500/20 transition-transform group-hover:scale-150" />
+              <div class="relative flex flex-col">
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-500">
+                    <UIcon name="i-heroicons-user-group" class="h-3.5 w-3.5" />
+                  </div>
+                  <p class="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">Population</p>
+                </div>
+                <p class="text-3xl font-black tracking-tight text-gray-900 dark:text-white drop-shadow-sm">{{ formatNumber(stats.totalPopulation) }}</p>
+              </div>
             </div>
           </div>
 

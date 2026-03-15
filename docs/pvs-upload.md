@@ -78,6 +78,8 @@ app/pages/pvs/
 ## Notes techniques
 
 - **Token** : seul l'`access_token` est stocké (cookie `cms_token`, httpOnly). Pas de refresh automatique — l'observateur se reconnecte si la session expire.
-- **Sécurité** : le fichier est uploadé via le token de l'utilisateur (permissions du rôle Directus). La création du document utilise le token admin côté serveur.
-- **Visionneuse** : PDF → `PdfViewerModal` (pdfjs-dist, client-only). Image → lightbox natif.
+- **Attribution** : le fichier ET le document sont créés avec le token de l'observateur. `user_created` est correctement attribué dans Directus (pas le super admin). Les contraintes du rôle Directus s'appliquent côté serveur.
+- **Rate limiting** : 5 tentatives de connexion échouées par IP déclenchent un blocage de 15 minutes (stocké en mémoire Nitro). Messages progressifs : nombre de tentatives restantes → avertissement à la dernière → blocage avec countdown visuel.
+- **Erreurs** : aucun détail technique n'est exposé à l'utilisateur. Les messages d'erreur proviennent exclusivement de `createError` côté serveur.
+- **Visionneuse** : PDF → `PdfViewerModal` (pdfjs-dist, `<ClientOnly>`). Image → lightbox natif.
 - **BottomNav** : le lien "Guide" a été remplacé par "PVs" (`i-heroicons-document-check`).

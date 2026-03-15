@@ -1,4 +1,5 @@
 import { createItem } from "@directus/sdk";
+import { createDirectus, rest, staticToken } from "@directus/sdk";
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
@@ -10,11 +11,14 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 401, message: "Authentification requise" });
   }
 
-  // Valider le token
+  // Valider le token et créer le client Directus avec le token utilisateur
+  // (user_created sera correctement attribué + permissions du rôle appliquées)
+  let userClient: ReturnType<typeof createDirectus>;
   try {
     await $fetch(`${cmsUrl}/users/me`, {
       headers: { Authorization: `Bearer ${token}` },
     });
+    userClient = createDirectus(cmsUrl).with(rest()).with(staticToken(token));
   } catch {
     deleteCookie(event, "cms_token", { path: "/" });
     throw createError({ statusCode: 401, message: "Session expirée, veuillez vous reconnecter" });
@@ -26,8 +30,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, message: "Formulaire invalide" });
   }
 
-  const getField = (name: string) =>
-    form.find((f) => f.name === name);
+  const getField = (name: string) => form.find((f) => f.name === name);
 
   const titleField = getField("title");
   const fileField = getField("file");
@@ -37,17 +40,16 @@ export default defineEventHandler(async (event) => {
   }
 
   const title = titleField.data.toString("utf-8").trim();
-  const descriptionField = getField("description");
-  const description = descriptionField?.data?.toString("utf-8").trim() || undefined;
-  const electionIdField = getField("election_id");
-  const electionId = electionIdField?.data?.toString("utf-8").trim() || undefined;
+  const description = getField("description")?.data?.toString("utf-8").trim() || undefined;
+  const electionId = getField("election_id")?.data?.toString("utf-8").trim() || undefined;
 
-  // 1. Upload le fichier vers Directus avec le token utilisateur
+  // 1. Upload le fichier avec le token utilisateur
   const fileFormData = new FormData();
-  const fileBlob = new Blob([fileField.data], {
-    type: fileField.type || "application/octet-stream",
-  });
-  fileFormData.append("file", fileBlob, fileField.filename || "pv");
+  fileFormData.append(
+    "file",
+    new Blob([fileField.data], { type: fileField.type || "application/octet-stream" }),
+    fileField.filename || "pv"
+  );
 
   let fileId: string;
   try {
@@ -57,16 +59,15 @@ export default defineEventHandler(async (event) => {
       body: fileFormData,
     });
     fileId = uploadRes?.data?.id;
-    if (!fileId) throw new Error("ID de fichier manquant dans la réponse");
+    if (!fileId) throw new Error();
   } catch {
     throw createError({ statusCode: 500, message: "L'upload du fichier a échoué. Vérifiez le format et la taille (max 20 Mo)." });
   }
 
-  // 2. Créer le document avec type=pv et status=draft
-  const directus = getCmsClient();
+  // 2. Créer le document avec le token utilisateur (user_created = observateur)
   let docId: string | number;
   try {
-    const doc = await directus.request(
+    const doc = await userClient.request(
       createItem("documents", {
         title,
         description,
@@ -77,24 +78,18 @@ export default defineEventHandler(async (event) => {
       })
     );
     docId = (doc as any).id;
-  } catch (err: any) {
-    throw createError(
-      safeErrorMessage(err, "Impossible de créer le document PV")
-    );
+  } catch {
+    throw createError({ statusCode: 403, message: "Permissions insuffisantes pour créer le document. Contactez un administrateur." });
   }
 
-  // 3. Lier à l'élection si fourni
+  // 3. Lier à l'élection si fourni (non bloquant)
   if (electionId && docId) {
-    try {
-      await directus.request(
-        createItem("elections_documents", {
-          elections_id: Number(electionId) || electionId,
-          documents_id: docId,
-        })
-      );
-    } catch {
-      // Non bloquant : le PV est créé même si la liaison échoue
-    }
+    await userClient.request(
+      createItem("elections_documents", {
+        elections_id: Number(electionId) || electionId,
+        documents_id: docId,
+      })
+    ).catch(() => {});
   }
 
   return { success: true, document_id: docId };

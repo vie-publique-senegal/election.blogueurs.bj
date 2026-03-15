@@ -74,14 +74,23 @@ function style(feature: any) {
     fillColor: getFeatureColor(feature),
     weight: isSelected ? 3 : 1.5,
     opacity: 1,
-    color: isSelected ? '#ffffff' : '#374151',
-    fillOpacity: isSelected ? 0.85 : 0.65,
+    color: isSelected ? '#ffffff' : 'rgba(0,0,0,0.25)',
+    fillOpacity: isSelected ? 0.95 : 0.85,
   }
 }
 
 // Interactivité GeoJSON
 function onEachFeature(feature: any, layer: any) {
-  // Tooltip avec le nom du département
+  // Appliquer la couleur directement sur le layer (plus fiable que l'option style du GeoJSON)
+  layer.setStyle({
+    fillColor: getFeatureColor(feature),
+    weight: 1.5,
+    opacity: 1,
+    color: 'rgba(0,0,0,0.3)',
+    fillOpacity: 0.85,
+  })
+
+  // Tooltip permanent avec le nom du département
   layer.bindTooltip(feature.properties?.departement || '', {
     permanent: true,
     direction: 'center',
@@ -94,7 +103,7 @@ function onEachFeature(feature: any, layer: any) {
       l.setStyle({
         weight: 3,
         color: '#ffffff',
-        fillOpacity: 0.85,
+        fillOpacity: 1,
         fillColor: getFeatureColor(feature),
       })
       l.bringToFront()
@@ -445,7 +454,7 @@ const stats = computed(() => {
     </Transition>
 
     <!-- Légende -->
-    <!-- <div class="absolute bottom-4 left-4 z-20" :class="{ 'hidden': selectedDepartement && isMobile }">
+    <div class="absolute bottom-4 left-4 z-20" :class="{ 'hidden': selectedDepartement && isMobile }">
       <div class="bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl px-4 py-3 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700">
         <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">Départements</p>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1">
@@ -455,7 +464,7 @@ const stats = computed(() => {
           </div>
         </div>
       </div>
-    </div> -->
+    </div>
   </div>
 </template>
 

@@ -65,21 +65,21 @@
         </h3>
       </div>
       <div
-        class="h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200 dark:border-gray-700"
+        class="h-[500px] sm:h-[600px] rounded-2xl overflow-hidden shadow-xl border border-gray-200 dark:border-gray-700"
       >
-        <ElectionMap />
-      </div>
-      <div class="flex justify-center pt-4">
-        <UButton
-          size="xl"
-          color="gray"
-          variant="outline"
-          to="/carte-electorale"
-          class="rounded-full px-10 py-4 font-black text-xs uppercase tracking-[0.2em] hover:bg-primary/5 hover:border-primary transition-all duration-300"
-        >
-          Explorer la carte complète
-          <UIcon name="i-heroicons-map" class="ml-2 h-5 w-5" />
-        </UButton>
+        <ClientOnly>
+          <LeiCarteBeninInteractive
+            v-if="leiDepartements.length && leiCommunes.length"
+            :departements="leiDepartements"
+            :communes="leiCommunes"
+            :minimal="true"
+          />
+          <template #fallback>
+            <div class="h-full flex items-center justify-center bg-gray-100 dark:bg-gray-700">
+              <div class="h-10 w-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+            </div>
+          </template>
+        </ClientOnly>
       </div>
     </section>
 
@@ -213,11 +213,19 @@ import { useNews } from "~/composables/useNews";
 const candidatesStore = useElectionCandidates();
 const newsStore = useNews({ limit: 3 });
 const docsStore = useDocuments({ limit: 9 });
+const { fetchDepartements, fetchCommunes } = useLeiGeo();
 
 // Extraction des données réactives
 const { presidentialTickets, loading: loadingCandidates } = candidatesStore;
 const { articles: latestNews, loading: loadingNews } = newsStore;
 const { documents: latestDocs, loading: loadingDocs } = docsStore;
+
+// LEI data
+const { data: departementsData } = await fetchDepartements();
+const { data: communesData } = await fetchCommunes();
+
+const leiDepartements = computed(() => departementsData.value?.data || []);
+const leiCommunes = computed(() => communesData.value?.data || []);
 
 // Await all data for SSR
 await Promise.all([

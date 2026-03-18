@@ -102,14 +102,22 @@
 </template>
 
 <script setup lang="ts">
-const navLinks = [
-  { text: 'Accueil', to: '/' },
-  { text: 'Candidats', to: '/candidats' },
-  { text: 'Carte', to: '/carte-electorale' },
-  { text: 'Guide', to: '/guide-electoral' },
-  { text: 'Actualités', to: '/actualites' },
-  { text: 'Documents', to: '/documents' },
-];
+const { isEnabled } = useFeatureFlags()
+
+const allNavLinks = [
+  { text: 'Accueil', to: '/', flag: null },
+  { text: 'Candidats', to: '/candidats', flag: null },
+  { text: 'Carte', to: '/carte-electorale', flag: null },
+  { text: 'Guide', to: '/guide-electoral', flag: null },
+  { text: 'Actualités', to: '/actualites', flag: null },
+  { text: 'Documents', to: '/documents', flag: null },
+  { text: 'PVs', to: '/pvs', flag: 'pvs' as const },
+  { text: 'Signalements', to: '/signalements', flag: 'incidents' as const },
+]
+
+const navLinks = computed(() =>
+  allNavLinks.filter(link => link.flag === null || isEnabled(link.flag))
+)
 
 const socialLinks = [
   { icon: 'i-simple-icons-x', href: 'https://x.com/ab_benin' },

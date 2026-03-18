@@ -91,6 +91,17 @@ export default defineNuxtConfig({
       directusUrl: process.env.CMS_API_URL,
       umamiUrl: process.env.NUXT_PUBLIC_UMAMI_URL,
       maintenanceMode: process.env.NUXT_PUBLIC_MAINTENANCE_MODE === 'true',
-    }
+
+      // ─── Feature Flags ───────────────────────────────────────────────────────
+      // Les valeurs ci-dessous sont les DÉFAUTS pour ce déploiement Bénin.
+      // Chaque flag peut être surchargé au runtime via une variable d'env.
+      // Convention Nuxt : runtimeConfig.public.features.pvs → NUXT_PUBLIC_FEATURES_PVS
+      // Voir docs/feature-flags.md pour la liste complète et les usages.
+      features: {
+        pvs:       true,   // NUXT_PUBLIC_FEATURES_PVS
+        incidents: true,   // NUXT_PUBLIC_FEATURES_INCIDENTS
+        resultats: false,  // NUXT_PUBLIC_FEATURES_RESULTATS (à venir)
+      },
+    },
   },
 })

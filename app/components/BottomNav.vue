@@ -71,7 +71,7 @@
 </template>
 
 <script setup lang="ts">
-import type { FeatureFlags } from '~/composables/useFeatureFlags'
+import { useFeatureFlags, type FeatureFlags } from '~/composables/useFeatureFlags'
 
 type NavItemKey = 'home' | 'news' | 'documents' | 'pvs' | 'map' | 'candidates' | 'incidents'
 

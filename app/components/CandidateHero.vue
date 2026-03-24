@@ -113,37 +113,11 @@
 <script setup lang="ts">
 import { useElectionCandidates } from '~/composables/useElectionCandidates';
 
-const route = useRoute();
 const candidatesStore = useElectionCandidates();
 const { presidentialTickets } = candidatesStore;
-const { elections } = useElections();
 
-const PRIORITY = ['ongoing', 'campaign', 'published', 'registration', 'scheduled'] as const;
-
-const normalizeSlug = (value: unknown): string | undefined => {
-  if (typeof value !== 'string') {
-    return undefined;
-  }
-  const normalized = value.trim();
-  if (!normalized || normalized === 'undefined' || normalized === 'null') {
-    return undefined;
-  }
-  return normalized;
-};
-
-const slugElection = computed(() => {
-  // If we're inside a [slug-election] page, use that param
-  const fromRoute = normalizeSlug(route.params.slugElection);
-  if (fromRoute) return fromRoute;
-  // Otherwise, find the default election by status priority
-  const list = elections.value || [];
-  const byStatus = PRIORITY.map(s => list.find(e => e.status === s)).find(Boolean);
-  return normalizeSlug(byStatus?.slug) || normalizeSlug(list[0]?.slug) || null;
-});
-
-const candidatesBasePath = computed(() =>
-  slugElection.value ? `/${slugElection.value}/candidats` : '/candidats'
-);
+const { activeElectionSlug } = useActiveElection();
+const candidatesBasePath = computed(() => `/${activeElectionSlug.value}/candidats`);
 
 if (candidatesStore.refresh) {
   await candidatesStore.refresh();

@@ -314,18 +314,11 @@ const props = withDefaults(defineProps<{
   minimal: false,
 });
 
-const route = useRoute();
-
-const normalizeSlug = (value: unknown): string | undefined => {
-  if (typeof value !== 'string') return undefined;
-  const normalized = value.trim();
-  if (!normalized || normalized === 'undefined' || normalized === 'null') return undefined;
-  return normalized;
-};
+const { activeElectionSlug } = useActiveElection();
 
 const mapPath = (suffix = '') => {
-  const slug = normalizeSlug(props.electionSlug) || normalizeSlug(route.params.slugElection);
-  const base = slug ? `/${slug}/carte-electorale` : '/carte-electorale';
+  const slug = props.electionSlug || activeElectionSlug.value;
+  const base = `/${slug}/carte-electorale`;
   return suffix ? `${base}/${suffix.replace(/^\//, '')}` : base;
 };
 

@@ -13,29 +13,15 @@ export const INCIDENT_TYPES = {
   AUTRE: "autre",
 } as const;
 
-export const INCIDENT_SEVERITIES = {
-  LOW: "low",
-  MEDIUM: "medium",
-  HIGH: "high",
-  CRITICAL: "critical",
-} as const;
-
 export const SCOPE_LEVELS = {
   BUREAU: "bureau",
   MUNICIPALITY: "municipality",
   DEPARTMENT: "department",
 } as const;
 
-export const REPORTER_TYPES = {
-  ANONYMOUS: "anonymous",
-  SIGNED: "signed",
-} as const;
-
 // Types dérivés
 export type IncidentType = (typeof INCIDENT_TYPES)[keyof typeof INCIDENT_TYPES];
-export type IncidentSeverity = (typeof INCIDENT_SEVERITIES)[keyof typeof INCIDENT_SEVERITIES];
 export type ScopeLevel = (typeof SCOPE_LEVELS)[keyof typeof SCOPE_LEVELS];
-export type ReporterType = (typeof REPORTER_TYPES)[keyof typeof REPORTER_TYPES];
 
 // Limites
 export const VALIDATION_LIMITS = {
@@ -76,7 +62,6 @@ export const ERROR_MESSAGES = {
   INVALID_PHONE: "Numéro de téléphone invalide (format: +229XXXXXXXX ou XXXXXXXX)",
   MUNICIPALITY_REQUIRED: "La commune est requise pour ce niveau",
   BUREAU_REQUIRED: "Le numéro de bureau est requis pour ce niveau",
-  REPORTER_NAME_REQUIRED: "Le nom est requis pour un signalement signé",
 } as const;
 
 /**
@@ -87,24 +72,10 @@ export function isValidIncidentType(value: any): value is IncidentType {
 }
 
 /**
- * Valide une sévérité
- */
-export function isValidSeverity(value: any): value is IncidentSeverity {
-  return Object.values(INCIDENT_SEVERITIES).includes(value);
-}
-
-/**
  * Valide un niveau de scope
  */
 export function isValidScopeLevel(value: any): value is ScopeLevel {
   return Object.values(SCOPE_LEVELS).includes(value);
-}
-
-/**
- * Valide un type de reporter
- */
-export function isValidReporterType(value: any): value is ReporterType {
-  return Object.values(REPORTER_TYPES).includes(value);
 }
 
 /**

@@ -1,13 +1,9 @@
 import {
   INCIDENT_TYPES,
-  INCIDENT_SEVERITIES,
   SCOPE_LEVELS,
-  REPORTER_TYPES,
   ERROR_MESSAGES,
   isValidIncidentType,
-  isValidSeverity,
   isValidScopeLevel,
-  isValidReporterType,
   isValidEmail,
   isValidPhoneBenin,
   isValidBureau,
@@ -15,20 +11,16 @@ import {
   isValidReporterName,
   isValidFile,
   type IncidentType,
-  type IncidentSeverity,
   type ScopeLevel,
-  type ReporterType,
 } from "~/shared/validation/incident-validation";
 
 export interface IncidentReportForm {
   type: IncidentType | "";
-  severity: IncidentSeverity | "";
   description: string;
   scope_level: ScopeLevel | "";
   department: number | null;
   municipality: number | null;
   bureau: string;
-  reporter_type: ReporterType;
   reporter_name: string;
   reporter_email: string;
   reporter_phone: string;
@@ -44,13 +36,11 @@ interface IncidentReportError {
 export const useIncidentReports = () => {
   const form = reactive<IncidentReportForm>({
     type: "",
-    severity: "",
     description: "",
     scope_level: "",
     department: null,
     municipality: null,
     bureau: "",
-    reporter_type: REPORTER_TYPES.ANONYMOUS,
     reporter_name: "",
     reporter_email: "",
     reporter_phone: "",
@@ -77,21 +67,6 @@ export const useIncidentReports = () => {
             message: ERROR_MESSAGES.INVALID_ENUM(
               "type",
               Object.values(INCIDENT_TYPES)
-            ),
-          };
-        }
-        break;
-
-      case "severity":
-        if (!form.severity) {
-          return { field: "severity", message: ERROR_MESSAGES.REQUIRED("sévérité") };
-        }
-        if (!isValidSeverity(form.severity)) {
-          return {
-            field: "severity",
-            message: ERROR_MESSAGES.INVALID_ENUM(
-              "sévérité",
-              Object.values(INCIDENT_SEVERITIES)
             ),
           };
         }
@@ -143,26 +118,8 @@ export const useIncidentReports = () => {
         }
         break;
 
-      case "reporter_type":
-        if (!form.reporter_type) {
-          return {
-            field: "reporter_type",
-            message: ERROR_MESSAGES.REQUIRED("mode de signalement"),
-          };
-        }
-        if (!isValidReporterType(form.reporter_type)) {
-          return {
-            field: "reporter_type",
-            message: ERROR_MESSAGES.INVALID_ENUM(
-              "type de signalant",
-              Object.values(REPORTER_TYPES)
-            ),
-          };
-        }
-        break;
-
       case "reporter_name":
-        if (form.reporter_type === REPORTER_TYPES.SIGNED) {
+        if (form.reporter_name) {
           const result = isValidReporterName(form.reporter_name);
           if (!result.valid) {
             return { field: "reporter_name", message: result.error! };
@@ -205,13 +162,11 @@ export const useIncidentReports = () => {
 
     const fieldsToValidate: (keyof IncidentReportForm)[] = [
       "type",
-      "severity",
       "description",
       "scope_level",
       "department",
       "municipality",
       "bureau",
-      "reporter_type",
       "reporter_name",
       "reporter_email",
       "reporter_phone",
@@ -248,13 +203,11 @@ export const useIncidentReports = () => {
   // Réinitialiser le formulaire
   const resetForm = () => {
     form.type = "";
-    form.severity = "";
     form.description = "";
     form.scope_level = "";
     form.department = null;
     form.municipality = null;
     form.bureau = "";
-    form.reporter_type = REPORTER_TYPES.ANONYMOUS;
     form.reporter_name = "";
     form.reporter_email = "";
     form.reporter_phone = "";
@@ -278,12 +231,10 @@ export const useIncidentReports = () => {
       const formData = new FormData();
 
       // Ajouter tous les champs de texte
-      formData.append("type", form.type);
-      formData.append("severity", form.severity);
+      if (form.type) formData.append("type", form.type);
       formData.append("description", form.description.trim());
-      formData.append("scope_level", form.scope_level);
-      formData.append("department", form.department?.toString() || "");
-      formData.append("reporter_type", form.reporter_type);
+      if (form.scope_level) formData.append("scope_level", form.scope_level);
+      if (form.department) formData.append("department", form.department.toString());
 
       if (form.municipality) {
         formData.append("municipality", form.municipality.toString());
@@ -355,8 +306,6 @@ export const useIncidentReports = () => {
     submitReport,
     // Export des constantes pour les options de formulaire
     INCIDENT_TYPES,
-    INCIDENT_SEVERITIES,
     SCOPE_LEVELS,
-    REPORTER_TYPES,
   };
 };

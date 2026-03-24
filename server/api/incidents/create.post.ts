@@ -1,14 +1,10 @@
 import { createItem, uploadFiles, readItems } from "@directus/sdk";
 import {
   INCIDENT_TYPES,
-  INCIDENT_SEVERITIES,
   SCOPE_LEVELS,
-  REPORTER_TYPES,
   ERROR_MESSAGES,
   isValidIncidentType,
-  isValidSeverity,
   isValidScopeLevel,
-  isValidReporterType,
   isValidEmail,
   isValidPhoneBenin,
   isValidBureau,
@@ -20,14 +16,12 @@ import {
 } from "~/shared/validation/incident-validation";
 
 interface IncidentReportPayload {
-  type: string;
-  severity: string;
+  type?: string;
   description: string;
-  scope_level: string;
-  department: number;
+  scope_level?: string;
+  department?: number;
   municipality?: number;
   bureau?: string;
-  reporter_type: string;
   reporter_name?: string;
   reporter_email?: string;
   reporter_phone?: string;
@@ -50,11 +44,9 @@ export default defineEventHandler(async (event) => {
 
     // Extraction des champs
     const typeRaw = getFieldString("type");
-    const severityRaw = getFieldString("severity");
     const descriptionRaw = getFieldString("description");
     const scope_levelRaw = getFieldString("scope_level");
     const departmentStr = getFieldString("department");
-    const reporter_typeRaw = getFieldString("reporter_type");
     const municipalityStr = getFieldString("municipality");
     const bureauRaw = getFieldString("bureau");
     const reporter_nameRaw = getFieldString("reporter_name");
@@ -63,45 +55,31 @@ export default defineEventHandler(async (event) => {
     const electionStr = getFieldString("election");
 
     // Validation des champs requis
-    if (!typeRaw) throw createError({ statusCode: 400, message: ERROR_MESSAGES.REQUIRED("type") });
-    if (!severityRaw) throw createError({ statusCode: 400, message: ERROR_MESSAGES.REQUIRED("severity") });
     if (!descriptionRaw) throw createError({ statusCode: 400, message: ERROR_MESSAGES.REQUIRED("description") });
-    if (!scope_levelRaw) throw createError({ statusCode: 400, message: ERROR_MESSAGES.REQUIRED("scope_level") });
-    if (!departmentStr) throw createError({ statusCode: 400, message: ERROR_MESSAGES.REQUIRED("department") });
-    if (!reporter_typeRaw) throw createError({ statusCode: 400, message: ERROR_MESSAGES.REQUIRED("reporter_type") });
 
-    // Validation des enums
-    if (!isValidIncidentType(typeRaw)) {
-      throw createError({
-        statusCode: 400,
-        message: ERROR_MESSAGES.INVALID_ENUM("type", Object.values(INCIDENT_TYPES)),
-      });
+    // Validation type (optionnel)
+    let type: string | undefined;
+    if (typeRaw) {
+      if (!isValidIncidentType(typeRaw)) {
+        throw createError({
+          statusCode: 400,
+          message: ERROR_MESSAGES.INVALID_ENUM("type", Object.values(INCIDENT_TYPES)),
+        });
+      }
+      type = typeRaw;
     }
-    const type = typeRaw;
 
-    if (!isValidSeverity(severityRaw)) {
-      throw createError({
-        statusCode: 400,
-        message: ERROR_MESSAGES.INVALID_ENUM("severity", Object.values(INCIDENT_SEVERITIES)),
-      });
+    // Validation scope_level (optionnel)
+    let scope_level: string | undefined;
+    if (scope_levelRaw) {
+      if (!isValidScopeLevel(scope_levelRaw)) {
+        throw createError({
+          statusCode: 400,
+          message: ERROR_MESSAGES.INVALID_ENUM("scope_level", Object.values(SCOPE_LEVELS)),
+        });
+      }
+      scope_level = scope_levelRaw;
     }
-    const severity = severityRaw;
-
-    if (!isValidScopeLevel(scope_levelRaw)) {
-      throw createError({
-        statusCode: 400,
-        message: ERROR_MESSAGES.INVALID_ENUM("scope_level", Object.values(SCOPE_LEVELS)),
-      });
-    }
-    const scope_level = scope_levelRaw;
-
-    if (!isValidReporterType(reporter_typeRaw)) {
-      throw createError({
-        statusCode: 400,
-        message: ERROR_MESSAGES.INVALID_ENUM("reporter_type", Object.values(REPORTER_TYPES)),
-      });
-    }
-    const reporter_type = reporter_typeRaw;
 
     // Validation description
     const descResult = isValidDescription(descriptionRaw);
@@ -111,9 +89,12 @@ export default defineEventHandler(async (event) => {
     const description = sanitizeString(descriptionRaw);
 
     // Validation IDs
-    const department = parseInt(departmentStr);
-    if (isNaN(department) || department <= 0) {
-      throw createError({ statusCode: 400, message: "department doit être un entier positif" });
+    let department: number | undefined;
+    if (departmentStr) {
+      department = parseInt(departmentStr);
+      if (isNaN(department) || department <= 0) {
+        throw createError({ statusCode: 400, message: "department doit être un entier positif" });
+      }
     }
 
     let municipality: number | undefined;
@@ -133,7 +114,7 @@ export default defineEventHandler(async (event) => {
     }
 
     // Validation conditionnelle scope_level
-    if (scope_level !== SCOPE_LEVELS.DEPARTMENT && !municipality) {
+    if (scope_level && scope_level !== SCOPE_LEVELS.DEPARTMENT && department && !municipality) {
       throw createError({ statusCode: 400, message: ERROR_MESSAGES.MUNICIPALITY_REQUIRED });
     }
 
@@ -148,18 +129,13 @@ export default defineEventHandler(async (event) => {
       bureau = sanitizeString(bureauRaw).toUpperCase();
     }
 
-    // Validation conditionnelle reporter_type
+    // Validation reporter_name (optionnel, format si fourni)
     let reporter_name: string | undefined;
-    if (reporter_type === REPORTER_TYPES.SIGNED) {
-      if (!reporter_nameRaw) {
-        throw createError({ statusCode: 400, message: ERROR_MESSAGES.REPORTER_NAME_REQUIRED });
-      }
+    if (reporter_nameRaw) {
       const nameResult = isValidReporterName(reporter_nameRaw);
       if (!nameResult.valid) {
         throw createError({ statusCode: 400, message: nameResult.error });
       }
-      reporter_name = sanitizeString(reporter_nameRaw);
-    } else if (reporter_nameRaw) {
       reporter_name = sanitizeString(reporter_nameRaw);
     }
 
@@ -184,18 +160,20 @@ export default defineEventHandler(async (event) => {
     const adminDirectus = getCmsClient();
 
     try {
-      const depts = await adminDirectus.request(
-        readItems("lei_departements", {
-          fields: ["id"],
-          filter: { id: { _eq: department }, status: { _eq: "published" } },
-          limit: 1,
-        })
-      );
-      if (!depts || depts.length === 0) {
-        throw createError({
-          statusCode: 400,
-          message: `Le département avec l'ID ${department} n'existe pas`,
-        });
+      if (department) {
+        const depts = await adminDirectus.request(
+          readItems("lei_departements", {
+            fields: ["id"],
+            filter: { id: { _eq: department }, status: { _eq: "published" } },
+            limit: 1,
+          })
+        );
+        if (!depts || depts.length === 0) {
+          throw createError({
+            statusCode: 400,
+            message: `Le département avec l'ID ${department} n'existe pas`,
+          });
+        }
       }
 
       if (municipality) {
@@ -271,15 +249,13 @@ export default defineEventHandler(async (event) => {
 
     // Créer l'incident
     const incidentData: IncidentReportPayload = {
-      type,
-      severity,
       description,
-      scope_level,
-      department,
-      reporter_type,
       status: "new",
     };
 
+    if (type) incidentData.type = type;
+    if (scope_level) incidentData.scope_level = scope_level;
+    if (department) incidentData.department = department;
     if (municipality) incidentData.municipality = municipality;
     if (bureau) incidentData.bureau = bureau;
     if (reporter_name) incidentData.reporter_name = reporter_name;

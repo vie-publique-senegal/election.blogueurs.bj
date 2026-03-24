@@ -37,7 +37,7 @@
       <!-- Formulaire -->
       <form v-if="!successMessage" @submit.prevent="handleSubmit" class="space-y-4">
         <!-- Type -->
-        <UFormGroup label="Type d'incident *" :error="getFieldError('type')">
+        <UFormGroup label="Type d'incident" :error="getFieldError('type')">
           <USelectMenu
             v-model="form.type"
             :options="typeOptions"
@@ -45,18 +45,6 @@
             value-attribute="value"
             option-attribute="label"
             @change="validateFieldRealtime('type')"
-          />
-        </UFormGroup>
-
-        <!-- Sévérité -->
-        <UFormGroup label="Sévérité *" :error="getFieldError('severity')">
-          <USelectMenu
-            v-model="form.severity"
-            :options="severityOptions"
-            placeholder="Sélectionner une sévérité"
-            value-attribute="value"
-            option-attribute="label"
-            @change="validateFieldRealtime('severity')"
           />
         </UFormGroup>
 
@@ -76,7 +64,7 @@
         </UFormGroup>
 
         <!-- Niveau -->
-        <UFormGroup label="Niveau de localisation *" :error="getFieldError('scope_level')">
+        <UFormGroup label="Niveau de localisation" :error="getFieldError('scope_level')">
           <USelectMenu
             v-model="form.scope_level"
             :options="scopeOptions"
@@ -89,7 +77,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <!-- Département -->
-          <UFormGroup label="Département *" :error="getFieldError('department')">
+          <UFormGroup label="Département" :error="getFieldError('department')">
             <USelectMenu
               v-model="form.department"
               :options="departmentOptions"
@@ -103,7 +91,7 @@
           </UFormGroup>
 
           <!-- Commune -->
-          <UFormGroup v-if="form.scope_level !== 'department'" label="Commune *" :error="getFieldError('municipality')">
+          <UFormGroup v-if="form.scope_level !== 'department'" label="Commune" :error="getFieldError('municipality')">
             <USelectMenu
               v-model="form.municipality"
               :options="municipalityOptions"
@@ -130,25 +118,13 @@
           </template>
         </UFormGroup>
 
-        <!-- Type de signalement -->
-        <UFormGroup label="Type de signalement *" :error="getFieldError('reporter_type')">
-          <URadioGroup
-            v-model="form.reporter_type"
-            :options="reporterTypeOptions"
-            @change="validateFieldRealtime('reporter_type')"
-          />
-        </UFormGroup>
-
-        <!-- Nom (si signé) -->
-        <UFormGroup v-if="form.reporter_type === 'signed'" label="Votre nom *" :error="getFieldError('reporter_name')">
+        <!-- Nom (optionnel) -->
+        <UFormGroup label="Votre nom (optionnel)" :error="getFieldError('reporter_name')">
           <UInput
             v-model="form.reporter_name"
             placeholder="Jean Doe"
             @blur="validateFieldRealtime('reporter_name')"
           />
-          <template #hint>
-            Minimum 2 caractères
-          </template>
         </UFormGroup>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -283,27 +259,13 @@ const {
   getFieldError,
   validateFieldRealtime,
   INCIDENT_TYPES,
-  INCIDENT_SEVERITIES,
   SCOPE_LEVELS,
-  REPORTER_TYPES,
 } = useIncidentReports();
-
-const severityOptions = [
-  { label: "Basse", value: INCIDENT_SEVERITIES.LOW },
-  { label: "Moyenne", value: INCIDENT_SEVERITIES.MEDIUM },
-  { label: "Haute", value: INCIDENT_SEVERITIES.HIGH },
-  { label: "Critique", value: INCIDENT_SEVERITIES.CRITICAL },
-];
 
 const scopeOptions = [
   { label: "Département", value: SCOPE_LEVELS.DEPARTMENT },
   { label: "Commune", value: SCOPE_LEVELS.MUNICIPALITY },
   { label: "Bureau de vote", value: SCOPE_LEVELS.BUREAU },
-];
-
-const reporterTypeOptions = [
-  { label: "Anonyme", value: REPORTER_TYPES.ANONYMOUS },
-  { label: "Signé", value: REPORTER_TYPES.SIGNED },
 ];
 
 // Départements et communes
@@ -331,30 +293,20 @@ const municipalityOptions = computed(() => {
   return municipalities.value.map((m) => ({ label: m.nom, value: m.id }));
 });
 
-// Vérifier si le formulaire est valide (tous les champs requis sont remplis)
+// Vérifier si le formulaire est valide (seule la description est obligatoire)
 const isFormValid = computed(() => {
-  // Champs toujours requis
-  if (!form.type || !form.severity || !form.description || !form.scope_level || !form.department || !form.reporter_type) {
+  // Seule la description est requise
+  if (!form.description || form.description.trim().length < 10) {
     return false;
   }
 
-  // Description minimum 10 caractères
-  if (form.description.trim().length < 10) {
-    return false;
-  }
-
-  // Commune requise si scope_level n'est pas "department"
-  if (form.scope_level !== SCOPE_LEVELS.DEPARTMENT && !form.municipality) {
+  // Commune requise si scope_level est renseigné et n'est pas "department"
+  if (form.scope_level && form.scope_level !== SCOPE_LEVELS.DEPARTMENT && form.department && !form.municipality) {
     return false;
   }
 
   // Bureau requis si scope_level est "bureau"
   if (form.scope_level === SCOPE_LEVELS.BUREAU && !form.bureau) {
-    return false;
-  }
-
-  // Nom requis si reporter_type est "signed"
-  if (form.reporter_type === REPORTER_TYPES.SIGNED && (!form.reporter_name || form.reporter_name.trim().length < 2)) {
     return false;
   }
 

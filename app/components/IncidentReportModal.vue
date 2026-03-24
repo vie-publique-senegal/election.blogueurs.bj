@@ -107,15 +107,12 @@
         </div>
 
         <!-- Bureau -->
-        <UFormGroup v-if="form.scope_level === 'bureau'" label="Bureau de vote *" :error="getFieldError('bureau')">
+        <UFormGroup v-if="form.scope_level === 'bureau'" label="Bureau de vote" :error="getFieldError('bureau')">
           <UInput
             v-model="form.bureau"
             placeholder="Ex: BV-001 ou 123"
             @blur="validateFieldRealtime('bureau')"
           />
-          <template #hint>
-            Format alphanumérique (lettres et chiffres acceptés)
-          </template>
         </UFormGroup>
 
         <!-- Nom (optionnel) -->
@@ -129,16 +126,13 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <!-- Email -->
-          <UFormGroup label="Email (recommandé)" :error="getFieldError('reporter_email')">
+          <UFormGroup label="Email (optionnel)" :error="getFieldError('reporter_email')">
             <UInput
               v-model="form.reporter_email"
               type="email"
               placeholder="votre@email.com"
               @blur="validateFieldRealtime('reporter_email')"
             />
-            <template v-if="!getFieldError('reporter_email')" #hint>
-              Pour recevoir une confirmation
-            </template>
           </UFormGroup>
 
           <!-- Téléphone -->
@@ -149,9 +143,6 @@
               placeholder="+229XXXXXXXX ou XXXXXXXX"
               @blur="validateFieldRealtime('reporter_phone')"
             />
-            <template v-if="!getFieldError('reporter_phone')" #hint>
-              Format: +229XXXXXXXX
-            </template>
           </UFormGroup>
         </div>
 
@@ -302,11 +293,6 @@ const isFormValid = computed(() => {
 
   // Commune requise si scope_level est renseigné et n'est pas "department"
   if (form.scope_level && form.scope_level !== SCOPE_LEVELS.DEPARTMENT && form.department && !form.municipality) {
-    return false;
-  }
-
-  // Bureau requis si scope_level est "bureau"
-  if (form.scope_level === SCOPE_LEVELS.BUREAU && !form.bureau) {
     return false;
   }
 

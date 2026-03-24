@@ -73,13 +73,13 @@
 <script setup lang="ts">
 import { useFeatureFlags, type FeatureFlags } from '~/composables/useFeatureFlags'
 
-type NavItemKey = 'home' | 'news' | 'documents' | 'pvs' | 'map' | 'candidates' | 'incidents'
+type NavItemKey = 'home' | 'news' | 'candidates' | 'documents' | 'pvs' | 'map' | 'incidents'
 
 const props = withDefaults(defineProps<{
   /** Items à afficher dans la barre (4 max). Le bouton Menu est toujours ajouté en 5e position. */
   items?: NavItemKey[]
 }>(), {
-  items: () => ['home', 'news', 'documents', 'pvs'],
+  items: () => ['home', 'news', 'candidates', 'pvs'],
 })
 
 const { isEnabled } = useFeatureFlags()
@@ -87,11 +87,11 @@ const route = useRoute()
 
 const REGISTRY: Record<NavItemKey, { text: string; to: string; icon: string }> = {
   home:       { text: 'Accueil',      to: '/',                 icon: 'i-heroicons-home' },
+  candidates: { text: 'Candidats',    to: '/candidats',        icon: 'i-heroicons-user-group' },
   news:       { text: 'Actus',        to: '/actualites',       icon: 'i-heroicons-newspaper' },
+  map:        { text: 'Carte',        to: '/carte-electorale', icon: 'i-heroicons-map' },
   documents:  { text: 'Documents',    to: '/documents',        icon: 'i-heroicons-document-text' },
   pvs:        { text: 'PVs',          to: '/pvs',              icon: 'i-heroicons-document-check' },
-  map:        { text: 'Carte',        to: '/carte-electorale', icon: 'i-heroicons-map' },
-  candidates: { text: 'Candidats',    to: '/candidats',        icon: 'i-heroicons-user-group' },
   incidents:  { text: 'Signalements', to: '/signalements',     icon: 'i-heroicons-flag' },
 }
 

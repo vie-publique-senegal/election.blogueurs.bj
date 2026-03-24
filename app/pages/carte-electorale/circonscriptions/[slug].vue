@@ -1,0 +1,192 @@
+<template>
+  <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div v-if="pending" class="flex items-center justify-center min-h-screen">
+      <UIcon name="i-heroicons-arrow-path" class="w-8 h-8 text-primary animate-spin" />
+    </div>
+
+    <div
+      v-else-if="!circonscription"
+      class="flex flex-col items-center justify-center min-h-screen text-center px-4"
+    >
+      <UIcon name="i-heroicons-exclamation-circle" class="w-16 h-16 text-red-500 mb-4" />
+      <h1 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Circonscription introuvable</h1>
+      <p class="text-gray-500 mb-4">La circonscription "{{ slug }}" n'existe pas dans la base LEI.</p>
+      <NuxtLink to="/carte-electorale/circonscriptions" class="text-primary hover:underline font-medium">
+        Retour aux circonscriptions
+      </NuxtLink>
+    </div>
+
+    <template v-else>
+      <div class="hidden sm:block mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
+        <UBreadcrumb
+          :links="breadcrumbLinks"
+          class="text-xs"
+        />
+      </div>
+
+      <div class="bg-gradient-to-r from-green-600 to-green-800 text-white py-8 px-4">
+        <div class="max-w-7xl mx-auto">
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">
+            {{ circonscription.name }}
+          </h1>
+          <p class="text-green-200 text-sm uppercase tracking-wider">
+            {{ circonscription.region || 'LEI Bénin' }} — LEI 2026
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+            <div class="bg-white/15 rounded-xl p-3 text-center">
+              <div class="text-xl sm:text-2xl font-black">{{ circonscription.seats || 0 }}</div>
+              <div class="text-[10px] text-green-200 uppercase tracking-wider">Sièges</div>
+            </div>
+            <div class="bg-white/15 rounded-xl p-3 text-center">
+              <div class="text-xl sm:text-2xl font-black">{{ communesForCirconscription.length }}</div>
+              <div class="text-[10px] text-green-200 uppercase tracking-wider">Communes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 py-8">
+        <h2 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+          Communes rattachées à la circonscription
+        </h2>
+
+        <div
+          v-if="!communesForCirconscription.length"
+          class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-5"
+        >
+          <div class="font-bold mb-1">Aucune commune rattachée</div>
+          <p class="text-sm">Aucune commune publiée n'est actuellement reliée à cette circonscription.</p>
+        </div>
+
+        <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <NuxtLink
+            v-for="entry in communesForCirconscription"
+            :key="entry.commune.id"
+            :to="`/carte-electorale/communes/${entry.commune.slug}`"
+            class="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-all p-4 group"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-bold text-gray-900 dark:text-white group-hover:text-green-600 transition-colors">
+                {{ entry.commune.nom }}
+              </h2>
+              <UIcon
+                name="i-heroicons-arrow-right"
+                class="w-4 h-4 text-gray-400 group-hover:text-green-600 transition-colors"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-center mb-3">
+              <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2">
+                <div class="text-sm font-bold text-gray-900 dark:text-white">
+                  {{ formatNumber(entry.commune.inscrits) }}
+                </div>
+                <div class="text-[9px] text-gray-500 uppercase">Inscrits</div>
+              </div>
+              <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2">
+                <div class="text-sm font-bold text-gray-900 dark:text-white">
+                  {{ entry.commune.nb_arrondissement }}
+                </div>
+                <div class="text-[9px] text-gray-500 uppercase">Arrondts</div>
+              </div>
+            </div>
+
+            <div v-if="entry.note" class="rounded-lg border border-amber-200 bg-amber-50 px-2 py-1.5 text-xs text-amber-900">
+              {{ entry.note }}
+            </div>
+          </NuxtLink>
+        </div>
+      </div>
+    </template>
+  </div>
+</template>
+
+<script setup lang="ts">
+import type { LeiCirconscription, LeiCommune } from "~/composables/useLeiGeo";
+
+const route = useRoute();
+const slug = computed(() => route.params.slug as string);
+
+const { fetchCirconscriptions, fetchCommunes, formatNumber } = useLeiGeo();
+
+const { data: circonscriptionsData, pending } = await fetchCirconscriptions();
+const { data: communesData } = await fetchCommunes();
+
+const circonscriptions = computed(() => (circonscriptionsData.value?.data || []) as LeiCirconscription[]);
+const communes = computed(() => (communesData.value?.data || []) as LeiCommune[]);
+
+const normalize = (value: string): string => {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+};
+
+const circonscription = computed(() =>
+  circonscriptions.value.find((item) => item.slug === slug.value)
+);
+
+const isCotonouCommune = (commune: LeiCommune) => {
+  return `${commune.nom} ${commune.slug}`.toLowerCase().includes("cotonou");
+};
+
+const isFifteenth = computed(() => normalize(circonscription.value?.name || "").includes("quinzieme"));
+const isSixteenth = computed(() => normalize(circonscription.value?.name || "").includes("seizieme"));
+
+const communesForCirconscription = computed(() => {
+  if (!circonscription.value) return [] as Array<{ commune: LeiCommune; note?: string }>;
+
+  const result: Array<{ commune: LeiCommune; note?: string }> = [];
+
+  for (const commune of communes.value) {
+    const relation = commune.circonscription_lei;
+
+    if (typeof relation === "number" && relation === circonscription.value.id) {
+      result.push({ commune });
+      continue;
+    }
+
+    if (relation && typeof relation === "object") {
+      if (relation.slug && relation.slug === circonscription.value.slug) {
+        result.push({ commune });
+        continue;
+      }
+      if (relation.id === circonscription.value.id) {
+        result.push({ commune });
+        continue;
+      }
+    }
+
+    if (isCotonouCommune(commune) && (isFifteenth.value || isSixteenth.value)) {
+      const note = isFifteenth.value
+        ? "Cas particulier Cotonou : arrondissements 1 à 6."
+        : "Cas particulier Cotonou : arrondissements 7 à 13.";
+      result.push({ commune, note });
+    }
+  }
+
+  const unique = new Map<string, { commune: LeiCommune; note?: string }>();
+  for (const item of result) unique.set(item.commune.slug, item);
+  return [...unique.values()];
+});
+
+const breadcrumbLinks = computed(() => [
+  { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
+  { label: 'Carte LEI', to: '/carte-electorale' },
+  { label: 'Circonscriptions', to: '/carte-electorale/circonscriptions' },
+  { label: circonscription.value?.name || 'Circonscription' },
+]);
+
+useSeoMeta({
+  title: computed(() =>
+    circonscription.value
+      ? `${circonscription.value.name} — LEI Bénin 2026`
+      : "Circonscription — LEI Bénin"
+  ),
+  description: computed(() =>
+    circonscription.value
+      ? `${communesForCirconscription.value.length} communes rattachées à ${circonscription.value.name}.`
+      : ""
+  ),
+});
+</script>

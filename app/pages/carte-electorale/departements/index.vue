@@ -1,0 +1,115 @@
+<template>
+  <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div class="hidden sm:block mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
+      <UBreadcrumb
+        :links="breadcrumbLinks"
+        class="text-xs"
+      />
+    </div>
+
+    <div class="bg-gradient-to-r from-green-600 to-green-800 text-white py-8 px-4">
+      <div class="max-w-7xl mx-auto">
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">Départements</h1>
+        <p class="text-green-100 text-sm max-w-2xl">
+          Vue détaillée des départements avec les principaux indicateurs LEI 2026.
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+      <div v-if="pending" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div
+          v-for="n in 8"
+          :key="`dept-skeleton-${n}`"
+          class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-4 animate-pulse"
+        >
+          <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-2/3 mb-4" />
+          <div class="grid grid-cols-2 gap-2">
+            <div class="h-14 bg-gray-100 dark:bg-gray-700 rounded-lg" />
+            <div class="h-14 bg-gray-100 dark:bg-gray-700 rounded-lg" />
+          </div>
+        </div>
+      </div>
+
+      <div
+        v-else-if="error"
+        class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-sm"
+      >
+        Impossible de charger les départements pour le moment.
+      </div>
+
+      <div
+        v-else-if="!departements.length"
+        class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-5"
+      >
+        <div class="font-bold mb-1">Aucune donnée département disponible</div>
+        <p class="text-sm">
+          Les données LEI n'ont pas encore été publiées. Revenez plus tard.
+        </p>
+      </div>
+
+      <div v-else>
+        <div class="mb-4 text-sm text-gray-600 dark:text-gray-300">
+          {{ departements.length }} départements
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <NuxtLink
+            v-for="dept in departements"
+            :key="dept.id"
+            :to="`/carte-electorale/departements/${dept.slug}`"
+            class="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-all p-4 group"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-bold text-gray-900 dark:text-white group-hover:text-green-600 transition-colors">
+                {{ dept.nom }}
+              </h2>
+              <UIcon
+                name="i-heroicons-arrow-right"
+                class="w-4 h-4 text-gray-400 group-hover:text-green-600 transition-colors"
+              />
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2">
+                <div class="text-sm font-bold text-gray-900 dark:text-white">
+                  {{ formatNumber(dept.inscrits) }}
+                </div>
+                <div class="text-[9px] text-gray-500 uppercase">Inscrits</div>
+              </div>
+              <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2">
+                <div class="text-sm font-bold text-gray-900 dark:text-white">
+                  {{ dept.nb_commune }}
+                </div>
+                <div class="text-[9px] text-gray-500 uppercase">Communes</div>
+              </div>
+            </div>
+          </NuxtLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+const { fetchDepartements, formatNumber } = useLeiGeo();
+
+const breadcrumbLinks = [
+  { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
+  { label: 'Carte LEI', to: '/carte-electorale' },
+  { label: 'Départements' },
+];
+
+const {
+  data: departementsData,
+  pending,
+  error,
+} = await fetchDepartements();
+
+const departements = computed(() => departementsData.value?.data || []);
+
+useSeoMeta({
+  title: "Départements - Carte électorale LEI 2026",
+  description:
+    "Liste des départements du Bénin avec leurs indicateurs électoraux LEI 2026.",
+});
+</script>

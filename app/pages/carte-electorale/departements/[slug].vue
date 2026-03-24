@@ -1,12 +1,13 @@
 <template>
   <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
-    <!-- Loading -->
     <div v-if="pending" class="flex items-center justify-center min-h-screen">
       <UIcon name="i-heroicons-arrow-path" class="w-8 h-8 text-primary animate-spin" />
     </div>
 
-    <!-- Error -->
-    <div v-else-if="error" class="flex flex-col items-center justify-center min-h-screen text-center px-4">
+    <div
+      v-else-if="error"
+      class="flex flex-col items-center justify-center min-h-screen text-center px-4"
+    >
       <UIcon name="i-heroicons-exclamation-circle" class="w-16 h-16 text-red-500 mb-4" />
       <h1 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Département introuvable</h1>
       <p class="text-gray-500 mb-4">Le département "{{ slug }}" n'existe pas dans la base LEI.</p>
@@ -15,28 +16,23 @@
       </NuxtLink>
     </div>
 
-    <!-- Content -->
     <template v-else-if="departement">
-      <!-- Header -->
-      <div class="bg-gradient-to-r from-green-600 to-green-800 text-white py-8 px-4">
-        <div class="max-w-5xl mx-auto">
-          <!-- Breadcrumb -->
-          <div class="flex items-center gap-2 text-green-200 text-xs font-bold uppercase tracking-wider mb-2">
-            <NuxtLink to="/carte-electorale" class="hover:text-white transition-colors">
-              Carte LEI
-            </NuxtLink>
-            <UIcon name="i-heroicons-chevron-right" class="w-3 h-3" />
-            <span class="text-white">{{ departement.nom }}</span>
-          </div>
+      <div class="hidden sm:block mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
+        <UBreadcrumb
+          :links="breadcrumbLinks"
+          class="text-xs"
+        />
+      </div>
 
+      <div class="bg-gradient-to-r from-green-600 to-green-800 text-white py-8 px-4">
+        <div class="max-w-7xl mx-auto">
           <h1 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">
-            {{ departement.nom }}
+            {{ departementTitle }}
           </h1>
           <p class="text-green-200 text-sm uppercase tracking-wider">
-            Département — LEI 2026
+            LEI 2026
           </p>
 
-          <!-- Stats row -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
             <div class="bg-white/15 rounded-xl p-3 text-center">
               <div class="text-xl sm:text-2xl font-black">{{ formatNumber(departement.inscrits) }}</div>
@@ -58,8 +54,7 @@
         </div>
       </div>
 
-      <!-- Communes Grid -->
-      <div class="max-w-5xl mx-auto px-4 py-8">
+      <div class="max-w-7xl mx-auto px-4 py-8">
         <h2 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider mb-4">
           Communes du département ({{ departement.nb_commune }})
         </h2>
@@ -68,11 +63,19 @@
           <UIcon name="i-heroicons-arrow-path" class="w-6 h-6 text-gray-400 animate-spin" />
         </div>
 
+        <div
+          v-else-if="!communes.length"
+          class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-5"
+        >
+          <div class="font-bold mb-1">Aucune commune disponible</div>
+          <p class="text-sm">Les données LEI de ce département ne sont pas encore publiées.</p>
+        </div>
+
         <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <NuxtLink
             v-for="commune in communes"
             :key="commune.id"
-            :to="`/carte-electorale/commune/${commune.slug}`"
+            :to="`/carte-electorale/communes/${commune.slug}`"
             class="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-all p-4 group"
           >
             <div class="flex items-center justify-between mb-3">
@@ -100,7 +103,6 @@
               </div>
             </div>
 
-            <!-- Genre bar -->
             <div>
               <div class="flex justify-between text-[10px] text-gray-500 mb-1">
                 <span>H {{ (100 - percentFemmes(commune)).toFixed(0) }}%</span>
@@ -116,7 +118,6 @@
           </NuxtLink>
         </div>
 
-        <!-- Footer -->
         <div class="text-center mt-8 text-xs text-gray-400">
           Source : LEI Bénin 2026 · {{ departement.nb_arrondissement }} arrondissements · {{ departement.nb_villages_quartiers }} villages/quartiers
         </div>
@@ -141,10 +142,30 @@ const { data: communesData, pending: pendingCommunes } = await fetchCommunes(
 );
 const communes = computed(() => communesData.value?.data || []);
 
+const startsWithVowel = (value: string) => /^[aeiouyhàâéèêëîïôöùûü]/i.test(value);
+const departmentArticle = (value: string) => {
+  if (startsWithVowel(value)) return `de l'${value}`;
+  if (["Borgou", "Couffo", "Littoral", "Mono", "Plateau", "Zou"].includes(value)) return `du ${value}`;
+  if (["Collines"].includes(value)) return `des ${value}`;
+  if (["Donga"].includes(value)) return `de la ${value}`;
+  return `de ${value}`;
+};
+
+const departementTitle = computed(() =>
+  departement.value ? `Département ${departmentArticle(departement.value.nom)}` : "Département"
+);
+
+const breadcrumbLinks = computed(() => [
+  { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
+  { label: 'Carte LEI', to: '/carte-electorale' },
+  { label: 'Départements', to: '/carte-electorale/departements' },
+  { label: departement.value?.nom || 'Département' },
+]);
+
 useSeoMeta({
   title: computed(() =>
     departement.value
-      ? `${departement.value.nom} — LEI Bénin 2026`
+      ? `${departementTitle.value} — LEI Bénin 2026`
       : "Département — LEI Bénin"
   ),
   description: computed(() =>

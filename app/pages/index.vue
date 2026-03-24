@@ -67,9 +67,23 @@
       <div
         class="h-[500px] sm:h-[600px] rounded-2xl overflow-hidden shadow-xl border border-gray-200 dark:border-gray-700"
       >
-        <ClientOnly>
+        <div v-if="pendingLeiMap" class="h-full flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-700 text-center px-6">
+          <div class="h-10 w-10 border-4 border-primary border-t-transparent rounded-full animate-spin mb-3" />
+          <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">Chargement de la carte électorale</p>
+          <p class="text-xs text-gray-500 mt-1">Les données LEI sont en cours de récupération.</p>
+        </div>
+        <div v-else-if="leiMapError" class="h-full flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-700 text-center px-6">
+          <UIcon name="i-heroicons-exclamation-triangle" class="w-8 h-8 text-amber-500 mb-2" />
+          <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">Carte momentanément indisponible</p>
+          <p class="text-xs text-gray-500 mt-1">Impossible de charger les données géographiques LEI.</p>
+        </div>
+        <div v-else-if="!hasLeiGeoData" class="h-full flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-700 text-center px-6">
+          <UIcon name="i-heroicons-map" class="w-8 h-8 text-gray-400 mb-2" />
+          <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">Aucune donnée cartographique disponible</p>
+          <p class="text-xs text-gray-500 mt-1">La carte sera affichée dès publication des départements et communes LEI.</p>
+        </div>
+        <ClientOnly v-else>
           <LeiCarteBeninInteractive
-            v-if="leiDepartements.length && leiCommunes.length"
             :departements="leiDepartements"
             :communes="leiCommunes"
             :minimal="true"
@@ -221,11 +235,22 @@ const { articles: latestNews, loading: loadingNews } = newsStore;
 const { documents: latestDocs, loading: loadingDocs } = docsStore;
 
 // LEI data
-const { data: departementsData } = await fetchDepartements();
-const { data: communesData } = await fetchCommunes();
+const {
+  data: departementsData,
+  pending: pendingLeiDepartements,
+  error: leiDepartementsError,
+} = await fetchDepartements();
+const {
+  data: communesData,
+  pending: pendingLeiCommunes,
+  error: leiCommunesError,
+} = await fetchCommunes();
 
 const leiDepartements = computed(() => departementsData.value?.data || []);
 const leiCommunes = computed(() => communesData.value?.data || []);
+const pendingLeiMap = computed(() => pendingLeiDepartements.value || pendingLeiCommunes.value);
+const hasLeiGeoData = computed(() => leiDepartements.value.length > 0 && leiCommunes.value.length > 0);
+const leiMapError = computed(() => !!leiDepartementsError.value || !!leiCommunesError.value);
 
 // Await all data for SSR
 await Promise.all([

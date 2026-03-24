@@ -1,34 +1,101 @@
 <template>
   <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
-    <!-- Header -->
+    <div class="hidden sm:block mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
+      <UBreadcrumb
+        :links="breadcrumbLinks"
+        class="text-xs"
+      />
+    </div>
+
     <div class="bg-gradient-to-r from-green-600 to-green-800 text-white py-8 px-4">
       <div class="max-w-7xl mx-auto">
-        <div class="flex items-center gap-2 text-green-200 text-xs font-bold uppercase tracking-wider mb-2">
-          <NuxtLink to="/" class="hover:text-white transition-colors">Accueil</NuxtLink>
-          <UIcon name="i-heroicons-chevron-right" class="w-3 h-3" />
-          <span>Carte Électorale</span>
-        </div>
         <h1 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">
           Carte Électorale du Bénin
         </h1>
         <p class="text-green-100 text-sm max-w-2xl">
           Liste Électorale Informatisée (LEI) 2026 —
-          <span class="font-bold">{{ formatNumber(totalInscrits) }} électeurs</span>
-          répartis sur {{ departements.length }} départements et {{ communes.length }} communes.
+          répartition territoriale sur {{ departements.length }} départements,
+          {{ communes.length }} communes et {{ circonscriptions.length }} circonscriptions.
         </p>
       </div>
     </div>
 
     <!-- Stats Cards -->
     <div class="max-w-7xl mx-auto px-4 -mt-4">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center">
-          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ departements.length }}</div>
-          <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Départements</div>
+      <div
+        v-if="pendingDepartements || pendingCommunes || pendingCirconscriptions"
+        class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3"
+      >
+        <div
+          v-for="n in 6"
+          :key="`stats-skeleton-${n}`"
+          class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 animate-pulse"
+        >
+          <div class="h-6 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mx-auto mb-2" />
+          <div class="h-3 bg-gray-100 dark:bg-gray-700 rounded w-4/5 mx-auto" />
         </div>
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center">
+      </div>
+
+      <div
+        v-else-if="statsError"
+        class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-sm"
+      >
+        Certaines donnees statistiques ne sont pas disponibles pour le moment. Veuillez reessayer plus tard.
+      </div>
+
+      <div
+        v-else-if="!hasStatsData"
+        class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-5"
+      >
+        <div class="font-bold mb-1">Aucune statistique LEI disponible</div>
+        <p class="text-sm">
+          Les donnees electorales ne sont pas encore publiees. Un etat vide est affiche en attendant.
+        </p>
+      </div>
+
+      <div v-else class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+        <NuxtLink
+          to="/carte-electorale/departements"
+          class="relative bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center hover:shadow-xl transition-all group"
+        >
+          <UIcon
+            name="i-heroicons-arrow-top-right-on-square"
+            class="absolute top-3 right-3 w-3.5 h-3.5 text-gray-300 dark:text-gray-500 group-hover:text-green-600 transition-colors"
+          />
+          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ departements.length }}</div>
+          <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold group-hover:text-green-600">
+            Départements
+          </div>
+        </NuxtLink>
+        <NuxtLink
+          to="/carte-electorale/communes"
+          class="relative bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center hover:shadow-xl transition-all group"
+        >
+          <UIcon
+            name="i-heroicons-arrow-top-right-on-square"
+            class="absolute top-3 right-3 w-3.5 h-3.5 text-gray-300 dark:text-gray-500 group-hover:text-green-600 transition-colors"
+          />
           <div class="text-2xl font-black text-gray-900 dark:text-white">{{ communes.length }}</div>
-          <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Communes</div>
+          <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold group-hover:text-green-600">
+            Communes
+          </div>
+        </NuxtLink>
+        <NuxtLink
+          to="/carte-electorale/circonscriptions"
+          class="relative bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center hover:shadow-xl transition-all group"
+        >
+          <UIcon
+            name="i-heroicons-arrow-top-right-on-square"
+            class="absolute top-3 right-3 w-3.5 h-3.5 text-gray-300 dark:text-gray-500 group-hover:text-green-600 transition-colors"
+          />
+          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ circonscriptions.length }}</div>
+          <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold group-hover:text-green-600">
+            Circonscriptions
+          </div>
+        </NuxtLink>
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center">
+          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ formatNumber(totalInscrits) }}</div>
+          <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Électeurs inscrits</div>
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center">
           <div class="text-2xl font-black text-gray-900 dark:text-white">{{ formatNumber(totalBureaux) }}</div>
@@ -53,12 +120,48 @@
           </p>
         </div>
         <div class="h-[600px]">
-          <ClientOnly>
+          <div
+            v-if="pendingDepartements || pendingCommunes"
+            class="h-full flex flex-col items-center justify-center text-center px-6 bg-gray-100 dark:bg-gray-700"
+          >
+            <UIcon name="i-heroicons-arrow-path" class="w-8 h-8 text-gray-400 animate-spin mb-2" />
+            <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">
+              Chargement de la carte interactive
+            </p>
+            <p class="text-xs text-gray-500 mt-1">
+              Les données LEI sont en cours de récupération.
+            </p>
+          </div>
+          <div
+            v-else-if="departementsError || communesError"
+            class="h-full flex flex-col items-center justify-center text-center px-6 bg-gray-100 dark:bg-gray-700"
+          >
+            <UIcon name="i-heroicons-exclamation-triangle" class="w-8 h-8 text-amber-500 mb-2" />
+            <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">
+              Carte indisponible pour le moment
+            </p>
+            <p class="text-xs text-gray-500 mt-1">
+              Une erreur empêche le chargement des données géographiques LEI.
+            </p>
+          </div>
+          <ClientOnly v-else>
             <LeiCarteBeninInteractive
-              v-if="departements.length && communes.length"
+              v-if="hasGeoData"
               :departements="departements"
               :communes="communes"
             />
+            <div
+              v-else
+              class="h-full flex flex-col items-center justify-center text-center px-6 bg-gray-100 dark:bg-gray-700"
+            >
+              <UIcon name="i-heroicons-map" class="w-8 h-8 text-gray-400 mb-2" />
+              <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">
+                Données insuffisantes pour afficher la carte
+              </p>
+              <p class="text-xs text-gray-500 mt-1">
+                Vérifiez la publication des départements et communes LEI.
+              </p>
+            </div>
             <template #fallback>
               <div class="h-full flex items-center justify-center bg-gray-100 dark:bg-gray-700">
                 <UIcon name="i-heroicons-arrow-path" class="w-8 h-8 text-gray-400 animate-spin" />
@@ -74,11 +177,34 @@
       <h2 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider mb-4">
         Les {{ departements.length }} départements
       </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      <div
+        v-if="pendingDepartements"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+      >
+        <div
+          v-for="n in 8"
+          :key="`dept-list-skeleton-${n}`"
+          class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-4 animate-pulse"
+        >
+          <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-2/3 mb-4" />
+          <div class="grid grid-cols-2 gap-2">
+            <div class="h-14 bg-gray-100 dark:bg-gray-700 rounded-lg" />
+            <div class="h-14 bg-gray-100 dark:bg-gray-700 rounded-lg" />
+          </div>
+        </div>
+      </div>
+      <div
+        v-else-if="!departements.length"
+        class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-5"
+      >
+        <div class="font-bold mb-1">Aucun departement à afficher</div>
+        <p class="text-sm">La liste sera disponible dés que les données LEI seront publiées.</p>
+      </div>
+      <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         <NuxtLink
           v-for="dept in departements"
           :key="dept.id"
-          :to="`/carte-electorale/departement/${dept.slug}`"
+          :to="`/carte-electorale/departements/${dept.slug}`"
           class="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-all p-4 group"
         >
           <div class="flex items-center justify-between mb-3">
@@ -116,7 +242,12 @@
 </template>
 
 <script setup lang="ts">
-const { fetchDepartements, fetchCommunes, formatNumber } = useLeiGeo();
+const { fetchDepartements, fetchCommunes, fetchCirconscriptions, formatNumber } = useLeiGeo();
+
+const breadcrumbLinks = [
+  { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
+  { label: 'Carte LEI' },
+];
 
 useSeoMeta({
   title: "Carte Électorale du Bénin — LEI 2026",
@@ -124,11 +255,50 @@ useSeoMeta({
     "Explorez la carte interactive des électeurs inscrits au Bénin. 7 834 608 électeurs répartis sur 12 départements et 77 communes. Données LEI 2026.",
 });
 
-const { data: departementsData } = await fetchDepartements();
-const { data: communesData } = await fetchCommunes();
+const {
+  data: departementsData,
+  pending: pendingDepartements,
+  error: departementsError,
+} = await fetchDepartements();
+const {
+  data: communesData,
+  pending: pendingCommunes,
+  error: communesError,
+} = await fetchCommunes();
+const {
+  data: circonscriptionsData,
+  pending: pendingCirconscriptions,
+  error: circonscriptionsError,
+} = await fetchCirconscriptions();
 
 const departements = computed(() => departementsData.value?.data || []);
 const communes = computed(() => communesData.value?.data || []);
+const circonscriptions = computed(() =>
+  (circonscriptionsData.value?.data || []).filter((item) => item.parent === null || item.parent === undefined)
+);
+
+const hasGeoData = computed(() => departements.value.length > 0 && communes.value.length > 0);
+
+const hasStatsData = computed(
+  () =>
+    departements.value.length > 0 ||
+    communes.value.length > 0 ||
+    circonscriptions.value.length > 0
+);
+
+const statsError = computed(
+  () => !!departementsError.value || !!communesError.value || !!circonscriptionsError.value
+);
+
+const communeSearchQuery = ref("");
+
+const filteredCommunes = computed(() => {
+  const query = communeSearchQuery.value.trim().toLowerCase();
+  if (!query) return [];
+  return communes.value
+    .filter((commune) => commune.nom.toLowerCase().includes(query))
+    .slice(0, 12);
+});
 
 const totalInscrits = computed(() =>
   departements.value.reduce((sum, d) => sum + d.inscrits, 0)

@@ -1,12 +1,13 @@
 <template>
   <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
-    <!-- Loading -->
     <div v-if="pending" class="flex items-center justify-center min-h-screen">
       <UIcon name="i-heroicons-arrow-path" class="w-8 h-8 text-primary animate-spin" />
     </div>
 
-    <!-- Error -->
-    <div v-else-if="error" class="flex flex-col items-center justify-center min-h-screen text-center px-4">
+    <div
+      v-else-if="error"
+      class="flex flex-col items-center justify-center min-h-screen text-center px-4"
+    >
       <UIcon name="i-heroicons-exclamation-circle" class="w-16 h-16 text-red-500 mb-4" />
       <h1 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Commune introuvable</h1>
       <p class="text-gray-500 mb-4">La commune "{{ slug }}" n'existe pas dans la base LEI.</p>
@@ -15,58 +16,45 @@
       </NuxtLink>
     </div>
 
-    <!-- Content -->
     <template v-else-if="commune">
-      <!-- Header -->
-      <div class="bg-gradient-to-r from-green-600 to-green-800 text-white py-8 px-4">
-        <div class="max-w-5xl mx-auto">
-          <!-- Breadcrumb -->
-          <div class="flex items-center gap-2 text-blue-200 text-xs font-bold uppercase tracking-wider mb-2">
-            <NuxtLink to="/carte-electorale" class="hover:text-white transition-colors">
-              Carte LEI
-            </NuxtLink>
-            <UIcon name="i-heroicons-chevron-right" class="w-3 h-3" />
-            <NuxtLink
-              :to="`/carte-electorale/departement/${commune.departement_slug}`"
-              class="hover:text-white transition-colors"
-            >
-              {{ commune.departement_slug }}
-            </NuxtLink>
-            <UIcon name="i-heroicons-chevron-right" class="w-3 h-3" />
-            <span class="text-white">{{ commune.nom }}</span>
-          </div>
+      <div class="hidden sm:block mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
+        <UBreadcrumb
+          :links="breadcrumbLinks"
+          class="text-xs"
+        />
+      </div>
 
+      <div class="bg-gradient-to-r from-green-600 to-green-800 text-white py-8 px-4">
+        <div class="max-w-7xl mx-auto">
           <h1 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">
-            {{ commune.nom }}
+            {{ communeTitle }}
           </h1>
-          <p class="text-blue-200 text-sm uppercase tracking-wider">
-            {{ commune.departement_slug }} — LEI 2026
+          <p class="text-green-200 text-sm uppercase tracking-wider">
+            {{ departementSubtitle }} — LEI 2026
           </p>
 
-          <!-- Stats row -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
             <div class="bg-white/15 rounded-xl p-3 text-center">
               <div class="text-xl sm:text-2xl font-black">{{ formatNumber(commune.inscrits) }}</div>
-              <div class="text-[10px] text-blue-200 uppercase tracking-wider">Inscrits</div>
+              <div class="text-[10px] text-green-200 uppercase tracking-wider">Inscrits</div>
             </div>
             <div class="bg-white/15 rounded-xl p-3 text-center">
               <div class="text-xl sm:text-2xl font-black">{{ percentFemmes(commune).toFixed(1) }}%</div>
-              <div class="text-[10px] text-blue-200 uppercase tracking-wider">Femmes</div>
+              <div class="text-[10px] text-green-200 uppercase tracking-wider">Femmes</div>
             </div>
             <div class="bg-white/15 rounded-xl p-3 text-center">
               <div class="text-xl sm:text-2xl font-black">{{ formatNumber(commune.nb_pv) }}</div>
-              <div class="text-[10px] text-blue-200 uppercase tracking-wider">Postes de vote</div>
+              <div class="text-[10px] text-green-200 uppercase tracking-wider">Postes de vote</div>
             </div>
             <div class="bg-white/15 rounded-xl p-3 text-center">
               <div class="text-xl sm:text-2xl font-black">{{ commune.nb_arrondissement }}</div>
-              <div class="text-[10px] text-blue-200 uppercase tracking-wider">Arrondts</div>
+              <div class="text-[10px] text-green-200 uppercase tracking-wider">Arrondts</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Filters -->
-      <div class="max-w-5xl mx-auto px-4 py-6">
+      <div class="max-w-7xl mx-auto px-4 py-6">
         <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
           <UInput
             v-model="searchQuery"
@@ -90,10 +78,8 @@
         </div>
       </div>
 
-      <!-- Table -->
-      <div class="max-w-5xl mx-auto px-4 pb-8">
+      <div class="max-w-7xl mx-auto px-4 pb-8">
         <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
-          <!-- Table Header -->
           <div class="grid grid-cols-12 gap-2 px-4 py-3 bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600 text-[10px] font-black text-gray-500 uppercase tracking-wider">
             <div class="col-span-4">Arrondissement</div>
             <div class="col-span-2 text-right cursor-pointer hover:text-gray-900" @click="toggleSort('inscrits')">
@@ -110,7 +96,6 @@
             </div>
           </div>
 
-          <!-- Table Body -->
           <div v-if="pendingArrondissements" class="p-8 text-center">
             <UIcon name="i-heroicons-arrow-path" class="w-6 h-6 text-gray-400 animate-spin" />
           </div>
@@ -123,7 +108,6 @@
               :key="arr.id"
               class="border-b border-gray-100 dark:border-gray-700 last:border-b-0"
             >
-              <!-- Row -->
               <div
                 class="grid grid-cols-12 gap-2 px-4 py-3 items-center cursor-pointer hover:bg-blue-50 dark:hover:bg-gray-700 transition-colors"
                 @click="toggleExpand(arr.slug)"
@@ -157,7 +141,6 @@
                 </div>
               </div>
 
-              <!-- Expanded Villages -->
               <Transition name="expand">
                 <div
                   v-if="expandedRows.has(arr.slug)"
@@ -192,7 +175,6 @@
           </div>
         </div>
 
-        <!-- Footer -->
         <div class="text-center mt-6 text-xs text-gray-400">
           Source : LEI Bénin 2026 · {{ commune.nb_arrondissement }} arrondissements · {{ commune.nb_villages_quartiers }} villages/quartiers
         </div>
@@ -202,7 +184,7 @@
 </template>
 
 <script setup lang="ts">
-import type { LeiArrondissement, LeiVillage } from "~/composables/useLeiGeo";
+import type { LeiArrondissement, LeiDepartement, LeiVillage } from "~/composables/useLeiGeo";
 
 const route = useRoute();
 const slug = computed(() => route.params.slug as string);
@@ -210,6 +192,7 @@ const slug = computed(() => route.params.slug as string);
 const {
   fetchCommuneBySlug,
   fetchArrondissements,
+  fetchDepartements,
   fetchVillages,
   percentFemmes,
   formatNumber,
@@ -218,15 +201,54 @@ const {
 const { data: communeData, pending, error } = await fetchCommuneBySlug(slug);
 const commune = computed(() => communeData.value?.data);
 
+const { data: departementsData } = await fetchDepartements();
+const departements = computed(() => (departementsData.value?.data || []) as LeiDepartement[]);
+
 const { data: arrondissementsData, pending: pendingArrondissements } =
   await fetchArrondissements(slug.value);
 const arrondissements = computed(
   () => (arrondissementsData.value?.data || []) as LeiArrondissement[]
 );
 
+const departementMap = computed<Record<string, string>>(() => {
+  return departements.value.reduce((acc, item) => {
+    acc[item.slug] = item.nom;
+    return acc;
+  }, {} as Record<string, string>);
+});
+
+const startsWithVowel = (value: string) => /^[aeiouyhàâéèêëîïôöùûü]/i.test(value);
+const departmentArticle = (value: string) => {
+  if (startsWithVowel(value)) return `de l'${value}`;
+  if (["Borgou", "Couffo", "Littoral", "Mono", "Plateau", "Zou"].includes(value)) return `du ${value}`;
+  if (["Collines"].includes(value)) return `des ${value}`;
+  if (["Donga"].includes(value)) return `de la ${value}`;
+  return `de ${value}`;
+};
+
+const departementNom = computed(() => {
+  if (!commune.value) return commune.value?.departement_slug || "";
+  return departementMap.value[commune.value.departement_slug] || commune.value.departement_slug;
+});
+
+const communeTitle = computed(() =>
+  commune.value ? `Commune de ${commune.value.nom}` : "Commune"
+);
+
+const departementSubtitle = computed(() =>
+  departementNom.value ? `Département ${departmentArticle(departementNom.value)}` : "Département"
+);
+
+const breadcrumbLinks = computed(() => [
+  { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
+  { label: 'Carte LEI', to: '/carte-electorale' },
+  { label: 'Communes', to: '/carte-electorale/communes' },
+  { label: commune.value?.nom || 'Commune' },
+]);
+
 useSeoMeta({
   title: computed(() =>
-    commune.value ? `${commune.value.nom} — LEI Bénin 2026` : "Commune — LEI Bénin"
+    commune.value ? `${communeTitle.value} — LEI Bénin 2026` : "Commune — LEI Bénin"
   ),
   description: computed(() =>
     commune.value

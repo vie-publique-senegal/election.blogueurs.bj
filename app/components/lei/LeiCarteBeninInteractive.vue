@@ -61,7 +61,7 @@
       </div>
       <NuxtLink
         v-if="!props.minimal"
-        :to="`/carte-electorale/departement/${selectedDepartement.slug}`"
+        :to="`/carte-electorale/departements/${selectedDepartement.slug}`"
         class="text-xs text-primary hover:underline mt-1 inline-block"
       >
         Voir la fiche complète
@@ -184,7 +184,7 @@
           </div>
 
           <NuxtLink
-            :to="`/carte-electorale/commune/${selectedCommune.slug}`"
+            :to="`/carte-electorale/communes/${selectedCommune.slug}`"
             class="block w-full text-white text-center py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider transition-colors hover:opacity-90"
             :style="{ backgroundColor: communeColorMap[selectedCommune.slug] || '#3b82f6' }"
           >
@@ -288,7 +288,7 @@
 
           <!-- Bouton -->
           <NuxtLink
-            :to="`/carte-electorale/commune/${selectedCommune.slug}`"
+            :to="`/carte-electorale/communes/${selectedCommune.slug}`"
             class="block w-full text-white text-center py-3 rounded-xl font-bold text-sm uppercase tracking-wider transition-colors hover:opacity-90"
             :style="{ backgroundColor: communeColorMap[selectedCommune.slug] || '#3b82f6' }"
           >
@@ -424,8 +424,8 @@ const { percentFemmes, formatNumber } = useLeiGeo();
 const { getFeatureBounds } = useGeoJson();
 
 // GeoJSON data (chargé via $fetch dans onMounted pour ClientOnly)
-const departementsGeoJson = ref<any>({ type: 'FeatureCollection', features: [] });
-const communesGeoJson = ref<any>({ type: 'FeatureCollection', features: [] });
+const departementsGeoJson = ref<{ type: 'FeatureCollection'; features: any[] }>({ type: 'FeatureCollection', features: [] });
+const communesGeoJson = ref<{ type: 'FeatureCollection'; features: any[] }>({ type: 'FeatureCollection', features: [] });
 const geoJsonReady = ref(false);
 
 // Charger les GeoJSON au montage du composant (client-only)
@@ -465,7 +465,7 @@ const filteredCommunesGeoJson = computed(() => {
 
   const deptGeoSlug = toGeoJsonDeptSlug(selectedDepartement.value.slug);
   return {
-    type: "FeatureCollection",
+    type: "FeatureCollection" as const,
     features: communesGeoJson.value.features.filter((f: any) => {
       const featureDeptSlug = normalize(f.properties[DEPT_PROP] || "");
       return featureDeptSlug === deptGeoSlug;
@@ -487,7 +487,7 @@ watch(selectedDepartement, (dept) => {
   if (dept) {
     const deptCommunesList = props.communes.filter(c => c.departement_slug === dept.slug);
     deptCommunesList.forEach((commune, index) => {
-      communeColorMap[commune.slug] = COMMUNE_COLORS[index % COMMUNE_COLORS.length];
+      communeColorMap[commune.slug] = COMMUNE_COLORS[index % COMMUNE_COLORS.length] || '#6b7280';
     });
     communesKey.value++;
     // Attendre un tick pour que les couleurs soient prêtes

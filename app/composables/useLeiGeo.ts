@@ -20,6 +20,7 @@ export interface LeiCommune {
   nom: string;
   slug: string;
   departement_slug: string;
+  circonscription_lei?: number | LeiCirconscription | null;
   inscrits: number;
   hommes: number;
   femmes: number;
@@ -57,6 +58,17 @@ export interface LeiVillage {
   nb_cv: number;
 }
 
+export interface LeiCirconscription {
+  id: number;
+  name: string;
+  slug?: string;
+  type?: string;
+  nationale_type?: string;
+  seats?: number;
+  region?: string;
+  parent?: number | null;
+}
+
 /**
  * Composable pour récupérer les données LEI Bénin 2026
  */
@@ -86,6 +98,17 @@ export const useLeiGeo = () => {
     return useAsyncData<{ data: LeiCommune[] }>(key, () => $fetch(url), {
       default: () => ({ data: [] }),
     });
+  };
+
+  /**
+   * Récupère toutes les circonscriptions LEI
+   */
+  const fetchCirconscriptions = () => {
+    return useAsyncData<{ data: LeiCirconscription[] }>(
+      "lei-circonscriptions",
+      () => $fetch("/api/lei/circonscriptions"),
+      { default: () => ({ data: [] }) }
+    );
   };
 
   /**
@@ -155,6 +178,7 @@ export const useLeiGeo = () => {
   return {
     fetchDepartements,
     fetchCommunes,
+    fetchCirconscriptions,
     fetchCommuneBySlug,
     fetchDepartementBySlug,
     fetchArrondissements,

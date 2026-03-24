@@ -91,7 +91,7 @@
       <div class="space-y-6">
         <div class="flex items-center justify-between">
           <h2 class="text-xs font-black uppercase tracking-[0.25em] text-gray-400">Tickets candidats</h2>
-          <UButton variant="link" color="primary" to="/candidats" class="px-0 text-[10px] font-black uppercase tracking-widest">
+          <UButton variant="link" color="primary" :to="candidatesBasePath" class="px-0 text-[10px] font-black uppercase tracking-widest">
             Voir tous <UIcon name="i-heroicons-arrow-right" class="ml-1 h-3 w-3" />
           </UButton>
         </div>
@@ -107,6 +107,7 @@
             :president="ticket.president"
             :vice-president="ticket.vicePresident"
             :list="ticket.list"
+            :election-slug="slug"
           />
         </div>
 
@@ -128,6 +129,7 @@ import type { Election } from '~/composables/useElections';
 
 const route = useRoute();
 const slug = route.params.slug as string;
+const candidatesBasePath = computed(() => `/${slug}/candidats`);
 
 const { data: electionData, pending } = await useAsyncData(`election-${slug}`, () =>
   $fetch<{ data: Election }>(`/api/elections/${slug}`)

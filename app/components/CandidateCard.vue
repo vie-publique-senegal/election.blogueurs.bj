@@ -2,7 +2,7 @@
   <div class="card-elevated overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-gray-800/90">
     <div class="flex flex-col">
       <!-- Combined Photo Container -->
-      <NuxtLink :to="`/candidats/${list?.slug || list?.id}`" class="relative block h-52 w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
+      <NuxtLink :to="ticketPath" class="relative block h-52 w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
         <!-- President Photo (Left) -->
         <div class="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r-2 border-white dark:border-gray-800">
           <CmsImage
@@ -86,7 +86,7 @@
           block
           variant="outline"
           color="primary"
-          :to="`/candidats/${list?.slug || list?.id}`"
+          :to="ticketPath"
           class="rounded-full font-bold text-xs uppercase tracking-widest hover:bg-primary hover:text-white transition-all duration-300"
         >
           Voir le programme
@@ -102,7 +102,26 @@ interface Props {
   president?: any;
   vicePresident?: any;
   list: any;
+  electionSlug?: string;
 }
 
-defineProps<Props>();
+const props = defineProps<Props>();
+const route = useRoute();
+
+const normalizeSlug = (value: unknown): string | undefined => {
+  if (typeof value !== 'string') return undefined;
+  const normalized = value.trim();
+  if (!normalized) return undefined;
+  if (normalized === 'undefined' || normalized === 'null') return undefined;
+  return normalized;
+};
+
+const slugElection = computed(() =>
+  normalizeSlug(props.electionSlug) || normalizeSlug(route.params.slugElection)
+);
+const ticketPath = computed(() =>
+  slugElection.value
+    ? `/${slugElection.value}/candidats/${props.list?.slug || props.list?.id}`
+    : `/candidats/${props.list?.slug || props.list?.id}`
+);
 </script>

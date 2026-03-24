@@ -34,6 +34,7 @@
           :president="ticket.president"
           :vice-president="ticket.vicePresident"
           :list="ticket.list"
+          :election-slug="defaultElectionSlug"
           class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
         />
         <template v-if="loadingCandidates && featuredTickets.length === 0">
@@ -87,6 +88,7 @@
             :departements="leiDepartements"
             :communes="leiCommunes"
             :minimal="true"
+            :election-slug="defaultElectionSlug"
           />
           <template #fallback>
             <div class="h-full flex items-center justify-center bg-gray-100 dark:bg-gray-700">
@@ -221,13 +223,25 @@
 <script setup lang="ts">
 import { useDocuments } from "~/composables/useDocuments";
 import { useElectionCandidates } from "~/composables/useElectionCandidates";
+import { useElections } from "~/composables/useElections";
 import { useNews } from "~/composables/useNews";
 
 // Data Logic
 const candidatesStore = useElectionCandidates();
+const { elections } = useElections();
 const newsStore = useNews({ limit: 3 });
 const docsStore = useDocuments({ limit: 9 });
 const { fetchDepartements, fetchCommunes } = useLeiGeo();
+
+const ELECTION_STATUS_PRIORITY = ['ongoing', 'campaign', 'published', 'registration', 'scheduled'] as const;
+
+const defaultElectionSlug = computed(() => {
+  const list = elections.value || [];
+  const preferred = ELECTION_STATUS_PRIORITY
+    .map(status => list.find(item => item.status === status))
+    .find(Boolean);
+  return preferred?.slug || list[0]?.slug || undefined;
+});
 
 // Extraction des données réactives
 const { presidentialTickets, loading: loadingCandidates } = candidatesStore;

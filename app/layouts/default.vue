@@ -102,21 +102,24 @@
 </template>
 
 <script setup lang="ts">
-const { isEnabled } = useFeatureFlags()
+import { useActiveElection } from '~/composables/useActiveElection';
 
-const allNavLinks = [
+const { isEnabled } = useFeatureFlags()
+const { activeElectionSlug: slugElection } = useActiveElection()
+
+const allNavLinks = computed(() => [
   { text: 'Accueil', to: '/', flag: null },
-  { text: 'Candidats', to: '/candidats', flag: null },
-  { text: 'Carte', to: '/carte-electorale', flag: null },
+  { text: 'Candidats', to: slugElection.value ? `/${slugElection.value}/candidats` : '/candidats', flag: null },
+  { text: 'Carte', to: slugElection.value ? `/${slugElection.value}/carte-electorale` : '/carte-electorale', flag: null },
   { text: 'Guide', to: '/guide-electoral', flag: null },
   { text: 'Actualités', to: '/actualites', flag: null },
   { text: 'Documents', to: '/documents', flag: null },
   { text: 'PVs', to: '/pvs', flag: 'pvs' as const },
   { text: 'Signalements', to: '/signalements', flag: 'incidents' as const },
-]
+])
 
 const navLinks = computed(() =>
-  allNavLinks.filter(link => link.flag === null || isEnabled(link.flag))
+  allNavLinks.value.filter(link => link.flag === null || isEnabled(link.flag))
 )
 
 const socialLinks = [
@@ -125,12 +128,12 @@ const socialLinks = [
   { icon: 'i-simple-icons-instagram', href: 'https://www.instagram.com/ab_benin/' },
 ];
 
-const footerLinks = [
+const footerLinks = computed(() => [
   {
     title: 'Plateforme',
     links: [
       { text: 'Consultation', to: '/elections' },
-      { text: 'Candidats', to: '/candidats' },
+      { text: 'Candidats', to: slugElection.value ? `/${slugElection.value}/candidats` : '/candidats' },
       { text: 'Guide Électoral', to: '/guide-electoral' },
     ]
   },
@@ -143,5 +146,5 @@ const footerLinks = [
       { text: 'Confidentialité', to: '/confidentialite' },
     ]
   }
-];
+]);
 </script>

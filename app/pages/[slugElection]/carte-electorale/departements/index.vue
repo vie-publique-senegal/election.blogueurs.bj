@@ -2,7 +2,11 @@
   <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
     <div class="hidden sm:block mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
       <UBreadcrumb
-        :links="breadcrumbLinks"
+        :links="[
+          { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
+          { label: 'Carte LEI', to: mapBasePath },
+          { label: 'Départements' },
+        ]"
         class="text-xs"
       />
     </div>
@@ -57,7 +61,7 @@
           <NuxtLink
             v-for="dept in departements"
             :key="dept.id"
-            :to="`/carte-electorale/departements/${dept.slug}`"
+            :to="`${mapBasePath}/departements/${dept.slug}`"
             class="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-all p-4 group"
           >
             <div class="flex items-center justify-between mb-3">
@@ -91,13 +95,20 @@
 </template>
 
 <script setup lang="ts">
+const route = useRoute();
 const { fetchDepartements, formatNumber } = useLeiGeo();
 
-const breadcrumbLinks = [
-  { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
-  { label: 'Carte LEI', to: '/carte-electorale' },
-  { label: 'Départements' },
-];
+const normalizeSlug = (value: unknown): string | undefined => {
+  if (typeof value !== 'string') return undefined;
+  const normalized = value.trim();
+  if (!normalized || normalized === 'undefined' || normalized === 'null') return undefined;
+  return normalized;
+};
+
+const electionSlug = computed(() => normalizeSlug(route.params.slugElection));
+const mapBasePath = computed(() =>
+  electionSlug.value ? `/${electionSlug.value}/carte-electorale` : '/carte-electorale'
+);
 
 const {
   data: departementsData,
@@ -109,7 +120,6 @@ const departements = computed(() => departementsData.value?.data || []);
 
 useSeoMeta({
   title: "Départements - Carte électorale LEI 2026",
-  description:
-    "Liste des départements du Bénin avec leurs indicateurs électoraux LEI 2026.",
+  description: "Vue détaillée des départements avec les indicateurs LEI 2026 du Bénin",
 });
 </script>

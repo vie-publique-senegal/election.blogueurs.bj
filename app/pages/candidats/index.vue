@@ -1,41 +1,22 @@
 <template>
-  <div class="py-16 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl space-y-12">
-    <div class="flex flex-col items-center text-center space-y-3 max-w-3xl mx-auto">
-      <h2 class="text-xs font-black uppercase tracking-[0.3em] text-primary">Candidats</h2>
-      <h1 class="text-3xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tighter text-balance uppercase leading-tight">
-        Les <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Protagonistes</span> de 2026
-      </h1>
-      <p class="text-base text-gray-500 font-medium leading-relaxed">Découvrez les tickets présidentiels et les listes candidates aux élections.</p>
-    </div>
-
-    <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-      <div v-for="n in 6" :key="n" class="h-[450px] rounded-3xl bg-gray-100 dark:bg-gray-800 animate-pulse" />
-    </div>
-
-    <div v-else-if="presidentialTickets.length" class="flex flex-wrap justify-center gap-6 mb-12">
-      <CandidateCard
-        v-for="ticket in presidentialTickets"
-        :key="ticket.list.id"
-        :president="ticket.president"
-        :vice-president="ticket.vicePresident"
-        :list="ticket.list"
-        class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
-      />
-    </div>
-    
-    <div v-else class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-100/50 dark:bg-gray-800/10 rounded-3xl border border-dashed border-gray-300 dark:border-gray-700">Aucun candidat n'a encore été publié pour ce scrutin.</div>
+  <div class="flex items-center justify-center min-h-screen">
+    <UIcon name="i-heroicons-arrow-path" class="w-8 h-8 text-primary animate-spin" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { useElectionCandidates } from '~/composables/useElectionCandidates';
+const { elections } = useElections();
 
-const { presidentialTickets, loading } = useElectionCandidates();
+const PRIORITY = ['ongoing', 'campaign', 'published', 'registration', 'scheduled'] as const;
 
-useSeoMeta({
-  title: 'Candidats à la présidentielle 2026 — Élections Bénin',
-  description: 'Découvrez les tickets présidentiels candidats à l\'élection présidentielle du Bénin 2026 : programme, biographie et profil de chaque binôme.',
-  ogTitle: 'Tickets présidentiels — Bénin 2026',
-  ogDescription: 'Comparez les programmes des candidats à l\'élection présidentielle béninoise.',
+const defaultElection = computed(() => {
+  const list = elections.value || [];
+  return PRIORITY.map(s => list.find(e => e.status === s)).find(Boolean) || list[0];
+});
+
+watchEffect(() => {
+  if (defaultElection.value?.slug) {
+    navigateTo(`/${defaultElection.value.slug}/candidats`, { replace: true });
+  }
 });
 </script>

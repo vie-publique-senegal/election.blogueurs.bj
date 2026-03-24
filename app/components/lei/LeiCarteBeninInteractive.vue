@@ -61,7 +61,7 @@
       </div>
       <NuxtLink
         v-if="!props.minimal"
-        :to="`/carte-electorale/departements/${selectedDepartement.slug}`"
+        :to="mapPath(`departements/${selectedDepartement.slug}`)"
         class="text-xs text-primary hover:underline mt-1 inline-block"
       >
         Voir la fiche complète
@@ -184,7 +184,7 @@
           </div>
 
           <NuxtLink
-            :to="`/carte-electorale/communes/${selectedCommune.slug}`"
+            :to="mapPath(`communes/${selectedCommune.slug}`)"
             class="block w-full text-white text-center py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider transition-colors hover:opacity-90"
             :style="{ backgroundColor: communeColorMap[selectedCommune.slug] || '#3b82f6' }"
           >
@@ -288,7 +288,7 @@
 
           <!-- Bouton -->
           <NuxtLink
-            :to="`/carte-electorale/communes/${selectedCommune.slug}`"
+            :to="mapPath(`communes/${selectedCommune.slug}`)"
             class="block w-full text-white text-center py-3 rounded-xl font-bold text-sm uppercase tracking-wider transition-colors hover:opacity-90"
             :style="{ backgroundColor: communeColorMap[selectedCommune.slug] || '#3b82f6' }"
           >
@@ -309,9 +309,25 @@ const props = withDefaults(defineProps<{
   departements: LeiDepartement[];
   communes: LeiCommune[];
   minimal?: boolean;
+  electionSlug?: string;
 }>(), {
   minimal: false,
 });
+
+const route = useRoute();
+
+const normalizeSlug = (value: unknown): string | undefined => {
+  if (typeof value !== 'string') return undefined;
+  const normalized = value.trim();
+  if (!normalized || normalized === 'undefined' || normalized === 'null') return undefined;
+  return normalized;
+};
+
+const mapPath = (suffix = '') => {
+  const slug = normalizeSlug(props.electionSlug) || normalizeSlug(route.params.slugElection);
+  const base = slug ? `/${slug}/carte-electorale` : '/carte-electorale';
+  return suffix ? `${base}/${suffix.replace(/^\//, '')}` : base;
+};
 
 // Constantes
 const DEPT_PROP = "NAME_1";

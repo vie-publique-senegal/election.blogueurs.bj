@@ -86,8 +86,10 @@
             © {{ new Date().getFullYear() }} <span class="text-primary">Elections Bénin</span>. Tous droits réservés.
           </p>
           <div class="flex gap-8">
-            <NuxtLink to="/mentions-legales" class="text-[9px] font-black text-gray-400 hover:text-primary transition-colors uppercase tracking-[0.15em]">Mentions Légales</NuxtLink>
+            <NuxtLink to="https://blogueurs.bj/contact" class="text-[9px] font-black text-gray-400 hover:text-primary transition-colors uppercase tracking-[0.15em]">Contact</NuxtLink>
+            <NuxtLink to="/a-propos" class="text-[9px] font-black text-gray-400 hover:text-primary transition-colors uppercase tracking-[0.15em]">À propos</NuxtLink>
             <NuxtLink to="/confidentialite" class="text-[9px] font-black text-gray-400 hover:text-primary transition-colors uppercase tracking-[0.15em]">Confidentialité</NuxtLink>
+            <NuxtLink to="/mentions-legales" class="text-[9px] font-black text-gray-400 hover:text-primary transition-colors uppercase tracking-[0.15em]">Mentions légales</NuxtLink>
           </div>
         </div>
       </div>
@@ -114,8 +116,6 @@ const allNavLinks = computed(() => [
   { text: 'Guide', to: '/guide-electoral', flag: null },
   { text: 'Actualités', to: '/actualites', flag: null },
   { text: 'Documents', to: '/documents', flag: null },
-  { text: 'PVs', to: '/pvs', flag: 'pvs' as const },
-  { text: 'Signalements', to: '/signalements', flag: 'incidents' as const },
 ])
 
 const navLinks = computed(() =>
@@ -132,7 +132,7 @@ const footerLinks = computed(() => [
   {
     title: 'Plateforme',
     links: [
-      { text: 'Consultation', to: '/elections' },
+      { text: 'Elections', to: '/elections' },
       { text: 'Candidats', to: slugElection.value ? `/${slugElection.value}/candidats` : '/candidats' },
       { text: 'Guide Électoral', to: '/guide-electoral' },
     ]
@@ -142,6 +142,7 @@ const footerLinks = computed(() => [
     links: [
       { text: 'Actualités', to: '/actualites' },
       { text: 'Documents', to: '/documents' },
+      { text: 'À propos', to: '/a-propos' },
       { text: 'Mentions Légales', to: '/mentions-legales' },
       { text: 'Confidentialité', to: '/confidentialite' },
     ]

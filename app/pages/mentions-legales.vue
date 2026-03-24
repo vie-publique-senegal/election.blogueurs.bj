@@ -4,25 +4,49 @@
       <UBreadcrumb
         :links="[
           { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
-          { label: 'Mentions Légales' },
+          { label: page?.title || 'Mentions Légales' },
         ]"
         class="text-xs"
       />
     </div>
-    <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <ContentRenderer v-if="page" :value="page" class="prose prose-sm prose-gray max-w-none dark:prose-invert" />
+
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div v-if="pending" class="space-y-4">
+        <div class="h-8 w-2/3 bg-gray-200 dark:bg-gray-800 animate-pulse rounded-xl" />
+        <div class="space-y-2">
+          <div v-for="n in 6" :key="n" class="h-4 bg-gray-200 dark:bg-gray-800 animate-pulse rounded" :class="n === 6 ? 'w-1/2' : 'w-full'" />
+        </div>
+      </div>
+
+      <div v-else-if="!page" class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest">
+        Page introuvable
+      </div>
+
+      <template v-else>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-gray-900 dark:text-white">
+          {{ page.title }}
+        </h1>
+        <div
+          v-if="page.content"
+          class="prose prose-sm prose-gray max-w-none dark:prose-invert"
+          v-html="page.content"
+        />
+      </template>
     </article>
   </div>
 </template>
 
 <script setup lang="ts">
-const { data: page } = await useAsyncData('mentions-legales', () =>
-  queryCollection('content').path('/mentions-legales').first()
+const { data, pending } = await useAsyncData('page-mentions-legales', () =>
+  $fetch('/api/pages/mentions-legales')
 );
 
+const page = computed(() => (data.value as any)?.data);
+
 useSeoMeta({
-  title: 'Mentions Légales — Élections Bénin 2026',
-  description: 'Mentions légales du site Guide Électoral Bénin.',
-  ogTitle: 'Mentions Légales — Élections Bénin 2026',
+  title: computed(() => page.value?.seo_title || `${page.value?.title || 'Mentions Légales'} — Élections Bénin 2026`),
+  description: computed(() => page.value?.seo_description || 'Mentions légales du site Guide Électoral Bénin.'),
+  ogTitle: computed(() => page.value?.seo_title || page.value?.title || 'Mentions Légales'),
+  ogDescription: computed(() => page.value?.seo_description || ''),
 });
 </script>

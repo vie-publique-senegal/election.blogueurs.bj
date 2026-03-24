@@ -27,7 +27,16 @@
         </p>
       </div>
 
-      <div class="flex flex-wrap justify-center gap-6">
+      <template v-if="loadingCandidates && featuredTickets.length === 0">
+        <div class="flex flex-wrap justify-center gap-6">
+          <div
+            v-for="n in 3"
+            :key="n"
+            class="h-[320px] w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] rounded-3xl bg-gray-50 dark:bg-gray-800/50 animate-pulse"
+          />
+        </div>
+      </template>
+      <div v-else-if="featuredTickets.length" class="flex flex-wrap justify-center gap-6">
         <CandidateCard
           v-for="ticket in featuredTickets"
           :key="ticket.list.id"
@@ -37,13 +46,9 @@
           :election-slug="defaultElectionSlug"
           class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
         />
-        <template v-if="loadingCandidates && featuredTickets.length === 0">
-          <div
-            v-for="n in 3"
-            :key="n"
-            class="h-[320px] w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] rounded-3xl bg-gray-50 dark:bg-gray-800/50"
-          />
-        </template>
+      </div>
+      <div v-else class="text-center py-16 text-gray-500 font-bold uppercase tracking-widest bg-gray-100/50 dark:bg-gray-800/10 rounded-3xl border border-dashed border-gray-300 dark:border-gray-700">
+        Aucun candidat n'a encore été publié pour ce scrutin.
       </div>
     </section>
 
@@ -110,20 +115,25 @@
         </h3>
       </div>
 
-      <div class="flex overflow-x-auto gap-6 pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      <template v-if="loadingNews && latestNews.length === 0">
+        <div class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <div
+            v-for="n in 3"
+            :key="n"
+            class="h-72 w-[280px] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] sm:shrink lg:w-[calc(33.333%-1rem)] rounded-3xl bg-gray-50 dark:bg-gray-800/50 animate-pulse"
+          />
+        </div>
+      </template>
+      <div v-else-if="latestNews.length" class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         <NewsCard
           v-for="article in latestNews.slice(0, 3)"
           :key="article.id"
           :article="article"
-          class="w-[280px] sm:w-[320px] shrink-0 snap-start"
+          class="w-[280px] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] sm:shrink lg:w-[calc(33.333%-1rem)]"
         />
-        <template v-if="loadingNews && latestNews.length === 0">
-          <div
-            v-for="n in 3"
-            :key="n"
-            class="h-72 w-[280px] sm:w-[320px] shrink-0 snap-start rounded-3xl bg-gray-50 dark:bg-gray-800/50"
-          />
-        </template>
+      </div>
+      <div v-else class="text-center py-16 text-gray-500 font-bold uppercase tracking-widest bg-gray-100/50 dark:bg-gray-800/10 rounded-3xl border border-dashed border-gray-300 dark:border-gray-700">
+        Aucune actualité disponible pour le moment.
       </div>
 
       <div class="flex justify-center pt-4">
@@ -144,30 +154,36 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div class="flex flex-col items-center text-center space-y-2 max-w-3xl mx-auto">
         <h2 class="text-xs font-black uppercase tracking-[0.3em] text-primary">
-          Documentation Officiel
+          Documentation Officielle
         </h2>
+        <h3 class="text-xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tighter">
+          Textes et
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">documents</span>
+          de référence
+        </h3>
       </div>
 
-      <div v-if="loadingDocs && latestDocs.length === 0" class="flex overflow-x-auto gap-6 pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-        <div
-          v-for="n in 3"
-          :key="n"
-          class="flex w-[280px] sm:w-[320px] shrink-0 snap-start gap-3 rounded-xl bg-white p-2.5 shadow-sm dark:bg-gray-800"
-        >
-          <div class="h-14 w-16 shrink-0 rounded-lg bg-gray-100 dark:bg-gray-700" />
-          <div class="flex flex-1 flex-col justify-between py-0.5 space-y-2">
-            <div class="h-3.5 w-full bg-gray-100 dark:bg-gray-700 rounded" />
-            <div class="h-2.5 w-24 bg-gray-100 dark:bg-gray-700 rounded" />
+      <template v-if="loadingDocs && latestDocs.length === 0">
+        <div class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <div
+            v-for="n in 3"
+            :key="n"
+            class="flex w-[260px] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] sm:shrink lg:w-[calc(33.333%-1rem)] gap-3 rounded-xl bg-white p-2.5 shadow-sm dark:bg-gray-800 animate-pulse"
+          >
+            <div class="h-14 w-16 shrink-0 rounded-lg bg-gray-100 dark:bg-gray-700" />
+            <div class="flex flex-1 flex-col justify-between py-0.5 space-y-2">
+              <div class="h-3.5 w-full bg-gray-100 dark:bg-gray-700 rounded" />
+              <div class="h-2.5 w-24 bg-gray-100 dark:bg-gray-700 rounded" />
+            </div>
           </div>
         </div>
-      </div>
-
-      <div v-else class="flex overflow-x-auto gap-6 pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      </template>
+      <div v-else-if="latestDocs.filter(d => d.type !== 'pv').length" class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         <NuxtLink
           v-for="doc in latestDocs.filter(d => d.type !== 'pv').slice(0, 3)"
           :key="doc.id"
           :to="`/documents/${doc.slug}`"
-          class="w-[260px] sm:w-[280px] shrink-0 snap-start group flex flex-col rounded-2xl bg-white shadow-sm ring-1 ring-gray-100 overflow-hidden transition-all active:scale-[0.98] hover:shadow-md dark:bg-gray-800 dark:ring-gray-600"
+          class="w-[260px] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] sm:shrink lg:w-[calc(33.333%-1rem)] group flex flex-col rounded-2xl bg-white shadow-sm ring-1 ring-gray-100 overflow-hidden transition-all active:scale-[0.98] hover:shadow-md dark:bg-gray-800 dark:ring-gray-600"
         >
           <div class="h-40 w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
             <CmsImage
@@ -202,6 +218,9 @@
             >{{ formatDate(doc.publish_date) }}</time>
           </div>
         </NuxtLink>
+      </div>
+      <div v-else class="text-center py-16 text-gray-500 font-bold uppercase tracking-widest bg-gray-100/50 dark:bg-gray-800/10 rounded-3xl border border-dashed border-gray-300 dark:border-gray-700">
+        Aucun document officiel disponible pour le moment.
       </div>
 
       <div class="flex justify-center pt-4">

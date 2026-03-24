@@ -233,6 +233,13 @@ const ALL_MENU_LINKS = computed<
     description: "Signaler un incident électoral",
     flag: "incidents",
   },
+  {
+    text: "À propos",
+    to: "/a-propos",
+    icon: "i-heroicons-information-circle",
+    description: "En savoir plus sur la plateforme",
+    flag: null,
+  },
 ]);
 
 const menuLinks = computed(() =>

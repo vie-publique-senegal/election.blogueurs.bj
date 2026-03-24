@@ -6,11 +6,14 @@ export interface Candidate {
   photo?: string;
   profession?: string;
   biography?: string;
-  programme?: string;
+  portrait?: string;
   slug?: string;
   gender?: string;
   birthdate?: string;
   birthplace?: string;
+  facebook?: string;
+  twitter?: string;
+  linkedin?: string;
   electoral_list: {
     id: string;
     name: string;
@@ -27,6 +30,14 @@ export interface Candidate {
       color?: string;
       logo?: string;
       type?: string;
+      list_order?: number;
+    };
+    programme?: {
+      id?: number;
+      slug?: string;
+      title?: string;
+      description?: string;
+      content_markdown?: string;
     };
   };
 }
@@ -67,7 +78,11 @@ export const useElectionCandidates = (options: CandidateOptions = {}) => {
       }
     });
     
-    return Object.values(tickets);
+    return Object.values(tickets).sort((a, b) => {
+      const orderA = a.list?.coalition?.list_order ?? Infinity;
+      const orderB = b.list?.coalition?.list_order ?? Infinity;
+      return orderA - orderB;
+    });
   });
 
   return {

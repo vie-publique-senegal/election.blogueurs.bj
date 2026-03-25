@@ -27,7 +27,13 @@ export default defineNuxtConfig({
     '@nuxt/test-utils',
     '@vueuse/nuxt',
     '@nuxtjs/leaflet',
+    'nuxt-gtag',
   ],
+
+  gtag: {
+    enabled: process.env.NODE_ENV === 'production',
+    id: process.env.NUXT_PUBLIC_GTAG_ID,
+  },
 
   css: ['~/assets/css/main.css'],
 

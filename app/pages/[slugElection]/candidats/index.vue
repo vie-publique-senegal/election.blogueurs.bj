@@ -3,9 +3,11 @@
     <div class="flex flex-col items-center text-center space-y-3 max-w-3xl mx-auto">
       <h2 class="text-xs font-black uppercase tracking-[0.3em] text-primary">Candidats</h2>
       <h1 class="text-3xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tighter text-balance uppercase leading-tight">
-        Les <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Protagonistes</span> de 2026
+        Les <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Protagonistes</span>
+        <template v-if="election"> — {{ election.year }}</template>
       </h1>
-      <p class="text-base text-gray-500 font-medium leading-relaxed">Découvrez les tickets présidentiels et les listes candidates aux élections.</p>
+      <p v-if="election" class="text-base text-gray-500 font-medium leading-relaxed">{{ election.name }}</p>
+      <p v-else class="text-base text-gray-500 font-medium leading-relaxed">Découvrez les tickets présidentiels et les listes candidates aux élections.</p>
     </div>
 
     <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
@@ -19,23 +21,41 @@
         :president="ticket.president"
         :vice-president="ticket.vicePresident"
         :list="ticket.list"
+        :election-slug="slugElection"
         class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
       />
     </div>
-    
+
     <div v-else class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-100/50 dark:bg-gray-800/10 rounded-3xl border border-dashed border-gray-300 dark:border-gray-700">Aucun candidat n'a encore été publié pour ce scrutin.</div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useElectionCandidates } from '~/composables/useElectionCandidates';
+import type { Election } from '~/composables/useElections';
 
-const { presidentialTickets, loading } = useElectionCandidates();
+const route = useRoute();
+const slugElection = route.params.slugElection as string;
 
-useSeoMeta({
-  title: 'Candidats à la présidentielle 2026 — Élections Bénin',
-  description: 'Découvrez les tickets présidentiels candidats à l\'élection présidentielle du Bénin 2026 : programme, biographie et profil de chaque binôme.',
-  ogTitle: 'Tickets présidentiels — Bénin 2026',
-  ogDescription: 'Comparez les programmes des candidats à l\'élection présidentielle béninoise.',
+const { data: electionData } = await useAsyncData(`election-candidats-${slugElection}`, () =>
+  $fetch<{ data: Election }>(`/api/elections/${slugElection}`)
+);
+
+const election = computed(() => electionData.value?.data ?? null);
+const electionId = computed(() => election.value?.id ?? '');
+
+const { presidentialTickets, loading } = useElectionCandidates({ electionId });
+
+watchEffect(() => {
+  const name = election.value?.name;
+  const year = election.value?.year;
+  useSeoMeta({
+    title: name
+      ? `Candidats — ${name} ${year ?? ''} | Élections Bénin`
+      : 'Candidats — Élections Bénin',
+    description: `Découvrez les tickets présidentiels candidats${name ? ` pour ${name}` : ''} : programme, biographie et profil de chaque binôme.`,
+    ogTitle: name ? `Tickets présidentiels — ${name}` : 'Tickets présidentiels — Élections Bénin',
+    ogDescription: `Comparez les programmes des candidats${name ? ` à ${name}` : ' à l\'élection présidentielle béninoise'}.`,
+  });
 });
 </script>

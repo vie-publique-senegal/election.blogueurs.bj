@@ -113,11 +113,19 @@
 <script setup lang="ts">
 import { useElectionCandidates } from '~/composables/useElectionCandidates';
 
-const candidatesStore = useElectionCandidates();
+const { elections } = useElections();
+
+// Élection la plus récente par année (même logique que la section de l'accueil)
+const mostRecentElection = computed(() => elections.value?.[0]);
+const mostRecentElectionId = computed(() =>
+  mostRecentElection.value?.id ? String(mostRecentElection.value.id) : ''
+);
+const mostRecentElectionSlug = computed(() => mostRecentElection.value?.slug ?? '');
+
+const candidatesStore = useElectionCandidates({ electionId: mostRecentElectionId });
 const { presidentialTickets } = candidatesStore;
 
-const { activeElectionSlug } = useActiveElection();
-const candidatesBasePath = computed(() => `/${activeElectionSlug.value}/candidats`);
+const candidatesBasePath = computed(() => `/${mostRecentElectionSlug.value}/candidats`);
 
 if (candidatesStore.refresh) {
   await candidatesStore.refresh();

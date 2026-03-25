@@ -28,15 +28,15 @@
       </div>
 
       <template v-if="loadingCandidates && featuredTickets.length === 0">
-        <div class="flex flex-wrap justify-center gap-6">
+        <div class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           <div
             v-for="n in 3"
             :key="n"
-            class="h-[320px] w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] rounded-3xl bg-gray-50 dark:bg-gray-800/50 animate-pulse"
+            class="h-[320px] w-[280px] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] sm:shrink lg:w-[calc(33.333%-1rem)] rounded-3xl bg-gray-50 dark:bg-gray-800/50 animate-pulse"
           />
         </div>
       </template>
-      <div v-else-if="featuredTickets.length" class="flex flex-wrap justify-center gap-6">
+      <div v-else-if="featuredTickets.length" class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         <CandidateCard
           v-for="ticket in featuredTickets"
           :key="ticket.list.id"
@@ -44,7 +44,7 @@
           :vice-president="ticket.vicePresident"
           :list="ticket.list"
           :election-slug="defaultElectionSlug"
-          class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+          class="w-[280px] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] sm:shrink lg:w-[calc(33.333%-1rem)]"
         />
       </div>
       <div v-else class="text-center py-16 text-gray-500 font-bold uppercase tracking-widest bg-gray-100/50 dark:bg-gray-800/10 rounded-3xl border border-dashed border-gray-300 dark:border-gray-700">
@@ -271,21 +271,17 @@ import { useNews } from "~/composables/useNews";
 // Data Logic
 const { isEnabled } = useFeatureFlags();
 const showIncidentModal = ref(false);
-const candidatesStore = useElectionCandidates();
-const { elections } = useElections();
+const { elections, refresh: refreshElections } = useElections();
 const newsStore = useNews({ limit: 3 });
 const docsStore = useDocuments({ limit: 9 });
 const { fetchDepartements, fetchCommunes } = useLeiGeo();
 
-const ELECTION_STATUS_PRIORITY = ['ongoing', 'campaign', 'published', 'registration', 'scheduled'] as const;
+// Most recent election (sorted by -year), regardless of status
+const mostRecentElection = computed(() => elections.value?.[0]);
+const mostRecentElectionId = computed(() => mostRecentElection.value?.id ?? '');
+const defaultElectionSlug = computed(() => mostRecentElection.value?.slug);
 
-const defaultElectionSlug = computed(() => {
-  const list = elections.value || [];
-  const preferred = ELECTION_STATUS_PRIORITY
-    .map(status => list.find(item => item.status === status))
-    .find(Boolean);
-  return preferred?.slug || list[0]?.slug || undefined;
-});
+const candidatesStore = useElectionCandidates({ electionId: mostRecentElectionId });
 
 // Extraction des données réactives
 const { presidentialTickets, loading: loadingCandidates } = candidatesStore;
@@ -310,7 +306,8 @@ const pendingLeiMap = computed(() => pendingLeiDepartements.value || pendingLeiC
 const hasLeiGeoData = computed(() => leiDepartements.value.length > 0 && leiCommunes.value.length > 0);
 const leiMapError = computed(() => !!leiDepartementsError.value || !!leiCommunesError.value);
 
-// Await all data for SSR
+// Await all data for SSR — elections first so mostRecentElectionId is set
+if (refreshElections) await refreshElections();
 await Promise.all([
   candidatesStore.refresh ? candidatesStore.refresh() : Promise.resolve(),
   newsStore.refresh ? newsStore.refresh() : Promise.resolve(),

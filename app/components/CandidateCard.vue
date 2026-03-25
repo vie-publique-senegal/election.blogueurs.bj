@@ -2,7 +2,7 @@
   <div class="card-elevated overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-gray-800/90">
     <div class="flex flex-col">
       <!-- Combined Photo Container -->
-      <NuxtLink :to="ticketPath" class="relative block h-52 w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
+      <NuxtLink :to="ticketPath" class="relative block h-44 sm:h-52 w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
         <!-- President Photo (Left) -->
         <div class="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r-2 border-white dark:border-gray-800">
           <CmsImage
@@ -56,25 +56,24 @@
         </div>
       </NuxtLink>
 
-      <!-- Content -->
-      <div class="p-5 space-y-5 text-center">
-        <div class="space-y-4">
+      <div class="p-4 sm:p-5 space-y-4 text-center">
+        <div class="space-y-3">
           <!-- Président -->
           <div>
-            <h3 class="text-[1.7rem] font-black text-gray-900 dark:text-white leading-tight tracking-tight sm:text-[2rem] text-balance break-words">
+            <h3 class="text-xl font-black text-gray-900 dark:text-white leading-tight tracking-tight sm:text-[1.7rem] text-balance break-words">
               {{ president?.first_name }} {{ president?.last_name }}
             </h3>
-            <p class="mt-2 text-xs text-primary/90 font-bold uppercase tracking-[0.18em]">Candidat à la Présidence</p>
+            <p class="mt-1.5 text-xs text-primary/90 font-bold uppercase tracking-[0.18em]">Candidat à la Présidence</p>
           </div>
 
           <div class="mx-auto h-px w-12 bg-gray-200 dark:bg-gray-700" />
 
           <!-- VP -->
           <div v-if="vicePresident">
-            <h4 class="text-[1.35rem] font-bold text-gray-700 dark:text-gray-100 leading-tight tracking-tight sm:text-[1.6rem] text-balance break-words">
+            <h4 class="text-base font-bold text-gray-700 dark:text-gray-100 leading-tight tracking-tight sm:text-[1.35rem] text-balance break-words">
               {{ vicePresident?.first_name }} {{ vicePresident?.last_name }}
             </h4>
-            <p class="mt-2 text-[11px] text-accent font-bold uppercase tracking-[0.16em]">
+            <p class="mt-1.5 text-[11px] text-accent font-bold uppercase tracking-[0.16em]">
               {{ vicePresident?.gender === 'female' ? 'Vice-Présidente' : 'Vice-Président' }}
             </p>
           </div>

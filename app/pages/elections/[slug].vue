@@ -137,9 +137,8 @@ const { data: electionData, pending } = await useAsyncData(`election-${slug}`, (
 
 const election = computed(() => electionData.value?.data ?? null);
 
-const { presidentialTickets, loading: loadingCandidates } = useElectionCandidates(
-  election.value?.id ? { electionId: String(election.value.id) } : {}
-);
+const electionId = computed(() => election.value?.id ? String(election.value.id) : '');
+const { presidentialTickets, loading: loadingCandidates } = useElectionCandidates({ electionId });
 
 const tickets = computed(() => presidentialTickets.value);
 

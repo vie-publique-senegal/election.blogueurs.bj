@@ -13,14 +13,9 @@ export default cachedHandler(
       const results = await directus.request(
         readItems("elections", {
           filter: {
-            _and: [
-              {
-                _or: [
-                  { slug: { _eq: slug } },
-                  { id: { _eq: Number(slug) || 0 } },
-                ],
-              },
-              { status: { _neq: "archived" } },
+            _or: [
+              { slug: { _eq: slug } },
+              { id: { _eq: Number(slug) || 0 } },
             ],
           },
           fields: [

@@ -148,7 +148,18 @@ const candidatesBasePath = computed(() => {
   return slugElection ? `/${slugElection}/candidats` : '/candidats';
 });
 
-const { presidentialTickets, loading } = useElectionCandidates();
+const slugElectionParam = normalizeSlug(route.params.slugElection as string);
+const { data: electionData } = await useAsyncData(
+  `election-ticket-${slugElectionParam}`,
+  () => slugElectionParam
+    ? $fetch<{ data: any }>(`/api/elections/${slugElectionParam}`)
+    : Promise.resolve(null)
+);
+const electionIdFromSlug = computed(() =>
+  electionData.value?.data?.id ? String(electionData.value.data.id) : ''
+);
+
+const { presidentialTickets, loading } = useElectionCandidates({ electionId: electionIdFromSlug });
 
 const ticket = computed(() =>
   presidentialTickets.value.find(
@@ -176,17 +187,17 @@ const programmeExcerpt = computed(() => {
 const presidentPath = computed(() => {
   const slugElection = normalizeSlug(route.params.slugElection as string);
   const ticketSlug = ticket.value?.list?.slug;
-  const presSlug = ticket.value?.president?.slug;
-  if (!slugElection || !ticketSlug || !presSlug) return undefined;
-  return `/${slugElection}/candidats/${ticketSlug}/${presSlug}`;
+  const presIdentifier = ticket.value?.president?.slug || ticket.value?.president?.id;
+  if (!slugElection || !ticketSlug || !presIdentifier) return undefined;
+  return `/${slugElection}/candidats/${ticketSlug}/${presIdentifier}`;
 });
 
 const vpPath = computed(() => {
   const slugElection = normalizeSlug(route.params.slugElection as string);
   const ticketSlug = ticket.value?.list?.slug;
-  const vpSlug = ticket.value?.vicePresident?.slug;
-  if (!slugElection || !ticketSlug || !vpSlug) return undefined;
-  return `/${slugElection}/candidats/${ticketSlug}/${vpSlug}`;
+  const vpIdentifier = ticket.value?.vicePresident?.slug || ticket.value?.vicePresident?.id;
+  if (!slugElection || !ticketSlug || !vpIdentifier) return undefined;
+  return `/${slugElection}/candidats/${ticketSlug}/${vpIdentifier}`;
 });
 
 const tabItems = computed(() => {

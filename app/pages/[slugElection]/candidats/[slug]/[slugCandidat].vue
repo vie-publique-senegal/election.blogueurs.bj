@@ -66,10 +66,10 @@
             <div class="flex items-center gap-2">
               <div
                 class="h-1.5 w-1.5 rounded-full"
-                :style="{ backgroundColor: candidate.electoral_list?.coalition?.color || 'hsl(var(--primary))' }"
+                :style="{ backgroundColor: candidate.list?.coalition?.color || 'hsl(var(--primary))' }"
               />
               <span class="text-xs font-black uppercase tracking-[0.2em] text-gray-500">
-                {{ candidate.electoral_list?.coalition?.acronym || candidate.electoral_list?.coalition?.name }}
+                {{ candidate.list?.coalition?.acronym || candidate.list?.coalition?.name }}
               </span>
             </div>
 
@@ -202,10 +202,22 @@ const ticketPath = computed(() =>
     : candidatesBasePath.value
 );
 
-const { candidates, loading } = useElectionCandidates();
+// Récupère l'élection par slug pour filtrer sans restriction de statut
+const slugElectionRaw = normalizeSlug(route.params.slugElection);
+const { data: electionData } = await useAsyncData(
+  `election-candidat-profile-${slugElectionRaw}`,
+  () => slugElectionRaw
+    ? $fetch<{ data: any }>(`/api/elections/${slugElectionRaw}`)
+    : Promise.resolve(null)
+);
+const electionId = computed(() =>
+  electionData.value?.data?.id ? String(electionData.value.data.id) : ''
+);
+
+const { allCandidates, loading } = useElectionCandidates({ electionId });
 
 const candidate = computed(() =>
-  candidates.value.find(c => c.slug === candidatSlug.value || String(c.id) === candidatSlug.value)
+  allCandidates.value.find(c => c.slug === candidatSlug.value || String(c.id) === candidatSlug.value)
 );
 
 const candidateName = computed(() =>
@@ -215,8 +227,8 @@ const candidateName = computed(() =>
 );
 
 const ticketName = computed(() =>
-  candidate.value?.electoral_list?.coalition?.name ||
-  candidate.value?.electoral_list?.name ||
+  candidate.value?.list?.coalition?.name ||
+  candidate.value?.list?.name ||
   'Ticket'
 );
 

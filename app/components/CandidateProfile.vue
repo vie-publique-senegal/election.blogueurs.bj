@@ -110,6 +110,16 @@
           <UIcon name="i-heroicons-arrow-long-right" class="h-4 w-4" />
         </NuxtLink>
       </div>
+
+      <!-- Lien profil complet si pas de biographie -->
+      <NuxtLink
+        v-if="candidatePath && !candidate.biography"
+        :to="candidatePath"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary/80 transition-colors mt-1"
+      >
+        Voir profil complet
+        <UIcon name="i-heroicons-arrow-long-right" class="h-4 w-4" />
+      </NuxtLink>
     </div>
   </div>
   <div v-else class="text-center py-16 text-gray-400 font-medium italic">

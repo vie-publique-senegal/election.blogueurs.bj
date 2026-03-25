@@ -14,32 +14,38 @@ export interface Candidate {
   facebook?: string;
   twitter?: string;
   linkedin?: string;
-  electoral_list: {
+  status?: string;
+}
+
+export interface ElectoralList {
+  id: string;
+  name: string;
+  slug?: string;
+  election: {
     id: string;
-    name: string;
-    slug?: string;
-    election: {
-      id: string;
-      type: string;
-      status?: string;
-    };
-    coalition: {
-      id?: string;
-      name?: string;
-      acronym?: string;
-      color?: string;
-      logo?: string;
-      type?: string;
-      list_order?: number;
-    };
-    programme?: {
-      id?: number;
-      slug?: string;
-      title?: string;
-      description?: string;
-      content_markdown?: string;
-    };
+    type: string;
+    status?: string;
   };
+  coalition: {
+    id?: string;
+    name?: string;
+    acronym?: string;
+    color?: string;
+    logo?: string;
+    type?: string;
+    list_order?: number;
+  };
+  programme?: {
+    id?: number;
+    slug?: string;
+    title?: string;
+    description?: string;
+    content_markdown?: string;
+  };
+  // M2M via junction election_electoral_lists_election_candidates
+  candidates: Array<{
+    election_candidates_id: Candidate;
+  }>;
 }
 
 export interface CandidateOptions {
@@ -55,30 +61,28 @@ export const useElectionCandidates = (options: CandidateOptions = {}) => {
     return f;
   });
 
-  const collection = useCmsCollection<Candidate>({
+  const collection = useCmsCollection<ElectoralList>({
     collection: 'election-candidates',
     filters,
-    sort: 'electoral_list.name,position',
+    sort: 'coalition.list_order,name',
   });
 
-  // Group candidates by electoral list for Presidential (Tickets)
+  // Construit les tickets présidentiels depuis les listes électorales (M2M)
+  // L'ordre des candidats suit l'ordre d'attachement dans la junction table Directus,
+  // car un même candidat peut être rattaché à plusieurs listes avec des rôles différents.
+  // On ne se base PAS sur election_candidates.position qui est global et non per-list.
   const presidentialTickets = computed(() => {
-    const tickets: Record<string, { president?: Candidate; vicePresident?: Candidate, list: any }> = {};
-    
-    collection.items.value.forEach(candidate => {
-      const listId = candidate.electoral_list.id;
-      if (!tickets[listId]) {
-        tickets[listId] = { list: candidate.electoral_list };
-      }
-      
-      if (candidate.position === 1) {
-        tickets[listId].president = candidate;
-      } else if (candidate.position === 2) {
-        tickets[listId].vicePresident = candidate;
-      }
-    });
-    
-    return Object.values(tickets).sort((a, b) => {
+    return collection.items.value.map(list => {
+      // Ordre de la junction = ordre de rattachement dans Directus
+      const listCandidates = (list.candidates ?? [])
+        .map(j => j.election_candidates_id)
+        .filter(c => c && (!c.status || c.status === 'published'));
+
+      const president = listCandidates[0] ?? undefined;
+      const vicePresident = listCandidates[1] ?? undefined;
+
+      return { list, president, vicePresident };
+    }).sort((a, b) => {
       const orderA = a.list?.coalition?.list_order ?? Infinity;
       const orderB = b.list?.coalition?.list_order ?? Infinity;
       return orderA - orderB;
@@ -87,6 +91,15 @@ export const useElectionCandidates = (options: CandidateOptions = {}) => {
 
   return {
     candidates: collection.items,
+    // Liste plate : chaque candidat est accompagné de sa liste électorale
+    allCandidates: computed(() =>
+      collection.items.value.flatMap(list =>
+        (list.candidates ?? [])
+          .map(j => j.election_candidates_id)
+          .filter(c => c)
+          .map(c => ({ ...c, list }))
+      )
+    ),
     presidentialTickets,
     loading: collection.loading,
     error: collection.error,

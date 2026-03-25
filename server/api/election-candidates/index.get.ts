@@ -8,66 +8,63 @@ export default cachedHandler(
     try {
       const directus = getCmsClient();
 
-      const filter: any = {
-        status: { _eq: "published" },
-        // Exclure les candidats liés à des élections archivées
-        electoral_list: {
-          election: { status: { _neq: "archived" } },
-        },
-      };
+      const filter: any = {};
 
       if (electionId) {
-        filter.electoral_list.election = {
-          ...filter.electoral_list.election,
-          id: { _eq: electionId },
-        };
+        // Filtre uniquement sur l'id — pas de filtre sur le statut de l'élection
+        filter.election = { id: { _eq: electionId } };
+      } else {
+        // Sans élection précisée, exclure les élections archivées
+        filter.election = { status: { _neq: "archived" } };
       }
 
-      // color et logo sont dans election_coalition, pas dans election_electoral_lists
-      const candidatesData = await directus.request(
-        readItems("election_candidates", {
+      // Requête sur les listes électorales avec les candidats via M2M
+      const listsData = await directus.request(
+        readItems("election_electoral_lists", {
           fields: [
             "id",
-            "first_name",
-            "last_name",
-            "position",
-            "photo",
-            "profession",
-            "birthdate",
-            "birthplace",
-            "biography",
-            "portrait",
+            "name",
             "slug",
-            "gender",
-            "facebook",
-            "twitter",
-            "linkedin",
-            "electoral_list.id",
-            "electoral_list.name",
-            "electoral_list.slug",
-            "electoral_list.election.id",
-            "electoral_list.election.type",
-            "electoral_list.election.status",
-            "electoral_list.coalition.id",
-            "electoral_list.coalition.name",
-            "electoral_list.coalition.acronym",
-            "electoral_list.coalition.color",
-            "electoral_list.coalition.logo",
-            "electoral_list.coalition.type",
-            "electoral_list.coalition.list_order",
-            "electoral_list.programme.id",
-            "electoral_list.programme.slug",
-            "electoral_list.programme.title",
-            "electoral_list.programme.description",
-            "electoral_list.programme.content_markdown",
-          ],
+            "election.id",
+            "election.type",
+            "election.status",
+            "coalition.id",
+            "coalition.name",
+            "coalition.acronym",
+            "coalition.color",
+            "coalition.logo",
+            "coalition.type",
+            "coalition.list_order",
+            "programme.id",
+            "programme.slug",
+            "programme.title",
+            "programme.description",
+            "programme.content_markdown",
+            // M2M via junction election_electoral_lists_election_candidates
+            "candidates.election_candidates_id.id",
+            "candidates.election_candidates_id.first_name",
+            "candidates.election_candidates_id.last_name",
+            "candidates.election_candidates_id.position",
+            "candidates.election_candidates_id.photo",
+            "candidates.election_candidates_id.profession",
+            "candidates.election_candidates_id.birthdate",
+            "candidates.election_candidates_id.birthplace",
+            "candidates.election_candidates_id.biography",
+            "candidates.election_candidates_id.portrait",
+            "candidates.election_candidates_id.slug",
+            "candidates.election_candidates_id.gender",
+            "candidates.election_candidates_id.facebook",
+            "candidates.election_candidates_id.twitter",
+            "candidates.election_candidates_id.linkedin",
+            "candidates.election_candidates_id.status",
+          ] as any,
           filter,
-          sort: ["electoral_list.name", "position"],
+          sort: ["coalition.list_order", "name"] as any,
         })
       );
 
       return {
-        data: candidatesData,
+        data: listsData,
       };
     } catch (error: any) {
       throw createError(
@@ -76,7 +73,7 @@ export default cachedHandler(
     }
   },
   {
-    maxAge: 60, // 1 min fresh, puis SWR en arrière-plan
+    maxAge: 60,
     staleMaxAge: -1,
     name: "election_candidates",
     getKey: (event) => {

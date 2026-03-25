@@ -1,11 +1,3 @@
-export interface ElectoralGuideMedia {
-  id: string
-  type: string
-  filename_download?: string
-  width?: number
-  height?: number
-}
-
 export interface ElectoralGuideItem {
   id: number
   titre: string
@@ -13,7 +5,7 @@ export interface ElectoralGuideItem {
   type_election: string
   langue?: string | null
   sort?: number | null
-  medias?: ElectoralGuideMedia | null
+  url_youtube?: string | null
 }
 
 export const TYPE_ELECTION_LABELS: Record<string, string> = {

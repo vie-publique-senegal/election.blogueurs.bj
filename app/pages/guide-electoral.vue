@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="min-h-screen bg-gray-50 dark:bg-gray-950 pb-20">
     <div class="hidden md:block max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
       <UBreadcrumb
@@ -10,57 +10,31 @@
       />
     </div>
 
-    <!-- Image lightbox -->
-    <Teleport to="body">
-      <div
-        v-if="selectedImage"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
-        @click.self="selectedImage = null"
-      >
-        <button
-          type="button"
-          class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
-          @click="selectedImage = null"
-        >
-          <UIcon name="i-heroicons-x-mark" class="h-5 w-5" />
-        </button>
-        <div class="text-center max-w-4xl w-full">
-          <img
-            :src="useCmsFile(selectedImage.medias?.id)"
-            :alt="selectedImage.titre"
-            class="max-h-[80vh] max-w-full mx-auto rounded-lg object-contain shadow-2xl"
-          />
-          <p class="mt-3 text-sm font-bold text-white">{{ selectedImage.titre }}</p>
-          <p v-if="selectedImage.description" class="mt-1 text-xs text-gray-400 max-w-lg mx-auto line-clamp-2" v-html="selectedImage.description" />
-        </div>
-      </div>
-    </Teleport>
-
-    <!-- Video lightbox -->
+    <!-- Video lightbox YouTube -->
     <Teleport to="body">
       <div
         v-if="selectedVideo"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4"
+        style="position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.95);"
         @click.self="selectedVideo = null"
       >
         <button
           type="button"
-          class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
+          style="position:absolute;right:16px;top:16px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);color:white;border:none;cursor:pointer;"
           @click="selectedVideo = null"
         >
           <UIcon name="i-heroicons-x-mark" class="h-5 w-5" />
         </button>
-        <div class="w-full max-w-3xl">
-          <div class="aspect-video bg-black rounded-xl overflow-hidden shadow-2xl">
-            <video
-              :src="useCmsFile(selectedVideo.medias?.id)"
-              controls
-              autoplay
-              class="w-full h-full"
-              preload="auto"
+        <div style="width:92vw;max-width:1100px;">
+          <div style="position:relative;width:100%;padding-bottom:56.25%;background:#000;border-radius:16px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,0.8);">
+            <iframe
+              v-if="getYouTubeVideoId(selectedVideo.url_youtube!)"
+              :src="`https://www.youtube.com/embed/${getYouTubeVideoId(selectedVideo.url_youtube!)}?autoplay=1&rel=0`"
+              style="position:absolute;inset:0;width:100%;height:100%;border:none;"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
             />
           </div>
-          <p class="mt-3 text-sm font-bold text-white text-center">{{ selectedVideo.titre }}</p>
+          <p style="margin-top:16px;font-size:1rem;font-weight:700;color:white;text-align:center;">{{ selectedVideo.titre }}</p>
         </div>
       </div>
     </Teleport>
@@ -181,47 +155,7 @@
           </div>
         </template>
 
-        <!-- Tab 2: Images -->
-        <template #images>
-          <div class="py-6">
-            <!-- Loading -->
-            <div v-if="pending" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-              <USkeleton v-for="i in 8" :key="i" class="h-40 w-full rounded-xl" />
-            </div>
-
-            <!-- Vide -->
-            <div v-else-if="imageItems.length === 0" class="flex flex-col items-center py-16 space-y-3">
-              <UIcon name="i-heroicons-photo" class="w-10 h-10 text-gray-300 dark:text-gray-600" />
-              <p class="text-sm text-gray-500">Aucune image disponible pour ces filtres.</p>
-            </div>
-
-            <!-- Grille d'images -->
-            <div v-else class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-              <div
-                v-for="entry in imageItems"
-                :key="entry.id"
-                class="group cursor-pointer rounded-xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all duration-300 active:scale-[0.98]"
-                @click="selectedImage = entry"
-              >
-                <div class="aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-700">
-                  <CmsImage
-                    :src="entry.medias?.id"
-                    :alt="entry.titre"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    width="300"
-                    height="225"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="p-2.5">
-                  <h4 class="text-xs font-bold text-gray-900 dark:text-white line-clamp-2 leading-snug">{{ entry.titre }}</h4>
-                </div>
-              </div>
-            </div>
-          </div>
-        </template>
-
-        <!-- Tab 3: Vidéos -->
+        <!-- Tab 2: Vidéos YouTube -->
         <template #videos>
           <div class="py-6">
             <!-- Loading -->
@@ -243,7 +177,7 @@
               <p class="text-sm text-gray-500 max-w-md text-center">Aucune vidéo ne correspond aux filtres sélectionnés.</p>
             </div>
 
-            <!-- Grille de vidéos -->
+            <!-- Grille de vidéos YouTube -->
             <div v-else class="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div
                 v-for="entry in videoItems"
@@ -251,8 +185,22 @@
                 class="group cursor-pointer rounded-xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all duration-300 active:scale-[0.98]"
                 @click="selectedVideo = entry"
               >
-                <!-- Thumbnail avec extraction de frame -->
-                <VideoThumbnail :src="useCmsFile(entry.medias?.id)" />
+                <!-- Thumbnail YouTube -->
+                <div class="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-700">
+                  <img
+                    v-if="getYouTubeVideoId(entry.url_youtube!)"
+                    :src="`https://img.youtube.com/vi/${getYouTubeVideoId(entry.url_youtube!)}/maxresdefault.jpg`"
+                    :alt="entry.titre"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                    @error="(e) => ((e.target as HTMLImageElement).src = `https://img.youtube.com/vi/${getYouTubeVideoId(entry.url_youtube!)}/hqdefault.jpg`)"
+                  />
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="h-10 w-10 rounded-full bg-red-600 flex items-center justify-center shadow-lg opacity-90 group-hover:opacity-100 transition-opacity">
+                      <UIcon name="i-heroicons-play-solid" class="w-5 h-5 text-white ml-0.5" />
+                    </div>
+                  </div>
+                </div>
                 <div class="p-2.5">
                   <h4 class="text-xs font-bold text-gray-900 dark:text-white line-clamp-2 leading-snug">{{ entry.titre }}</h4>
                 </div>
@@ -273,8 +221,13 @@ const { allItems, pending, availableTypeElections, availableLangues } = useElect
 const selectedTypeElection = ref<string | null>(null)
 const selectedLangue = ref<string | null>(null)
 
-const selectedImage = ref<ElectoralGuideItem | null>(null)
 const selectedVideo = ref<ElectoralGuideItem | null>(null)
+
+function getYouTubeVideoId(url: string): string | null {
+  if (!url) return null
+  const match = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/)
+  return match ? match[1] : null
+}
 
 const filteredItems = computed(() => {
   return allItems.value.filter((item) => {
@@ -288,17 +241,12 @@ const guideItems = computed(() =>
   filteredItems.value.filter((item) => item.description && item.description.trim() !== '')
 )
 
-const imageItems = computed(() =>
-  filteredItems.value.filter((item) => item.medias?.type?.startsWith('image/'))
-)
-
 const videoItems = computed(() =>
-  filteredItems.value.filter((item) => item.medias?.type?.startsWith('video/'))
+  filteredItems.value.filter((item) => item.url_youtube && item.url_youtube.trim() !== '')
 )
 
 const tabs = [
   { label: 'Guide', slot: 'guide', iconName: 'i-heroicons-book-open' },
-  { label: 'Images', slot: 'images', iconName: 'i-heroicons-photo' },
   { label: 'Vidéos', slot: 'videos', iconName: 'i-heroicons-video-camera' },
 ]
 

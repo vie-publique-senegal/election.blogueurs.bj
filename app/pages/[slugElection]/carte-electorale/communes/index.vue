@@ -62,12 +62,16 @@
 
       <div v-else>
         <div class="mb-4 text-sm text-gray-600 dark:text-gray-300">
-          {{ communes.length }} communes
+          {{ filteredCommunes.length }} commune<span v-if="filteredCommunes.length !== 1">s</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div v-if="!filteredCommunes.length && searchQuery.trim()" class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-5 text-center">
+          Aucune commune trouvée pour « {{ searchQuery }} »
+        </div>
+
+        <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           <NuxtLink
-            v-for="commune in communes"
+            v-for="commune in filteredCommunes"
             :key="commune.id"
             :to="`${mapBasePath}/communes/${commune.slug}`"
             class="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-all p-4 group"
@@ -82,21 +86,21 @@
             <div class="grid grid-cols-2 gap-2 text-center mb-3">
               <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2">
                 <div class="text-sm font-bold text-gray-900 dark:text-white">
-                  {{ formatNumber(commune.inscrits) }}
+                  {{ formatNumber((commune?.inscrits ?? 0)) }}
                 </div>
                 <div class="text-[9px] text-gray-500 uppercase">Inscrits</div>
               </div>
               <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2">
                 <div class="text-sm font-bold text-gray-900 dark:text-white">
-                  {{ commune.nb_arrondissement }}
+                  {{ commune?.nb_arrondissement ?? 0 }}
                 </div>
                 <div class="text-[9px] text-gray-500 uppercase">Arrondts</div>
               </div>
             </div>
           </NuxtLink>
         </div>
-      </div>
     </div>
+  </div>
   </div>
 </template>
 
@@ -120,6 +124,14 @@ const { data: communesData, pending, error } = await fetchCommunes();
 const communes = computed(() => communesData.value?.data || []);
 
 const searchQuery = ref("");
+
+const filteredCommunes = computed(() => {
+  const query = searchQuery.value.trim().toLowerCase();
+  if (!query) return communes.value;
+  return communes.value.filter((commune) =>
+    commune.nom.toLowerCase().includes(query)
+  );
+});
 
 useSeoMeta({
   title: "Communes - Carte électorale LEI 2026",

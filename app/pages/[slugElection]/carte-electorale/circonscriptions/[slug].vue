@@ -27,15 +27,15 @@
       <div class="bg-gradient-to-r from-green-600 to-green-800 text-white py-8 px-4">
         <div class="max-w-7xl mx-auto">
           <h1 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">
-            {{ circonscription.name }}
+            {{ circonscription?.name || 'Circonscription' }}
           </h1>
           <p class="text-green-200 text-sm uppercase tracking-wider">
-            {{ circonscription.region || 'LEI Benin' }} - LEI 2026
+            {{ circonscription?.region || 'LEI Benin' }} - LEI 2026
           </p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
             <div class="bg-white/15 rounded-xl p-3 text-center">
-              <div class="text-xl sm:text-2xl font-black">{{ circonscription.seats || 0 }}</div>
+              <div class="text-xl sm:text-2xl font-black">{{ circonscription?.seats ?? 0 }}</div>
               <div class="text-[10px] text-green-200 uppercase tracking-wider">Sieges</div>
             </div>
             <div class="bg-white/15 rounded-xl p-3 text-center">
@@ -79,13 +79,13 @@
             <div class="grid grid-cols-2 gap-2 text-center mb-3">
               <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2">
                 <div class="text-sm font-bold text-gray-900 dark:text-white">
-                  {{ formatNumber(entry.commune.inscrits) }}
+                  {{ formatNumber((entry.commune?.inscrits ?? 0)) }}
                 </div>
                 <div class="text-[9px] text-gray-500 uppercase">Inscrits</div>
               </div>
               <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2">
                 <div class="text-sm font-bold text-gray-900 dark:text-white">
-                  {{ entry.commune.nb_arrondissement }}
+                  {{ entry.commune?.nb_arrondissement ?? 0 }}
                 </div>
                 <div class="text-[9px] text-gray-500 uppercase">Arrondts</div>
               </div>

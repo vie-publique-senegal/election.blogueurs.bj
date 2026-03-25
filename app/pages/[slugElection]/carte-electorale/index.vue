@@ -65,7 +65,7 @@
             name="i-heroicons-arrow-top-right-on-square"
             class="absolute top-3 right-3 w-3.5 h-3.5 text-gray-300 dark:text-gray-500 group-hover:text-green-600 transition-colors"
           />
-          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ departements.length }}</div>
+          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ departements.length || 0 }}</div>
           <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold group-hover:text-green-600">
             Départements
           </div>
@@ -78,7 +78,7 @@
             name="i-heroicons-arrow-top-right-on-square"
             class="absolute top-3 right-3 w-3.5 h-3.5 text-gray-300 dark:text-gray-500 group-hover:text-green-600 transition-colors"
           />
-          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ communes.length }}</div>
+          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ communes.length || 0 }}</div>
           <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold group-hover:text-green-600">
             Communes
           </div>
@@ -91,21 +91,21 @@
             name="i-heroicons-arrow-top-right-on-square"
             class="absolute top-3 right-3 w-3.5 h-3.5 text-gray-300 dark:text-gray-500 group-hover:text-green-600 transition-colors"
           />
-          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ circonscriptions.length }}</div>
+          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ circonscriptions.length || 0 }}</div>
           <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold group-hover:text-green-600">
             Circonscriptions
           </div>
         </NuxtLink>
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center">
-          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ formatNumber(totalInscrits) }}</div>
+          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ formatNumber(totalInscrits ?? 0) }}</div>
           <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Électeurs inscrits</div>
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center">
-          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ formatNumber(totalBureaux) }}</div>
+          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ formatNumber(totalBureaux ?? 0) }}</div>
           <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Bureaux de vote</div>
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center">
-          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ percentFemmesTotal.toFixed(1) }}%</div>
+          <div class="text-2xl font-black text-gray-900 dark:text-white">{{ (percentFemmesTotal || 0).toFixed(1) }}%</div>
           <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Femmes</div>
         </div>
       </div>
@@ -312,16 +312,16 @@ const filteredCommunes = computed(() => {
 });
 
 const totalInscrits = computed(() =>
-  departements.value.reduce((sum, d) => sum + d.inscrits, 0)
+  departements.value.reduce((sum, d) => sum + (d.inscrits ?? 0), 0)
 );
 
 const totalBureaux = computed(() =>
-  departements.value.reduce((sum, d) => sum + d.nb_pv, 0)
+  departements.value.reduce((sum, d) => sum + (d.nb_pv ?? 0), 0)
 );
 
 const percentFemmesTotal = computed(() => {
-  const totalHommes = departements.value.reduce((sum, d) => sum + d.hommes, 0);
-  const totalFemmes = departements.value.reduce((sum, d) => sum + d.femmes, 0);
+  const totalHommes = departements.value.reduce((sum, d) => sum + (d.hommes ?? 0), 0);
+  const totalFemmes = departements.value.reduce((sum, d) => sum + (d.femmes ?? 0), 0);
   const total = totalHommes + totalFemmes;
   return total > 0 ? (totalFemmes / total) * 100 : 0;
 });

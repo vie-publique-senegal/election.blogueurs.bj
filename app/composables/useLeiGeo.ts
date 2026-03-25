@@ -162,17 +162,21 @@ export const useLeiGeo = () => {
   /**
    * Calcule le pourcentage de femmes
    */
-  const percentFemmes = (item: { hommes: number; femmes: number }): number => {
-    const total = item.hommes + item.femmes;
+  const percentFemmes = (item: { hommes?: number; femmes?: number } | undefined): number => {
+    if (!item) return 0;
+    const hommes = item.hommes ?? 0;
+    const femmes = item.femmes ?? 0;
+    const total = hommes + femmes;
     if (total === 0) return 0;
-    return Math.round((item.femmes / total) * 1000) / 10;
+    return Math.round((femmes / total) * 1000) / 10;
   };
 
   /**
    * Formate un nombre avec séparateur de milliers (format français)
    */
-  const formatNumber = (n: number): string => {
-    return n.toLocaleString("fr-FR");
+  const formatNumber = (n: number | undefined | null): string => {
+    if (n === null || n === undefined) return '0';
+    return Number(n).toLocaleString("fr-FR");
   };
 
   return {

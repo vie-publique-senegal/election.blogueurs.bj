@@ -37,19 +37,19 @@
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
             <div class="bg-white/15 rounded-xl p-3 text-center">
-              <div class="text-xl sm:text-2xl font-black">{{ formatNumber(departement.inscrits) }}</div>
+              <div class="text-xl sm:text-2xl font-black">{{ formatNumber((departement?.inscrits ?? 0)) }}</div>
               <div class="text-[10px] text-green-200 uppercase tracking-wider">Inscrits</div>
             </div>
             <div class="bg-white/15 rounded-xl p-3 text-center">
-              <div class="text-xl sm:text-2xl font-black">{{ percentFemmes(departement).toFixed(1) }}%</div>
+              <div class="text-xl sm:text-2xl font-black">{{ (percentFemmes(departement) || 0).toFixed(1) }}%</div>
               <div class="text-[10px] text-green-200 uppercase tracking-wider">Femmes</div>
             </div>
             <div class="bg-white/15 rounded-xl p-3 text-center">
-              <div class="text-xl sm:text-2xl font-black">{{ formatNumber(departement.nb_pv) }}</div>
+              <div class="text-xl sm:text-2xl font-black">{{ formatNumber((departement?.nb_pv ?? 0)) }}</div>
               <div class="text-[10px] text-green-200 uppercase tracking-wider">Postes de vote</div>
             </div>
             <div class="bg-white/15 rounded-xl p-3 text-center">
-              <div class="text-xl sm:text-2xl font-black">{{ departement.nb_commune }}</div>
+              <div class="text-xl sm:text-2xl font-black">{{ departement?.nb_commune ?? 0 }}</div>
               <div class="text-[10px] text-green-200 uppercase tracking-wider">Communes</div>
             </div>
           </div>
@@ -87,13 +87,13 @@
             <div class="grid grid-cols-2 gap-2 mb-3">
               <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2 text-center">
                 <div class="text-sm font-bold text-gray-900 dark:text-white">
-                  {{ formatNumber(commune.inscrits) }}
+                  {{ formatNumber((commune?.inscrits ?? 0)) }}
                 </div>
                 <div class="text-[9px] text-gray-500 uppercase">Inscrits</div>
               </div>
               <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2 text-center">
                 <div class="text-sm font-bold text-gray-900 dark:text-white">
-                  {{ commune.nb_arrondissement }}
+                  {{ commune?.nb_arrondissement ?? 0 }}
                 </div>
                 <div class="text-[9px] text-gray-500 uppercase">Arrondts</div>
               </div>
@@ -151,7 +151,7 @@ useSeoMeta({
     departement.value ? `${departementTitle.value} — LEI Bénin 2026` : "Département — LEI Bénin"
   ),
   description: computed(() =>
-    departement.value ? `${formatNumber(departement.value.inscrits)} inscrits, ${departement.value.nb_commune} communes` : ""
+    departement.value ? `${formatNumber(departement.value.inscrits ?? 0)} inscrits, ${departement.value.nb_commune ?? 0} communes` : ""
   ),
 });
 </script>

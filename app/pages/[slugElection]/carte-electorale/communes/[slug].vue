@@ -35,19 +35,19 @@
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
             <div class="bg-white/15 rounded-xl p-3 text-center">
-              <div class="text-xl sm:text-2xl font-black">{{ formatNumber(commune.inscrits) }}</div>
+              <div class="text-xl sm:text-2xl font-black">{{ formatNumber((commune?.inscrits ?? 0)) }}</div>
               <div class="text-[10px] text-green-200 uppercase tracking-wider">Inscrits</div>
             </div>
             <div class="bg-white/15 rounded-xl p-3 text-center">
-              <div class="text-xl sm:text-2xl font-black">{{ percentFemmes(commune).toFixed(1) }}%</div>
+              <div class="text-xl sm:text-2xl font-black">{{ (percentFemmes(commune) || 0).toFixed(1) }}%</div>
               <div class="text-[10px] text-green-200 uppercase tracking-wider">Femmes</div>
             </div>
             <div class="bg-white/15 rounded-xl p-3 text-center">
-              <div class="text-xl sm:text-2xl font-black">{{ formatNumber(commune.nb_pv) }}</div>
+              <div class="text-xl sm:text-2xl font-black">{{ formatNumber((commune?.nb_pv ?? 0)) }}</div>
               <div class="text-[10px] text-green-200 uppercase tracking-wider">Postes de vote</div>
             </div>
             <div class="bg-white/15 rounded-xl p-3 text-center">
-              <div class="text-xl sm:text-2xl font-black">{{ commune.nb_arrondissement }}</div>
+              <div class="text-xl sm:text-2xl font-black">{{ commune?.nb_arrondissement ?? 0 }}</div>
               <div class="text-[10px] text-green-200 uppercase tracking-wider">Arrondts</div>
             </div>
           </div>
@@ -116,10 +116,10 @@
                   />
                   {{ arr.nom }}
                 </div>
-                <div class="col-span-2 text-right text-sm text-gray-700 dark:text-gray-300">{{ formatNumber(arr.inscrits) }}</div>
-                <div class="col-span-2 text-right text-sm text-gray-700 dark:text-gray-300">{{ percentFemmes(arr).toFixed(1) }}%</div>
-                <div class="col-span-1 text-right text-sm text-gray-700 dark:text-gray-300">{{ formatNumber(arr.nb_pv) }}</div>
-                <div class="col-span-2 text-right text-sm text-gray-700 dark:text-gray-300">{{ arr.nb_villages_quartiers }}</div>
+                <div class="col-span-2 text-right text-sm text-gray-700 dark:text-gray-300">{{ formatNumber((arr?.inscrits ?? 0)) }}</div>
+                <div class="col-span-2 text-right text-sm text-gray-700 dark:text-gray-300">{{ (percentFemmes(arr) || 0).toFixed(1) }}%</div>
+                <div class="col-span-1 text-right text-sm text-gray-700 dark:text-gray-300">{{ formatNumber((arr?.nb_pv ?? 0)) }}</div>
+                <div class="col-span-2 text-right text-sm text-gray-700 dark:text-gray-300">{{ arr?.nb_villages_quartiers ?? 0 }}</div>
               </div>
 
               <!-- Accordion : villages / quartiers -->
@@ -146,11 +146,11 @@
                     :key="village.id"
                     class="grid grid-cols-12 gap-2 py-2 border-b border-gray-100 dark:border-gray-800 last:border-b-0 text-sm"
                   >
-                    <div class="col-span-5 text-gray-700 dark:text-gray-300 pl-2">{{ village.nom }}</div>
-                    <div class="col-span-2 text-right text-gray-600 dark:text-gray-400">{{ formatNumber(village.inscrits) }}</div>
-                    <div class="col-span-2 text-right text-gray-600 dark:text-gray-400">{{ percentFemmes(village).toFixed(1) }}%</div>
-                    <div class="col-span-2 text-right text-gray-600 dark:text-gray-400">{{ formatNumber(village.nb_pv) }}</div>
-                    <div class="col-span-1 text-right text-gray-600 dark:text-gray-400">{{ village.nb_cv }}</div>
+                    <div class="col-span-5 text-gray-700 dark:text-gray-300 pl-2">{{ village?.nom ?? 'N/A' }}</div>
+                    <div class="col-span-2 text-right text-gray-600 dark:text-gray-400">{{ formatNumber((village?.inscrits ?? 0)) }}</div>
+                    <div class="col-span-2 text-right text-gray-600 dark:text-gray-400">{{ (percentFemmes(village) || 0).toFixed(1) }}%</div>
+                    <div class="col-span-2 text-right text-gray-600 dark:text-gray-400">{{ formatNumber((village?.nb_pv ?? 0)) }}</div>
+                    <div class="col-span-1 text-right text-gray-600 dark:text-gray-400">{{ village?.nb_cv ?? 0 }}</div>
                   </div>
                 </div>
               </div>
@@ -268,6 +268,6 @@ const sortIcon = (field: typeof sortField.value) => {
 
 useSeoMeta({
   title: computed(() => (commune.value ? `${commune.value.nom} - LEI Benin 2026` : 'Commune')),
-  description: computed(() => (commune.value ? `${formatNumber(commune.value.inscrits)} inscrits` : '')),
+  description: computed(() => (commune.value ? `${formatNumber(commune.value.inscrits ?? 0)} inscrits` : '')),
 });
 </script>

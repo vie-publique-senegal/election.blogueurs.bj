@@ -71,8 +71,8 @@ server/api/pvs/
   index.get.ts               # Liste des PVs publiés (filtre dept/commune/tour, pagination)
   upload.post.ts             # Upload image + création election_pvs
   active-election.get.ts     # Élection active (pv_upload_active = true)
-  departments.get.ts         # Départements distincts (depuis election_map_national)
-  municipalities.get.ts      # Communes filtrées par département
+  departments.get.ts         # Départements depuis lei_departements
+  municipalities.get.ts      # Communes filtrées par departmentId (lei_communes)
 
 app/composables/
   useAuth.ts                 # État d'authentification partagé (useState)
@@ -94,7 +94,7 @@ app/pages/pvs/
 - **Attribution** : l'image ET le document `election_pvs` sont créés avec le token de l'observateur. `user_created` est correctement attribué dans Directus.
 - **Feature toggle** : le bouton "Uploader un PV" n'apparaît que si `pv_upload_active = true` sur une élection. Le serveur vérifie aussi côté API — même si l'UI est contournée, l'upload est bloqué.
 - **Collection** : `election_pvs` (dédié, pas `documents`). Schéma : `docs/election_pvs-schema.json`.
-- **Données géographiques** : départements et communes viennent de `election_map_national` (filtrés sur l'élection active). Dropdown en cascade : département → commune.
+- **Données géographiques** : départements et communes viennent de `lei_departements` et `lei_communes` (filtrés par `status = published`). Dropdown en cascade : département → commune via `departmentId` (integer).
 - **Images uniquement** : JPG, PNG, WEBP. Validation côté client + côté serveur (MIME type).
 - **Rate limiting** : 5 tentatives de connexion échouées par IP déclenchent un blocage de 15 minutes. Messages progressifs + countdown visuel.
 - **Erreurs** : aucun détail technique exposé à l'utilisateur. Messages depuis `createError` côté serveur.

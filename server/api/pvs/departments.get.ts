@@ -2,47 +2,29 @@ import { readItems } from "@directus/sdk";
 
 /**
  * GET /api/pvs/departments
- * Retourne la liste des départements distincts depuis election_map_national,
- * filtrée sur l'élection active (pv_upload_active = true).
+ * Retourne la liste des départements depuis lei_departements.
  */
 export default cachedHandler(
   async () => {
     try {
       const directus = getCmsClient();
 
-      // Récupérer l'élection active
-      const elections = await directus.request(
-        readItems("elections", {
-          fields: ["id"],
-          filter: { pv_upload_active: { _eq: true } },
-          limit: 1,
-        })
-      );
-      const activeElection = (elections as any[])[0];
-
-      if (!activeElection) {
-        return { data: [] };
-      }
-
       const items = await directus.request(
-        readItems("election_map_national", {
-          fields: ["department"],
-          filter: { election: { _eq: activeElection.id } },
+        readItems("lei_departements", {
+          fields: ["id", "nom"],
+          filter: { status: { _eq: "published" } },
+          sort: ["nom"],
           limit: -1,
         })
       );
 
-      const departments = [
-        ...new Set((items as any[]).map((i) => i.department).filter(Boolean)),
-      ].sort((a, b) => a.localeCompare(b, "fr"));
-
-      return { data: departments };
+      return { data: (items as any[]).map((d) => ({ id: d.id, nom: d.nom })) };
     } catch {
       throw createError({ statusCode: 500, message: "Impossible de récupérer les départements" });
     }
   },
   {
-    maxAge: 60 * 30,
+    maxAge: 60 * 60 * 24,
     name: "pvs-departments",
     getKey: () => "pvs-departments",
   }

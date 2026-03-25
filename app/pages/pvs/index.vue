@@ -109,8 +109,7 @@
               @change="(e) => setTour((e.target as HTMLSelectElement).value)"
             >
               <option value="">Tous les tours</option>
-              <option value="1">1er tour</option>
-              <option value="2">2ème tour</option>
+              <option v-for="t in availableTours" :key="t" :value="t">{{ t === '1' ? '1er tour' : '2ème tour' }}</option>
             </select>
             <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
           </div>
@@ -255,7 +254,7 @@
 
     <!-- Modals -->
     <PvLoginModal v-model="showLoginModal" @success="showLoginModal = false" />
-    <PvUploadModal v-model="showUploadModal" @success="refresh()" />
+    <PvUploadModal v-model="showUploadModal" @success="refresh(); refreshFilters()" />
   </div>
 </template>
 
@@ -280,30 +279,26 @@ const { data: electionData } = useFetch("/api/pvs/active-election");
 const activeElection = computed(() => (electionData.value as any)?.data ?? null);
 
 // Départements (pour le filtre)
-const { data: deptsData } = useFetch("/api/pvs/departments");
-const departments = computed<string[]>(() => (deptsData.value as any)?.data || []);
+const { data: filtersData, refresh: refreshFilters } = useFetch("/api/pvs/filters");
+const pvFilters = computed(() => (filtersData.value as any)?.data ?? { departments: [], tours: [], municipalitiesByDept: {} });
 
-// Communes en cascade sur le filtre
-const filterMunicipalities = ref<string[]>([]);
-const fetchFilterMunicipalities = async (dept: string) => {
-  if (!dept) { filterMunicipalities.value = []; return; }
-  try {
-    const res = await $fetch<any>(`/api/pvs/municipalities?department=${encodeURIComponent(dept)}`);
-    filterMunicipalities.value = res?.data || [];
-  } catch {
-    filterMunicipalities.value = [];
-  }
-};
+const departments = computed<string[]>(() => pvFilters.value.departments);
+const availableTours = computed<string[]>(() => pvFilters.value.tours);
 
-const onDeptChange = async (e: Event) => {
+// Communes en cascade : uniquement celles ayant des PVs dans le département sélectionné
+const filterMunicipalities = computed<string[]>(() => {
+  if (!department.value) return [];
+  return pvFilters.value.municipalitiesByDept[department.value] || [];
+});
+
+const onDeptChange = (e: Event) => {
   const val = (e.target as HTMLSelectElement).value;
   setDepartment(val);
-  await fetchFilterMunicipalities(val);
+  setMunicipality("");
 };
 
 onMounted(() => {
   checkAuth();
-  if (department.value) fetchFilterMunicipalities(department.value);
 });
 
 const openPv = (pv: ElectionPv) => {

@@ -146,6 +146,12 @@ const footerLinks = computed(() => [
       { text: 'Mentions Légales', to: '/mentions-legales' },
       { text: 'Confidentialité', to: '/confidentialite' },
     ]
-  }
+  },
+  ...(isEnabled('incidents') ? [{
+    title: 'Participation',
+    links: [
+      { text: 'Signaler un incident', to: '/signalements' },
+    ]
+  }] : [])
 ]);
 </script>

@@ -58,10 +58,7 @@ export const useIncidentReports = () => {
 
     switch (fieldName) {
       case "type":
-        if (!form.type) {
-          return { field: "type", message: ERROR_MESSAGES.REQUIRED("type d'incident") };
-        }
-        if (!isValidIncidentType(form.type)) {
+        if (form.type && !isValidIncidentType(form.type)) {
           return {
             field: "type",
             message: ERROR_MESSAGES.INVALID_ENUM(
@@ -81,10 +78,7 @@ export const useIncidentReports = () => {
       }
 
       case "scope_level":
-        if (!form.scope_level) {
-          return { field: "scope_level", message: ERROR_MESSAGES.REQUIRED("niveau") };
-        }
-        if (!isValidScopeLevel(form.scope_level)) {
+        if (form.scope_level && !isValidScopeLevel(form.scope_level)) {
           return {
             field: "scope_level",
             message: ERROR_MESSAGES.INVALID_ENUM(
@@ -96,15 +90,11 @@ export const useIncidentReports = () => {
         break;
 
       case "department":
-        if (!form.department) {
-          return { field: "department", message: ERROR_MESSAGES.REQUIRED("département") };
-        }
+        // Optionnel
         break;
 
       case "municipality":
-        if (form.scope_level !== SCOPE_LEVELS.DEPARTMENT && !form.municipality) {
-          return { field: "municipality", message: ERROR_MESSAGES.MUNICIPALITY_REQUIRED };
-        }
+        // Optionnel
         break;
 
       case "bureau":

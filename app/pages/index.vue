@@ -110,8 +110,9 @@
         <h2 class="text-xs font-black uppercase tracking-[0.3em] text-primary">
           Actualité
         </h2>
-        <h3 class="text-xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tighter">
-          Dernières Nouvelles
+        <h3 class="text-xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tighter text-balance">
+          Dernières
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Nouvelles</span>
         </h3>
       </div>
 
@@ -236,6 +237,27 @@
         </UButton>
       </div>
     </section>
+
+    <!-- Signalement d'incidents -->
+    <section v-if="isEnabled('incidents')" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border border-yellow-200 dark:border-yellow-800 bg-yellow-50 dark:bg-yellow-900/10 p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:justify-between">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-yellow-100 dark:bg-yellow-900/30">
+            <UIcon name="i-heroicons-exclamation-triangle" class="h-5 w-5 text-yellow-600 dark:text-yellow-400" />
+          </div>
+          <div>
+            <h3 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-tight">Signaler un incident</h3>
+            <p class="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Contribuez à l'intégrité du processus électoral en signalant les irrégularités.</p>
+          </div>
+        </div>
+        <UButton size="md" color="primary" icon="i-heroicons-exclamation-triangle" class="w-full sm:w-auto shrink-0 font-black uppercase tracking-widest text-white dark:text-white text-xs justify-center" @click="showIncidentModal = true">
+          Signaler
+        </UButton>
+      </div>
+    </section>
+
+    <!-- Modal signalement -->
+    <IncidentReportModal v-if="isEnabled('incidents')" v-model="showIncidentModal" />
   </div>
 </template>
 
@@ -243,9 +265,12 @@
 import { useDocuments } from "~/composables/useDocuments";
 import { useElectionCandidates } from "~/composables/useElectionCandidates";
 import { useElections } from "~/composables/useElections";
+import { useFeatureFlags } from "~/composables/useFeatureFlags";
 import { useNews } from "~/composables/useNews";
 
 // Data Logic
+const { isEnabled } = useFeatureFlags();
+const showIncidentModal = ref(false);
 const candidatesStore = useElectionCandidates();
 const { elections } = useElections();
 const newsStore = useNews({ limit: 3 });

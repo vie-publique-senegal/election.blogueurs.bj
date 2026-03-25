@@ -140,7 +140,7 @@
             <UInput
               v-model="form.reporter_phone"
               type="tel"
-              placeholder="+229XXXXXXXX ou XXXXXXXX"
+              placeholder="Téléphone"
               @blur="validateFieldRealtime('reporter_phone')"
             />
           </UFormGroup>

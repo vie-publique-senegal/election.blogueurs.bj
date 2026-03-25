@@ -32,6 +32,22 @@
 
     <!-- Contenu -->
     <main class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12">
+
+      <!-- CTA top -->
+      <section class="mb-10 rounded-xl border border-primary/20 bg-primary/5 dark:bg-primary/10 p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-gray-700 dark:text-gray-300 font-medium text-center sm:text-left">
+          Vous avez observé un incident électoral ? Signalez-le maintenant.
+        </p>
+        <UButton
+          size="md"
+          color="primary"
+          icon="i-heroicons-exclamation-triangle"
+          class="shrink-0 font-black uppercase tracking-widest text-white dark:text-white text-xs"
+          @click="showModal = true"
+        >
+          Signaler un incident
+        </UButton>
+      </section>
       <!-- Introduction -->
       <section class="mb-12">
         <h2 class="mb-4 text-2xl font-black text-gray-900 dark:text-white uppercase tracking-tight">
@@ -42,50 +58,45 @@
           processus électoral, vous nous aidez à :
         </p>
 
-        <div class="grid gap-4 sm:grid-cols-2">
-          <!-- Améliorer la transparence -->
-          <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6">
-            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-              <UIcon name="i-heroicons-eye" class="h-6 w-6 text-primary" />
-            </div>
-            <h3 class="mb-2 font-bold text-gray-900 dark:text-white">Améliorer la transparence</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-400">
-              Contribuez à un processus électoral plus transparent en documentant et en signalant les problèmes.
-            </p>
-          </div>
-
-          <!-- Renforcer la confiance -->
-          <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6">
-            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-              <UIcon name="i-heroicons-heart" class="h-6 w-6 text-primary" />
-            </div>
-            <h3 class="mb-2 font-bold text-gray-900 dark:text-white">Renforcer la confiance</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-400">
-              Vos signalements peuvent aider les autorités à renforcer la confiance dans l'intégrité du processus électoral.
-            </p>
-          </div>
-
-          <!-- Identifier les problèmes -->
-          <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6">
-            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-              <UIcon name="i-heroicons-document-magnifying-glass" class="h-6 w-6 text-primary" />
-            </div>
-            <h3 class="mb-2 font-bold text-gray-900 dark:text-white">Identifier les problèmes</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-400">
-              Les signalements nous permettent d'identifier rapidement les problèmes et de les remonter pour que les autrités puisse prendre les dispositions nécessaires.
-            </p>
-          </div>
-
-          <!-- Assurer la qualité -->
-          <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6">
-            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-              <UIcon name="i-heroicons-check-badge" class="h-6 w-6 text-primary" />
-            </div>
-            <h3 class="mb-2 font-bold text-gray-900 dark:text-white">Assurer la qualité</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-400">
-              Vos retours peuvent aider les autorités à améliorer continuellement la qualité du processus.
-            </p>
-          </div>
+        <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6">
+          <ol class="space-y-4">
+            <li class="flex gap-4">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">1</div>
+              <div>
+                <h4 class="font-bold text-gray-900 dark:text-white">Améliorer la transparence</h4>
+                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                  Contribuez à un processus électoral plus transparent en documentant et en signalant les problèmes.
+                </p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">2</div>
+              <div>
+                <h4 class="font-bold text-gray-900 dark:text-white">Renforcer la confiance</h4>
+                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                  Vos signalements peuvent aider les autorités à renforcer la confiance dans l'intégrité du processus électoral.
+                </p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">3</div>
+              <div>
+                <h4 class="font-bold text-gray-900 dark:text-white">Identifier les problèmes</h4>
+                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                  Les signalements permettent d'identifier rapidement les irrégularités et de les remonter aux autorités compétentes.
+                </p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">4</div>
+              <div>
+                <h4 class="font-bold text-gray-900 dark:text-white">Assurer la qualité</h4>
+                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                  Vos retours peuvent aider les autorités à améliorer continuellement la qualité du processus.
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 

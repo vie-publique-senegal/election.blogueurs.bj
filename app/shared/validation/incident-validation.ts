@@ -42,8 +42,8 @@ export const VALIDATION_PATTERNS = {
   // Email: RFC 5322 simplifié
   EMAIL: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
 
-  // Téléphone béninois: +229 XXXXXXXX ou 00229 XXXXXXXX ou direct XXXXXXXX
-  PHONE_BENIN: /^(\+229|00229)?[0-9]{8}$/,
+  // Téléphone international: optionnel indicatif pays + chiffres (min 6, max 15 chiffres)
+  PHONE_BENIN: /^\+?[0-9\s\-().]{6,20}$/,
 
   // Bureau: format alphanumérique (ex: "BV-001", "123", "A12")
   BUREAU: /^[A-Z0-9-]+$/i,
@@ -59,7 +59,7 @@ export const ERROR_MESSAGES = {
   FILE_TOO_LARGE: (maxMB: number) => `Le fichier est trop volumineux (max ${maxMB} Mo)`,
   FILE_INVALID_TYPE: "Seules les images JPG, PNG et WEBP sont acceptées",
   INVALID_EMAIL: "Adresse email invalide",
-  INVALID_PHONE: "Numéro de téléphone invalide (format: +229XXXXXXXX ou XXXXXXXX)",
+  INVALID_PHONE: "Numéro de téléphone invalide",
   MUNICIPALITY_REQUIRED: "La commune est requise pour ce niveau",
   BUREAU_REQUIRED: "Le numéro de bureau est requis pour ce niveau",
 } as const;

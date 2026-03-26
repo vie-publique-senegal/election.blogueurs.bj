@@ -272,8 +272,8 @@ import { useNews } from "~/composables/useNews";
 const { isEnabled } = useFeatureFlags();
 const showIncidentModal = ref(false);
 const { elections, refresh: refreshElections } = useElections();
-const newsStore = useNews({ limit: 3 });
-const docsStore = useDocuments({ limit: 9 });
+const newsStore = useNews({ limit: 3, featured: true });
+const docsStore = useDocuments({ limit: 3, featured: true });
 const { fetchDepartements, fetchCommunes } = useLeiGeo();
 
 // Most recent election (sorted by -year), regardless of status

@@ -12,6 +12,7 @@ export interface Doc {
 export interface DocOptions {
   limit?: number;
   id?: string | Ref<string>;
+  featured?: boolean;
 }
 
 export const useDocuments = (options: DocOptions = {}) => {
@@ -21,9 +22,11 @@ export const useDocuments = (options: DocOptions = {}) => {
     syncUrl: !options.id,
   });
 
-  const typeFilter = computed(() => {
+  const combinedFilters = computed(() => {
     const val = state.filterValue.value;
-    return val && val !== 'all' ? { type: val } : {};
+    const typeFilterObj = val && val !== 'all' ? { type: val } : {};
+    const featuredFilterObj = options.featured ? { featured: 'true' } : {};
+    return { ...typeFilterObj, ...featuredFilterObj };
   });
 
   const collection = useCmsCollection<Doc>({
@@ -33,7 +36,7 @@ export const useDocuments = (options: DocOptions = {}) => {
     limit: state.itemsPerPage,
     page: state.currentPage,
     search: state.searchQuery,
-    filters: typeFilter,
+    filters: combinedFilters,
   });
 
   return {

@@ -196,7 +196,8 @@ const formattedDate = computed(() => {
 
 const fileUrl = computed(() => {
   if (!document.value?.file) return '';
-  return useCmsFile(document.value.file);
+  const slug = document.value.slug || 'document'
+  return `${useCmsFile(document.value.file)}/${slug}.pdf`
 });
 
 const { origin } = useRequestURL()
@@ -241,7 +242,8 @@ defineOgImageComponent('ElectionBenin', {
 useHead(
   () => {
     if (!document.value?.cover_image) return {}
-    const img = `${origin}/cms/${document.value.cover_image}?width=1200&height=630&fit=cover`
+    const slug = document.value.slug || 'document'
+    const img = `${origin}/cms/${document.value.cover_image}/${slug}.jpg?width=1200&height=630&fit=cover&format=jpg`
     return {
       meta: [
         { property: 'og:image', content: img },

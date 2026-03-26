@@ -13,6 +13,7 @@ export default cachedHandler(
       ? (query.sortBy as string)
       : "-publish_date";
     const typeFilter = ((query.type as string) || "").trim();
+    const featuredFilter = ((query.featured as string) || "").trim();
 
     try {
       const directus = getCmsClient();
@@ -43,6 +44,9 @@ export default cachedHandler(
       }
       if (typeFilter) {
         filter.type = { _eq: typeFilter };
+      }
+      if (featuredFilter === "true") {
+        filter.featured = { _eq: true };
       }
 
       const docsData = await directus.request(

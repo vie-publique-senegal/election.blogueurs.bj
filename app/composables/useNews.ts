@@ -16,6 +16,7 @@ export interface NewsArticle {
 export interface NewsOptions {
   limit?: number;
   id?: string | Ref<string>;
+  featured?: boolean;
 }
 
 export const useNews = (options: NewsOptions = {}) => {
@@ -25,6 +26,8 @@ export const useNews = (options: NewsOptions = {}) => {
     syncUrl: !options.id,
   });
 
+  const extraFilters = options.featured ? { featured: 'true' } : {};
+
   const collection = useCmsCollection<NewsArticle>({
     collection: 'news',
     id: options.id,
@@ -32,6 +35,7 @@ export const useNews = (options: NewsOptions = {}) => {
     limit: state.itemsPerPage,
     page: state.currentPage,
     search: state.searchQuery,
+    filters: extraFilters,
   });
 
   return {

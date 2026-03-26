@@ -106,7 +106,8 @@ defineOgImageComponent('ElectionBenin', {
 useHead(
   () => {
     if (!article.value?.cover_image) return {}
-    const img = `${origin}/cms/${article.value.cover_image}?width=1200&height=630&fit=cover`
+    const slug = article.value.slug || 'article'
+    const img = `${origin}/cms/${article.value.cover_image}/${slug}.jpg?width=1200&height=630&fit=cover&format=jpg`
     return {
       meta: [
         { property: 'og:image', content: img },

@@ -34,6 +34,8 @@ export interface ElectoralList {
     logo?: string;
     type?: string;
     list_order?: number;
+    voix?: number;
+    pourcentage?: number;
   };
   programme?: {
     id?: number;

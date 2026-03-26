@@ -87,6 +87,20 @@
       <!-- Statistiques électorales -->
       <ElectionStatsKPI v-if="hasStats && election" :election="election" />
 
+      <!-- Résultats globaux -->
+      <div v-if="hasResults" class="space-y-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-black uppercase tracking-[0.25em] text-gray-400">Résultats globaux</h2>
+        </div>
+        <ElectionResultsStats :tickets="tickets" />
+      </div>
+      <div v-else class="bg-gray-50/50 dark:bg-gray-800/10 p-8 rounded-3xl border border-dashed border-gray-200 dark:border-gray-700 text-center">
+        <UIcon name="i-heroicons-chart-bar" class="h-10 w-10 text-gray-300 dark:text-gray-600 mx-auto mb-3" />
+        <p class="text-sm font-bold text-gray-500 dark:text-gray-400">
+          Les résultats de cette élection ne sont pas encore disponibles
+        </p>
+      </div>
+
       <!-- Tickets candidats liés -->
       <div class="space-y-6">
         <div class="flex items-center justify-between">
@@ -141,6 +155,7 @@ const electionId = computed(() => election.value?.id ? String(election.value.id)
 const { presidentialTickets, loading: loadingCandidates } = useElectionCandidates({ electionId });
 
 const tickets = computed(() => presidentialTickets.value);
+const hasResults = computed(() => tickets.value.some(t => t.list?.coalition?.voix || t.list?.coalition?.pourcentage));
 
 const hasStats = computed(() =>
   !!(election.value?.registered_voters || election.value?.voters_count ||

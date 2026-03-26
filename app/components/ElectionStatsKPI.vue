@@ -13,12 +13,12 @@
         v-if="election.registered_voters"
         class="group rounded-lg bg-emerald-800/30 p-3 sm:p-4 backdrop-blur-sm transition-all hover:bg-emerald-800/50"
       >
-        <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-start gap-1.5 sm:gap-2">
           <UIcon
             name="i-heroicons-users"
-            class="h-4 w-4 sm:h-5 sm:w-5 text-yellow-400 transition-transform group-hover:scale-110"
+            class="mt-0.5 h-4 w-4 sm:h-5 sm:w-5 text-yellow-400 transition-transform group-hover:scale-110"
           />
-          <p class="text-xs sm:text-sm text-emerald-100">Inscrits</p>
+          <p class="text-xs sm:text-sm text-emerald-100 leading-tight">Inscrits</p>
         </div>
         <p class="mt-1 text-base sm:text-lg font-bold text-white">
           {{ formatNumber(election.registered_voters) }}
@@ -30,12 +30,12 @@
         v-if="election.voters_count"
         class="group rounded-lg bg-emerald-800/30 p-3 sm:p-4 backdrop-blur-sm transition-all hover:bg-emerald-800/50"
       >
-        <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-start gap-1.5 sm:gap-2">
           <UIcon
             name="i-heroicons-hand-raised"
-            class="h-4 w-4 sm:h-5 sm:w-5 text-yellow-400 transition-transform group-hover:scale-110"
+            class="mt-0.5 h-4 w-4 sm:h-5 sm:w-5 text-yellow-400 transition-transform group-hover:scale-110"
           />
-          <p class="text-xs sm:text-sm text-emerald-100">Votants</p>
+          <p class="text-xs sm:text-sm text-emerald-100 leading-tight">Votants</p>
         </div>
         <p class="mt-1 text-base sm:text-lg font-bold text-white">
           {{ formatNumber(election.voters_count) }}
@@ -47,12 +47,12 @@
         v-if="election.null_ballots"
         class="group rounded-lg bg-emerald-800/30 p-3 sm:p-4 backdrop-blur-sm transition-all hover:bg-emerald-800/50"
       >
-        <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-start gap-1.5 sm:gap-2">
           <UIcon
             name="i-heroicons-x-circle"
-            class="h-4 w-4 sm:h-5 sm:w-5 text-yellow-400 transition-transform group-hover:scale-110"
+            class="mt-0.5 h-4 w-4 sm:h-5 sm:w-5 text-yellow-400 transition-transform group-hover:scale-110"
           />
-          <p class="text-xs sm:text-sm text-emerald-100">Bulletins nuls</p>
+          <p class="text-xs sm:text-sm text-emerald-100 leading-tight">Bulletins nuls</p>
         </div>
         <p class="mt-1 text-base sm:text-lg font-bold text-white">
           {{ formatNumber(election.null_ballots) }}
@@ -64,12 +64,12 @@
         v-if="election.valid_votes"
         class="group rounded-lg bg-emerald-800/30 p-3 sm:p-4 backdrop-blur-sm transition-all hover:bg-emerald-800/50"
       >
-        <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-start gap-1.5 sm:gap-2">
           <UIcon
             name="i-heroicons-check-circle"
-            class="h-4 w-4 sm:h-5 sm:w-5 text-yellow-400 transition-transform group-hover:scale-110"
+            class="mt-0.5 h-4 w-4 sm:h-5 sm:w-5 text-yellow-400 transition-transform group-hover:scale-110"
           />
-          <p class="text-xs sm:text-sm text-emerald-100">Suffrages valables</p>
+          <p class="text-xs sm:text-sm text-emerald-100 leading-tight">Suffrages valables</p>
         </div>
         <p class="mt-1 text-base sm:text-lg font-bold text-white">
           {{ formatNumber(election.valid_votes) }}
@@ -81,12 +81,12 @@
         v-if="election.absolute_majority"
         class="group rounded-lg bg-emerald-800/30 p-3 sm:p-4 backdrop-blur-sm transition-all hover:bg-emerald-800/50"
       >
-        <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-start gap-1.5 sm:gap-2">
           <UIcon
             name="i-heroicons-academic-cap"
-            class="h-4 w-4 sm:h-5 sm:w-5 text-yellow-400 transition-transform group-hover:scale-110"
+            class="mt-0.5 h-4 w-4 sm:h-5 sm:w-5 text-yellow-400 transition-transform group-hover:scale-110"
           />
-          <p class="text-xs sm:text-sm text-emerald-100">Maj. Absolue</p>
+          <p class="text-xs sm:text-sm text-emerald-100 leading-tight">Maj. Absolue</p>
         </div>
         <p class="mt-1 text-base sm:text-lg font-bold text-white">
           {{ formatNumber(election.absolute_majority) }}
@@ -98,12 +98,12 @@
         v-if="election.national_quotient"
         class="group rounded-lg bg-emerald-800/30 p-3 sm:p-4 backdrop-blur-sm transition-all hover:bg-emerald-800/50"
       >
-        <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-start gap-1.5 sm:gap-2">
           <UIcon
             name="i-heroicons-calculator"
-            class="h-4 w-4 sm:h-5 sm:w-5 text-yellow-400 transition-transform group-hover:scale-110"
+            class="mt-0.5 h-4 w-4 sm:h-5 sm:w-5 text-yellow-400 transition-transform group-hover:scale-110"
           />
-          <p class="text-xs sm:text-sm text-emerald-100">Quotient nat.</p>
+          <p class="text-xs sm:text-sm text-emerald-100 leading-tight">Quotient nat.</p>
         </div>
         <p class="mt-1 text-base sm:text-lg font-bold text-white">
           {{ formatNumber(Math.round(election.national_quotient)) }}
@@ -115,12 +115,12 @@
         v-if="election.participation_rate"
         class="group rounded-lg bg-emerald-800/30 p-3 sm:p-4 backdrop-blur-sm transition-all hover:bg-emerald-800/50"
       >
-        <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-start gap-1.5 sm:gap-2">
           <UIcon
             name="i-heroicons-chart-bar"
-            class="h-4 w-4 sm:h-5 sm:w-5 text-yellow-400 transition-transform group-hover:scale-110"
+            class="mt-0.5 h-4 w-4 sm:h-5 sm:w-5 text-yellow-400 transition-transform group-hover:scale-110"
           />
-          <p class="text-xs sm:text-sm text-emerald-100">Participation</p>
+          <p class="text-xs sm:text-sm text-emerald-100 leading-tight">Participation</p>
         </div>
         <p class="mt-1 text-base sm:text-lg font-bold text-white">
           {{ formatDecimal(election.participation_rate) }} %

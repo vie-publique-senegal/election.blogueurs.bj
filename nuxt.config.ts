@@ -41,6 +41,7 @@ export default defineNuxtConfig({
     url: process.env.NUXT_PUBLIC_SITE_URL || 'https://election.blogueurs.bj',
     name: 'Guide Électoral Bénin',
     defaultLocale: 'fr',
+    indexable: true,
   },
 
   // Robots.txt 

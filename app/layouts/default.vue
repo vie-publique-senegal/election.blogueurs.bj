@@ -59,7 +59,7 @@
               Une plateforme citoyenne dédiée à l'information éclairée pour le renforcement de la démocratie au Bénin.
             </p>
             <div class="flex gap-4">
-              <a v-for="social in socialLinks" :key="social.icon" :href="social.href" class="p-2 rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 shadow-sm text-gray-400 hover:text-primary hover:border-primary/30 transition-all duration-300">
+              <a v-for="social in socialLinks" :key="social.icon" :href="social.href" :aria-label="social.name" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 shadow-sm text-gray-400 hover:text-primary hover:border-primary/30 transition-all duration-300">
                 <UIcon :name="social.icon" class="h-5 w-5" />
               </a>
             </div>
@@ -124,9 +124,9 @@ const navLinks = computed(() =>
 )
 
 const socialLinks = [
-  { icon: 'i-simple-icons-x', href: 'https://x.com/ab_benin' },
-  { icon: 'i-simple-icons-facebook', href: 'https://www.facebook.com/abbenin' },
-  { icon: 'i-simple-icons-instagram', href: 'https://www.instagram.com/ab_benin/' },
+  { icon: 'i-simple-icons-x', href: 'https://x.com/ab_benin', name: 'X (Twitter)' },
+  { icon: 'i-simple-icons-facebook', href: 'https://www.facebook.com/abbenin', name: 'Facebook' },
+  { icon: 'i-simple-icons-instagram', href: 'https://www.instagram.com/ab_benin/', name: 'Instagram' },
 ];
 
 const footerLinks = computed(() => [

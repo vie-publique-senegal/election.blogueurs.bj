@@ -63,7 +63,7 @@
             <h3 class="text-xl font-black text-gray-900 dark:text-white leading-tight tracking-tight sm:text-[1.7rem] text-balance break-words">
               {{ president?.first_name }} {{ president?.last_name }}
             </h3>
-            <p class="mt-1.5 text-xs text-primary/90 font-bold uppercase tracking-[0.18em]">Candidat à la Présidence</p>
+            <p class="mt-1.5 text-xs text-primary font-bold uppercase tracking-[0.18em]">Candidat à la Présidence</p>
           </div>
 
           <div class="mx-auto h-px w-12 bg-gray-200 dark:bg-gray-800/10" />
@@ -73,7 +73,7 @@
             <h4 class="text-base font-bold text-gray-700 dark:text-gray-100 leading-tight tracking-tight sm:text-[1.35rem] text-balance break-words">
               {{ vicePresident?.first_name }} {{ vicePresident?.last_name }}
             </h4>
-            <p class="mt-1.5 text-[11px] text-accent font-bold uppercase tracking-[0.16em]">
+            <p class="mt-1.5 text-[11px] text-amber-700 dark:text-accent font-bold uppercase tracking-[0.16em]">
               {{ vicePresident?.gender === 'female' ? 'Vice-Présidente' : 'Vice-Président' }}
             </p>
           </div>

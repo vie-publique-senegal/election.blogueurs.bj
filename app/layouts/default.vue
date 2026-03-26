@@ -82,15 +82,15 @@
           </div>
         </div>
         
-        <div class="mt-16 pt-8 border-t border-gray-100 dark:border-gray-700 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="mt-16 pt-8 mb-4 border-t border-gray-100 dark:border-gray-700 flex flex-col md:flex-row md:justify-between md:items-center gap-6 md:gap-4">
           <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
             © {{ new Date().getFullYear() }} <span class="text-primary">Elections Bénin</span>. Tous droits réservés.
           </p>
-          <div class="flex gap-8">
-            <NuxtLink to="https://blogueurs.bj/contact" class="text-[9px] font-black text-gray-400 hover:text-primary transition-colors uppercase tracking-[0.15em]">Contact</NuxtLink>
-            <NuxtLink to="/a-propos" class="text-[9px] font-black text-gray-400 hover:text-primary transition-colors uppercase tracking-[0.15em]">À propos</NuxtLink>
-            <NuxtLink to="/confidentialite" class="text-[9px] font-black text-gray-400 hover:text-primary transition-colors uppercase tracking-[0.15em]">Confidentialité</NuxtLink>
-            <NuxtLink to="/mentions-legales" class="text-[9px] font-black text-gray-400 hover:text-primary transition-colors uppercase tracking-[0.15em]">Mentions légales</NuxtLink>
+          <div class="hidden md:flex gap-8">
+            <NuxtLink to="https://blogueurs.bj/contact" class="text-[10px] font-black text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors uppercase tracking-[0.15em]">Contact</NuxtLink>
+            <NuxtLink to="/a-propos" class="text-[10px] font-black text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors uppercase tracking-[0.15em]">À propos</NuxtLink>
+            <NuxtLink to="/confidentialite" class="text-[10px] font-black text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors uppercase tracking-[0.15em]">Confidentialité</NuxtLink>
+            <NuxtLink to="/mentions-legales" class="text-[10px] font-black text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors uppercase tracking-[0.15em]">Mentions légales</NuxtLink>
           </div>
         </div>
       </div>
@@ -146,6 +146,7 @@ const footerLinks = computed(() => [
       { text: 'À propos', to: '/a-propos' },
       { text: 'Mentions Légales', to: '/mentions-legales' },
       { text: 'Confidentialité', to: '/confidentialite' },
+      { text: 'Contact', to: "https://blogueurs.bj/contact" },
     ]
   },
   ...(isEnabled('incidents') ? [{

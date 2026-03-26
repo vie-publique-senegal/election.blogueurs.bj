@@ -35,7 +35,7 @@
         <CmsImage :src="article.cover_image" :alt="article.title" class="h-full w-full object-cover" />
       </div>
 
-      <div class="prose prose-lg dark:prose-invert max-w-none prose-primary" v-html="article.content" />
+      <div class="prose prose-lg dark:prose-invert max-w-none prose-primary" v-html="processedContent" />
 
       <!-- Partage -->
       <div class="flex items-center gap-3 pt-6 border-t border-gray-200 dark:border-gray-700">
@@ -76,7 +76,17 @@ useSchemaOrg([
   }),
 ])
 
-const { public: { directusUrl } } = useRuntimeConfig()
+const { origin } = useRequestURL()
+
+const processedContent = computed(() => {
+  const html = article.value?.content
+  if (!html) return ''
+  // Reroute les images Directus (/assets/UUID) vers le proxy Nuxt (/cms/UUID)
+  return html.replace(
+    /src="(?:https?:\/\/[^"]*\/assets\/|\/assets\/)([^"?&]+)([^"]*)"/g,
+    `src="${origin}/cms/$1$2"`
+  )
+})
 
 useSeoMeta({
   title: () => article.value
@@ -96,7 +106,7 @@ defineOgImageComponent('ElectionBenin', {
 useHead(
   () => {
     if (!article.value?.cover_image) return {}
-    const img = `${directusUrl}/assets/${article.value.cover_image}?width=1200&height=630&fit=cover`
+    const img = `${origin}/cms/${article.value.cover_image}?width=1200&height=630&fit=cover`
     return {
       meta: [
         { property: 'og:image', content: img },

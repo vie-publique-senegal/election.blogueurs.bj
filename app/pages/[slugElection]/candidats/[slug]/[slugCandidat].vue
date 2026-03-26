@@ -270,7 +270,7 @@ const formatDate = (dateStr: string) => {
   });
 };
 
-const { public: { directusUrl } } = useRuntimeConfig()
+const { origin } = useRequestURL()
 
 useSeoMeta({
   title: () => candidateName.value
@@ -292,7 +292,7 @@ defineOgImageComponent('ElectionBenin', {
 useHead(
   () => {
     if (!candidate.value?.photo) return {}
-    const img = `${directusUrl}/assets/${candidate.value.photo}?width=1200&height=630&fit=cover`
+    const img = `${origin}/cms/${candidate.value.photo}?width=1200&height=630&fit=cover`
     return {
       meta: [
         { property: 'og:image', content: img },

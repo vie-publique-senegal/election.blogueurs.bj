@@ -38,7 +38,7 @@ export default defineNuxtConfig({
 
   // SEO — source de vérité pour l'URL, le nom et la locale
   site: {
-    url: 'https://election.blogueurs.bj',
+    url: process.env.NUXT_PUBLIC_SITE_URL || 'https://election.blogueurs.bj',
     name: 'Guide Électoral Bénin',
     defaultLocale: 'fr',
   },

@@ -199,24 +199,29 @@ const fileUrl = computed(() => {
   return useCmsFile(document.value.file);
 });
 
-// Decode HTML entities if the content was stored escaped
+const { origin } = useRequestURL()
+
+// Decode HTML entities if the content was stored escaped, and fix inline image URLs
 const renderedContent = computed(() => {
   const doc = document.value as any;
   const html = doc?.content_html;
   if (!html) return '';
+  let processed = html;
   // If content contains visible HTML entity-encoded tags, decode them
   if (html.includes('&lt;') || html.includes('&gt;')) {
-    return html
+    processed = processed
       .replace(/&lt;/g, '<')
       .replace(/&gt;/g, '>')
       .replace(/&amp;/g, '&')
       .replace(/&quot;/g, '"')
       .replace(/&#39;/g, "'");
   }
-  return html;
+  // Reroute les images Directus (/assets/UUID) vers le proxy Nuxt (/cms/UUID)
+  return processed.replace(
+    /src="(?:https?:\/\/[^"]*\/assets\/|\/assets\/)([^"?&]+)([^"]*)"/g,
+    `src="${origin}/cms/$1$2"`
+  )
 });
-
-const { public: { directusUrl } } = useRuntimeConfig()
 
 useSeoMeta({
   title: () => document.value
@@ -236,7 +241,7 @@ defineOgImageComponent('ElectionBenin', {
 useHead(
   () => {
     if (!document.value?.cover_image) return {}
-    const img = `${directusUrl}/assets/${document.value.cover_image}?width=1200&height=630&fit=cover`
+    const img = `${origin}/cms/${document.value.cover_image}?width=1200&height=630&fit=cover`
     return {
       meta: [
         { property: 'og:image', content: img },

@@ -256,17 +256,25 @@ onUnmounted(() => {
   window.removeEventListener('scroll', updateScroll);
 });
 
-watchEffect(() => {
-  if (!ticket.value) return;
-  const name = ticket.value.list?.coalition?.name || ticket.value.list?.name || 'Ticket présidentiel';
-  const presName = ticket.value.president
-    ? `${ticket.value.president.first_name} ${ticket.value.president.last_name}`
-    : '';
-  useSeoMeta({
-    title: `${name} — Ticket présidentiel | Élections Bénin 2026`,
-    description: `Programme et profil du ticket ${name}${presName ? ` conduit par ${presName}` : ''} pour l'élection présidentielle 2026 au Bénin.`,
-    ogTitle: `Ticket ${name} — Présidentielle Bénin 2026`,
-    ogDescription: `Découvrez le programme et le profil des candidats du ticket ${name}.`,
-  });
-});
+useSeoMeta({
+  title: () => {
+    const name = ticket.value?.list?.coalition?.name || ticket.value?.list?.name || 'Ticket présidentiel';
+    return ticket.value ? `${name} — Ticket présidentiel | Élections Bénin 2026` : 'Élections Bénin 2026';
+  },
+  description: () => {
+    const name = ticket.value?.list?.coalition?.name || ticket.value?.list?.name || 'Ticket présidentiel';
+    const presName = ticket.value?.president
+      ? `${ticket.value.president.first_name} ${ticket.value.president.last_name}`
+      : '';
+    return `Programme et profil du ticket ${name}${presName ? ` conduit par ${presName}` : ''} pour l'élection présidentielle 2026 au Bénin.`;
+  },
+  ogTitle: () => {
+    const name = ticket.value?.list?.coalition?.name || ticket.value?.list?.name || 'Ticket présidentiel';
+    return ticket.value ? `Ticket ${name} — Présidentielle Bénin 2026` : '';
+  },
+  ogDescription: () => {
+    const name = ticket.value?.list?.coalition?.name || ticket.value?.list?.name || 'Ticket présidentiel';
+    return `Découvrez le programme et le profil des candidats du ticket ${name}.`;
+  },
+})
 </script>

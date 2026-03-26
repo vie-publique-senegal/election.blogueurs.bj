@@ -272,26 +272,35 @@ const formatDate = (dateStr: string) => {
 
 const { public: { directusUrl } } = useRuntimeConfig()
 
-watchEffect(() => {
-  if (!candidate.value) return;
-  const name = candidateName.value;
-  const role = candidateRole.value;
-  useSeoMeta({
-    title: `${name} — ${role} | Élections Bénin 2026`,
-    description: `Profil complet de ${name}, ${role.toLowerCase()} pour l'élection présidentielle 2026 au Bénin.`,
-    ogTitle: `${name} — Présidentielle Bénin 2026`,
-    ogDescription: `Découvrez le profil de ${name}, ${role.toLowerCase()}.`,
-  });
-  if (candidate.value.photo) {
+useSeoMeta({
+  title: () => candidateName.value
+    ? `${candidateName.value} — ${candidateRole.value} | Élections Bénin 2026`
+    : 'Candidats — Élections Bénin 2026',
+  description: () => candidateName.value
+    ? `Profil complet de ${candidateName.value}, ${candidateRole.value.toLowerCase()} pour l'élection présidentielle 2026 au Bénin.`
+    : '',
+  ogTitle: () => candidateName.value ? `${candidateName.value} — Présidentielle Bénin 2026` : '',
+  ogDescription: () => candidateName.value ? `Découvrez le profil de ${candidateName.value}, ${candidateRole.value.toLowerCase()}.` : '',
+})
+
+defineOgImageComponent('ElectionBenin', {
+  title: () => candidateName.value,
+  label: () => candidateRole.value,
+  meta: () => candidate.value?.list?.coalition?.acronym || candidate.value?.list?.coalition?.name,
+})
+
+useHead(
+  () => {
+    if (!candidate.value?.photo) return {}
     const img = `${directusUrl}/assets/${candidate.value.photo}?width=1200&height=630&fit=cover`
-    defineOgImage(false)
-    useSeoMeta({ ogImage: img, twitterImage: img })
-  } else {
-    defineOgImageComponent('ElectionBenin', {
-      title: name,
-      label: role,
-      meta: candidate.value.list?.coalition?.acronym || candidate.value.list?.coalition?.name,
-    })
-  }
-});
+    return {
+      meta: [
+        { property: 'og:image', content: img },
+        { name: 'twitter:image', content: img },
+        { name: 'twitter:image:src', content: img },
+      ],
+    }
+  },
+  { tagPriority: 'critical' }
+)
 </script>

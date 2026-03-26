@@ -46,16 +46,25 @@ const electionId = computed(() => election.value?.id ?? '');
 
 const { presidentialTickets, loading } = useElectionCandidates({ electionId });
 
-watchEffect(() => {
-  const name = election.value?.name;
-  const year = election.value?.year;
-  useSeoMeta({
-    title: name
+useSeoMeta({
+  title: () => {
+    const name = election.value?.name;
+    const year = election.value?.year;
+    return name
       ? `Candidats — ${name} ${year ?? ''} | Élections Bénin`
-      : 'Candidats — Élections Bénin',
-    description: `Découvrez les tickets présidentiels candidats${name ? ` pour ${name}` : ''} : programme, biographie et profil de chaque binôme.`,
-    ogTitle: name ? `Tickets présidentiels — ${name}` : 'Tickets présidentiels — Élections Bénin',
-    ogDescription: `Comparez les programmes des candidats${name ? ` à ${name}` : ' à l\'élection présidentielle béninoise'}.`,
-  });
-});
+      : 'Candidats — Élections Bénin';
+  },
+  description: () => {
+    const name = election.value?.name;
+    return `Découvrez les tickets présidentiels candidats${name ? ` pour ${name}` : ''} : programme, biographie et profil de chaque binôme.`;
+  },
+  ogTitle: () => {
+    const name = election.value?.name;
+    return name ? `Tickets présidentiels — ${name}` : 'Tickets présidentiels — Élections Bénin';
+  },
+  ogDescription: () => {
+    const name = election.value?.name;
+    return `Comparez les programmes des candidats${name ? ` à ${name}` : ' à l\'élection présidentielle béninoise'}.`;
+  },
+})
 </script>

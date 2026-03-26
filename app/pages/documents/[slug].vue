@@ -218,26 +218,35 @@ const renderedContent = computed(() => {
 
 const { public: { directusUrl } } = useRuntimeConfig()
 
-watchEffect(() => {
-  if (!document.value) return;
-  useSeoMeta({
-    title: `${document.value.title} | Documents — Élections Bénin 2026`,
-    description: document.value.description || document.value.title,
-    ogTitle: document.value.title,
-    ogDescription: document.value.description || 'Document officiel des élections du Bénin.',
-  });
-  if (document.value.cover_image) {
+useSeoMeta({
+  title: () => document.value
+    ? `${document.value.title} | Documents — Élections Bénin 2026`
+    : 'Documents — Élections Bénin 2026',
+  description: () => document.value?.description || document.value?.title || '',
+  ogTitle: () => document.value?.title || '',
+  ogDescription: () => document.value?.description || 'Document officiel des élections du Bénin.',
+})
+
+defineOgImageComponent('ElectionBenin', {
+  title: () => document.value?.title || '',
+  label: () => (document.value as any)?.type || 'Document',
+  meta: () => formattedDate.value,
+})
+
+useHead(
+  () => {
+    if (!document.value?.cover_image) return {}
     const img = `${directusUrl}/assets/${document.value.cover_image}?width=1200&height=630&fit=cover`
-    defineOgImage(false)
-    useSeoMeta({ ogImage: img, twitterImage: img })
-  } else {
-    defineOgImageComponent('ElectionBenin', {
-      title: document.value.title,
-      label: (document.value as any).type || 'Document',
-      meta: formattedDate.value,
-    })
-  }
-});
+    return {
+      meta: [
+        { property: 'og:image', content: img },
+        { name: 'twitter:image', content: img },
+        { name: 'twitter:image:src', content: img },
+      ],
+    }
+  },
+  { tagPriority: 'critical' }
+)
 </script>
 
 <style scoped>

@@ -176,18 +176,18 @@ useSchemaOrg([
   }),
 ])
 
-watchEffect(() => {
-  if (!election.value) return;
-  useSeoMeta({
-    title: `${election.value.name} ${election.value.year} — Élections Bénin`,
-    description: election.value.description || `Détails de l'élection ${election.value.name} au Bénin.`,
-    ogTitle: `${election.value.name} ${election.value.year}`,
-    ogDescription: election.value.description || `Calendrier, candidats et statistiques de l'${election.value.name}.`,
-  });
-  defineOgImageComponent('ElectionBenin', {
-    title: `${election.value.name} ${election.value.year}`,
-    label: election.value.type || 'Élection',
-    meta: `Bénin ${election.value.year}`,
-  });
-});
+useSeoMeta({
+  title: () => election.value
+    ? `${election.value.name} ${election.value.year} — Élections Bénin`
+    : 'Élections Bénin',
+  description: () => election.value?.description || `Détails de l'élection au Bénin.`,
+  ogTitle: () => election.value ? `${election.value.name} ${election.value.year}` : '',
+  ogDescription: () => election.value?.description || `Calendrier, candidats et statistiques.`,
+})
+
+defineOgImageComponent('ElectionBenin', {
+  title: () => election.value ? `${election.value.name} ${election.value.year}` : '',
+  label: () => election.value?.type || 'Élection',
+  meta: () => election.value?.year ? `Bénin ${election.value.year}` : '',
+})
 </script>

@@ -108,19 +108,9 @@
 const route = useRoute();
 const { fetchCommunes, formatNumber } = useLeiGeo();
 
-const normalizeSlug = (value: unknown): string | undefined => {
-  if (typeof value !== 'string') return undefined;
-  const normalized = value.trim();
-  if (!normalized || normalized === 'undefined' || normalized === 'null') return undefined;
-  return normalized;
-};
+const mapBasePath = computed(() => '/carte-electorale');
 
-const electionSlug = computed(() => normalizeSlug(route.params.slugElection));
-const mapBasePath = computed(() =>
-  electionSlug.value ? `/${electionSlug.value}/carte-electorale` : '/carte-electorale'
-);
-
-const { data: communesData, pending, error } = await fetchCommunes();
+const { data: communesData, pending, error } = fetchCommunes();
 const communes = computed(() => communesData.value?.data || []);
 
 const searchQuery = ref("");

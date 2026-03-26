@@ -80,7 +80,10 @@ export const useLeiGeo = () => {
     return useAsyncData<{ data: LeiDepartement[] }>(
       "lei-departements",
       () => $fetch("/api/lei/departements"),
-      { default: () => ({ data: [] }) }
+      { 
+        default: () => ({ data: [] }),
+        getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] || nuxtApp.static.data[key]
+      }
     );
   };
 
@@ -97,6 +100,7 @@ export const useLeiGeo = () => {
 
     return useAsyncData<{ data: LeiCommune[] }>(key, () => $fetch(url), {
       default: () => ({ data: [] }),
+      getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] || nuxtApp.static.data[key]
     });
   };
 
@@ -107,7 +111,10 @@ export const useLeiGeo = () => {
     return useAsyncData<{ data: LeiCirconscription[] }>(
       "lei-circonscriptions",
       () => $fetch("/api/lei/circonscriptions"),
-      { default: () => ({ data: [] }) }
+      { 
+        default: () => ({ data: [] }),
+        getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] || nuxtApp.static.data[key]
+      }
     );
   };
 

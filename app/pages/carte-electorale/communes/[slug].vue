@@ -171,25 +171,15 @@ import type { LeiArrondissement } from "~/composables/useLeiGeo";
 
 const route = useRoute();
 
-const normalizeSlug = (value: unknown): string | undefined => {
-  if (typeof value !== 'string') return undefined;
-  const normalized = value.trim();
-  if (!normalized || normalized === 'undefined' || normalized === 'null') return undefined;
-  return normalized;
-};
-
-const electionSlug = computed(() => normalizeSlug(route.params.slugElection));
-const mapBasePath = computed(() =>
-  electionSlug.value ? `/${electionSlug.value}/carte-electorale` : '/carte-electorale'
-);
+const mapBasePath = computed(() => '/carte-electorale');
 const slug = computed(() => route.params.slug as string);
 
 const { fetchCommuneBySlug, fetchArrondissements, fetchVillages, percentFemmes, formatNumber } = useLeiGeo();
 
-const { data: communeData, pending, error } = await fetchCommuneBySlug(slug);
+const { data: communeData, pending, error } = fetchCommuneBySlug(slug);
 const commune = computed(() => communeData.value?.data);
 
-const { data: arrondissementsData, pending: pendingArrondissements } = await fetchArrondissements(slug.value);
+const { data: arrondissementsData, pending: pendingArrondissements } = fetchArrondissements(slug.value);
 const arrondissements = computed(() => (arrondissementsData.value?.data || []) as LeiArrondissement[]);
 
 const breadcrumbLinks = computed(() => [

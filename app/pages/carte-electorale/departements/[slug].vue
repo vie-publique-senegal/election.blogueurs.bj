@@ -113,24 +113,14 @@
 const route = useRoute();
 const slug = computed(() => route.params.slug as string);
 
-const normalizeSlug = (value: unknown): string | undefined => {
-  if (typeof value !== 'string') return undefined;
-  const normalized = value.trim();
-  if (!normalized || normalized === 'undefined' || normalized === 'null') return undefined;
-  return normalized;
-};
-
-const electionSlug = computed(() => normalizeSlug(route.params.slugElection));
-const mapBasePath = computed(() =>
-  electionSlug.value ? `/${electionSlug.value}/carte-electorale` : '/carte-electorale'
-);
+const mapBasePath = computed(() => '/carte-electorale');
 
 const { fetchDepartementBySlug, fetchCommunes, percentFemmes, formatNumber } = useLeiGeo();
 
-const { data: departementData, pending, error } = await fetchDepartementBySlug(slug);
+const { data: departementData, pending, error } = fetchDepartementBySlug(slug);
 const departement = computed(() => departementData.value?.data);
 
-const { data: communesData, pending: pendingCommunes } = await fetchCommunes(slug.value);
+const { data: communesData, pending: pendingCommunes } = fetchCommunes(slug.value);
 const communes = computed(() => communesData.value?.data || []);
 
 const startsWithVowel = (value: string) => /^[aeiouyhàâéèêëîïôöùûü]/i.test(value);

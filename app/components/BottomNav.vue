@@ -146,9 +146,7 @@ const REGISTRY = computed<
   news: { text: "Actus", to: "/actualites", icon: "i-heroicons-newspaper" },
   map: {
     text: "Carte",
-    to: slugElection.value
-      ? `/${slugElection.value}/carte-electorale`
-      : "/carte-electorale",
+    to: "/carte-electorale",
     icon: "i-heroicons-map",
   },
   documents: {
@@ -191,9 +189,7 @@ const ALL_MENU_LINKS = computed<
   },
   {
     text: "Carte Électorale",
-    to: slugElection.value
-      ? `/${slugElection.value}/carte-electorale`
-      : "/carte-electorale",
+    to: "/carte-electorale",
     icon: "i-heroicons-map",
     description: "Données par département et commune",
     flag: null,

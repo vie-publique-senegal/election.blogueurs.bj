@@ -72,8 +72,6 @@ export default defineNuxtConfig({
       '/maintenance',
       '/candidats',
       '/candidats/**',
-      '/carte-electorale',
-      '/carte-electorale/**',
     ],
     sources: [
       '/api/sitemap/elections',

@@ -317,8 +317,7 @@ const props = withDefaults(defineProps<{
 const { activeElectionSlug } = useActiveElection();
 
 const mapPath = (suffix = '') => {
-  const slug = props.electionSlug || activeElectionSlug.value;
-  const base = `/${slug}/carte-electorale`;
+  const base = '/carte-electorale';
   return suffix ? `${base}/${suffix.replace(/^\//, '')}` : base;
 };
 

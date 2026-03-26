@@ -1,7 +1,17 @@
 <template>
   <div class="min-h-screen bg-gray-50 dark:bg-background">
-    <div v-if="pending" class="flex items-center justify-center min-h-screen">
+    <div v-if="pendingCirco || pendingCommunes" class="flex items-center justify-center min-h-screen">
       <UIcon name="i-heroicons-arrow-path" class="w-8 h-8 text-primary animate-spin" />
+    </div>
+
+    <div
+      v-else-if="error || errorCommunes"
+      class="flex flex-col items-center justify-center min-h-screen text-center px-4"
+    >
+      <UIcon name="i-heroicons-exclamation-triangle" class="w-16 h-16 text-amber-500 mb-4" />
+      <h1 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Erreur de chargement</h1>
+      <p class="text-gray-500 mb-4">Impossible de récupérer les données de la circonscription.</p>
+      <UButton color="primary" variant="soft" @click="refreshAll">Réessayer</UButton>
     </div>
 
     <div
@@ -106,23 +116,18 @@ import type { LeiCirconscription, LeiCommune } from "~/composables/useLeiGeo";
 
 const route = useRoute();
 
-const normalizeSlug = (value: unknown): string | undefined => {
-  if (typeof value !== 'string') return undefined;
-  const normalized = value.trim();
-  if (!normalized || normalized === 'undefined' || normalized === 'null') return undefined;
-  return normalized;
-};
-
-const electionSlug = computed(() => normalizeSlug(route.params.slugElection));
-const mapBasePath = computed(() =>
-  electionSlug.value ? `/${electionSlug.value}/carte-electorale` : '/carte-electorale'
-);
+const mapBasePath = computed(() => '/carte-electorale');
 const slug = computed(() => route.params.slug as string);
 
 const { fetchCirconscriptions, fetchCommunes, formatNumber } = useLeiGeo();
 
-const { data: circonscriptionsData, pending } = await fetchCirconscriptions();
-const { data: communesData } = await fetchCommunes();
+const { data: circonscriptionsData, pending: pendingCirco, error, refresh: refreshCirco } = fetchCirconscriptions();
+const { data: communesData, pending: pendingCommunes, error: errorCommunes, refresh: refreshCommunes } = fetchCommunes();
+
+const refreshAll = () => {
+  refreshCirco();
+  refreshCommunes();
+};
 
 const circonscriptions = computed(() => (circonscriptionsData.value?.data || []) as LeiCirconscription[]);
 const communes = computed(() => (communesData.value?.data || []) as LeiCommune[]);

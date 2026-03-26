@@ -50,7 +50,7 @@
             v-for="circo in circonscriptions"
             :key="circo.id"
             :to="`${mapBasePath}/circonscriptions/${circo.slug}`"
-            class="bg-white dark:bg-gray-800/10 rounded-xl shadow-md p-4 hover:shadow-lg transition-all group"
+            class="bg-white dark:bg-gray-800/10 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 p-4 hover:shadow-lg transition-all group"
           >
             <div class="flex items-start justify-between gap-3 mb-3">
               <h2 class="font-bold text-gray-900 dark:text-white group-hover:text-green-600 transition-colors">
@@ -84,19 +84,9 @@
 const route = useRoute();
 const { fetchCirconscriptions } = useLeiGeo();
 
-const normalizeSlug = (value: unknown): string | undefined => {
-  if (typeof value !== 'string') return undefined;
-  const normalized = value.trim();
-  if (!normalized || normalized === 'undefined' || normalized === 'null') return undefined;
-  return normalized;
-};
+const mapBasePath = computed(() => '/carte-electorale');
 
-const electionSlug = computed(() => normalizeSlug(route.params.slugElection));
-const mapBasePath = computed(() =>
-  electionSlug.value ? `/${electionSlug.value}/carte-electorale` : '/carte-electorale'
-);
-
-const { data: circonscriptionsData, pending, error } = await fetchCirconscriptions();
+const { data: circonscriptionsData, pending, error } = fetchCirconscriptions();
 
 const circonscriptions = computed(() => {
   const data = (circonscriptionsData.value?.data || []) as any[];

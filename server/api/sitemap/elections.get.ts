@@ -44,6 +44,7 @@ export default cachedHandler(
         ),
       ]);
 
+      // 1. URLs liées au slug d'élection (Candidats, Fiche élection)
       for (const election of elections as any[]) {
         const s = election.slug;
         if (!s) continue;
@@ -51,25 +52,25 @@ export default cachedHandler(
         // Page élection
         urls.push({ loc: `/elections/${s}` });
 
-        // Candidats
+        // Candidats (Toujours sous slug)
         urls.push({ loc: `/${s}/candidats` });
+      }
 
-        // Carte électorale — pages index
-        urls.push({ loc: `/${s}/carte-electorale` });
-        urls.push({ loc: `/${s}/carte-electorale/departements` });
-        urls.push({ loc: `/${s}/carte-electorale/communes` });
-        urls.push({ loc: `/${s}/carte-electorale/circonscriptions` });
+      // 2. URLs de la Carte Électorale (Désormais à la racine /carte-electorale)
+      urls.push({ loc: `/carte-electorale` });
+      urls.push({ loc: `/carte-electorale/departements` });
+      urls.push({ loc: `/carte-electorale/communes` });
+      urls.push({ loc: `/carte-electorale/circonscriptions` });
 
-        // Carte électorale — pages détail (croisement élection × entité géo)
-        for (const d of departements as any[]) {
-          if (d.slug) urls.push({ loc: `/${s}/carte-electorale/departements/${d.slug}` });
-        }
-        for (const c of communes as any[]) {
-          if (c.slug) urls.push({ loc: `/${s}/carte-electorale/communes/${c.slug}` });
-        }
-        for (const circ of circonscriptions as any[]) {
-          if (circ.slug) urls.push({ loc: `/${s}/carte-electorale/circonscriptions/${circ.slug}` });
-        }
+      // Pages de détail pour les entités géographiques
+      for (const d of departements as any[]) {
+        if (d.slug) urls.push({ loc: `/carte-electorale/departements/${d.slug}` });
+      }
+      for (const c of communes as any[]) {
+        if (c.slug) urls.push({ loc: `/carte-electorale/communes/${c.slug}` });
+      }
+      for (const circ of circonscriptions as any[]) {
+        if (circ.slug) urls.push({ loc: `/carte-electorale/circonscriptions/${circ.slug}` });
       }
 
       return urls;

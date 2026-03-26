@@ -1,5 +1,6 @@
 <template>
   <div class="min-h-screen bg-background font-body text-foreground selection:bg-primary/30 selection:text-primary transition-colors duration-500 [overflow-x:clip]">
+    <NuxtLoadingIndicator :height="3" color="var(--primary)" />
     <!-- Skip navigation links for accessibility -->
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-white focus:text-primary focus:rounded-lg focus:shadow-xl focus:outline-none">Passer au contenu</a>
 
@@ -112,7 +113,7 @@ const { activeElectionSlug: slugElection } = useActiveElection()
 const allNavLinks = computed(() => [
   { text: 'Accueil', to: '/', flag: null },
   { text: 'Candidats', to: slugElection.value ? `/${slugElection.value}/candidats` : '/candidats', flag: null },
-  { text: 'Carte', to: slugElection.value ? `/${slugElection.value}/carte-electorale` : '/carte-electorale', flag: null },
+  { text: 'Carte', to: '/carte-electorale', flag: null },
   { text: 'Guide', to: '/guide-electoral', flag: null },
   { text: 'Actualités', to: '/actualites', flag: null },
   { text: 'Documents', to: '/documents', flag: null },

@@ -98,23 +98,13 @@
 const route = useRoute();
 const { fetchDepartements, formatNumber } = useLeiGeo();
 
-const normalizeSlug = (value: unknown): string | undefined => {
-  if (typeof value !== 'string') return undefined;
-  const normalized = value.trim();
-  if (!normalized || normalized === 'undefined' || normalized === 'null') return undefined;
-  return normalized;
-};
-
-const electionSlug = computed(() => normalizeSlug(route.params.slugElection));
-const mapBasePath = computed(() =>
-  electionSlug.value ? `/${electionSlug.value}/carte-electorale` : '/carte-electorale'
-);
+const mapBasePath = computed(() => '/carte-electorale');
 
 const {
   data: departementsData,
   pending,
   error,
-} = await fetchDepartements();
+} = fetchDepartements();
 
 const departements = computed(() => departementsData.value?.data || []);
 

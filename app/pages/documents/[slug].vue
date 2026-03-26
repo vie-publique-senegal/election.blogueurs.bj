@@ -228,6 +228,7 @@ watchEffect(() => {
   });
   if (document.value.cover_image) {
     const img = `${directusUrl}/assets/${document.value.cover_image}?width=1200&height=630&fit=cover`
+    defineOgImage(false)
     useSeoMeta({ ogImage: img, twitterImage: img })
   } else {
     defineOgImageComponent('ElectionBenin', {

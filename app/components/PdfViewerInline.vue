@@ -161,9 +161,9 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="containerRef" class="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800">
+  <div ref="containerRef" class="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700">
     <!-- Mini toolbar -->
-    <div class="flex items-center justify-between bg-gray-50 px-3 py-2 dark:bg-gray-900">
+    <div class="flex items-center justify-between bg-gray-50 px-3 py-2 dark:bg-background">
       <span class="text-xs text-gray-500 dark:text-gray-400">
         <template v-if="totalPages">
           Page {{ currentPage }} / {{ totalPages }}
@@ -184,7 +184,7 @@ onUnmounted(() => {
     <!-- PDF scroll area -->
     <div
       ref="scrollRef"
-      class="relative overflow-auto bg-gray-100 dark:bg-gray-900"
+      class="relative overflow-auto bg-gray-100 dark:bg-background"
       :style="{ maxHeight }"
     >
       <!-- Loading -->

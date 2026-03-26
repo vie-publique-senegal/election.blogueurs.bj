@@ -11,7 +11,7 @@
     </div>
 
     <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-      <div v-for="n in 6" :key="n" class="h-[450px] rounded-3xl bg-gray-100 dark:bg-gray-800 animate-pulse" />
+      <div v-for="n in 6" :key="n" class="h-[450px] rounded-3xl bg-gray-100 dark:bg-gray-800/10 animate-pulse" />
     </div>
 
     <div v-else-if="presidentialTickets.length" class="flex flex-wrap justify-center gap-6 mb-12">

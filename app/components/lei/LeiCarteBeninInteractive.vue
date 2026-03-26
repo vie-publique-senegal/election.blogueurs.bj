@@ -1,7 +1,7 @@
 <template>
   <div class="relative w-full h-full min-h-[500px]">
     <!-- Loading -->
-    <div v-if="loading || !geoJsonReady" class="absolute inset-0 z-20 flex items-center justify-center bg-gray-100/80 dark:bg-gray-900/80">
+    <div v-if="loading || !geoJsonReady" class="absolute inset-0 z-20 flex items-center justify-center bg-gray-100/80 dark:bg-background/80">
       <div class="text-center space-y-3">
         <div class="h-10 w-10 mx-auto border-4 border-primary border-t-transparent rounded-full animate-spin" />
         <p class="text-sm font-bold text-gray-500 uppercase tracking-widest">Chargement de la carte...</p>
@@ -45,7 +45,7 @@
     <!-- Breadcrumb quand département sélectionné -->
     <div
       v-if="selectedDepartement"
-      class="absolute top-4 left-4 z-[1000] bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm rounded-lg shadow-md border border-gray-200 dark:border-gray-700 px-3 py-2"
+      class="absolute top-4 left-4 z-40 bg-white/95 dark:bg-background/95 backdrop-blur-sm rounded-lg shadow-md border border-gray-200 dark:border-gray-700 px-3 py-2"
     >
       <div class="flex items-center gap-2 text-sm">
         <button
@@ -72,7 +72,7 @@
     <!-- Légende Départements (quand pas de département sélectionné) -->
     <div
       v-if="!selectedDepartement && geoJsonReady && !loading"
-      class="absolute bottom-4 left-4 z-[1000] bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-3 max-w-[280px]"
+      class="absolute bottom-4 left-4 z-40 bg-white/95 dark:bg-background/95 backdrop-blur-sm rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-3 max-w-[280px]"
       :class="{ 'max-h-[200px] overflow-y-auto': !isMobile, 'max-h-[140px] overflow-y-auto': isMobile }"
     >
       <div class="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
@@ -97,7 +97,7 @@
     <!-- Légende Communes (quand département sélectionné) -->
     <div
       v-if="selectedDepartement && !selectedCommune && !loading"
-      class="absolute bottom-4 left-4 z-[1000] bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-3 max-w-[280px]"
+      class="absolute bottom-4 left-4 z-40 bg-white/95 dark:bg-background/95 backdrop-blur-sm rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-3 max-w-[280px]"
       :class="{ 'max-h-[200px] overflow-y-auto': !isMobile, 'max-h-[140px] overflow-y-auto': isMobile }"
     >
       <div class="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
@@ -130,7 +130,7 @@
     >
       <div
         v-if="selectedCommune && !isMobile"
-        class="absolute top-4 right-4 z-[1001] w-72 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden"
+        class="absolute top-4 right-4 z-40 w-72 bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden"
       >
         <!-- Header -->
         <div
@@ -165,19 +165,19 @@
           </div>
 
           <div class="grid grid-cols-2 gap-2 text-center">
-            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
+            <div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-2">
               <div class="text-lg font-bold text-gray-900 dark:text-white">{{ selectedCommune.nb_arrondissement }}</div>
               <div class="text-[9px] text-gray-500 dark:text-gray-400 uppercase">Arrondts</div>
             </div>
-            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
+            <div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-2">
               <div class="text-lg font-bold text-gray-900 dark:text-white">{{ formatNumber(selectedCommune.nb_pv) }}</div>
               <div class="text-[9px] text-gray-500 dark:text-gray-400 uppercase">Postes de vote</div>
             </div>
-            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
+            <div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-2">
               <div class="text-lg font-bold text-gray-900 dark:text-white">{{ formatNumber(selectedCommune.nb_cv) }}</div>
               <div class="text-[9px] text-gray-500 dark:text-gray-400 uppercase">Centres vote</div>
             </div>
-            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
+            <div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-2">
               <div class="text-lg font-bold text-gray-900 dark:text-white">{{ selectedCommune.nb_villages_quartiers }}</div>
               <div class="text-[9px] text-gray-500 dark:text-gray-400 uppercase">Villages/Qtrs</div>
             </div>
@@ -206,7 +206,7 @@
     >
       <div
         v-if="selectedCommune && isMobile"
-        class="fixed inset-0 z-[9998] bg-black/40 backdrop-blur-sm"
+        class="fixed inset-0 z-[100] bg-black/40 backdrop-blur-sm"
         @click="closePopup"
       />
     </Transition>
@@ -222,12 +222,12 @@
     >
       <div
         v-if="selectedCommune && isMobile"
-        class="fixed bottom-0 left-0 right-0 z-[9999] bg-white dark:bg-gray-900 rounded-t-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.12)] border-t border-gray-200 dark:border-gray-800 max-h-[85vh] overflow-y-auto"
+        class="fixed bottom-0 left-0 right-0 z-[101] bg-white dark:bg-background rounded-t-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.12)] border-t border-gray-200 dark:border-gray-700 max-h-[85vh] overflow-y-auto"
         style="-webkit-overflow-scrolling: touch;"
       >
         <!-- Drag handle -->
-        <div class="sticky top-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md pt-3 pb-1 flex justify-center z-10">
-          <div class="h-1 w-10 rounded-full bg-gray-300 dark:bg-gray-600" />
+        <div class="sticky top-0 bg-white/95 dark:bg-background/95 backdrop-blur-md pt-3 pb-1 flex justify-center z-10">
+          <div class="h-1 w-10 rounded-full bg-gray-300 dark:bg-gray-900" />
         </div>
 
         <div class="px-5 pb-28 space-y-4">
@@ -257,19 +257,19 @@
 
           <!-- Stats en grille -->
           <div class="grid grid-cols-2 gap-2">
-            <div class="rounded-lg bg-gray-50 dark:bg-gray-800 p-3">
+            <div class="rounded-lg bg-gray-50 dark:bg-gray-900 p-3">
               <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Arrondissements</p>
               <p class="text-sm font-black text-gray-900 dark:text-white mt-0.5">{{ selectedCommune.nb_arrondissement }}</p>
             </div>
-            <div class="rounded-lg bg-gray-50 dark:bg-gray-800 p-3">
+            <div class="rounded-lg bg-gray-50 dark:bg-gray-900 p-3">
               <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Postes de vote</p>
               <p class="text-sm font-black text-gray-900 dark:text-white mt-0.5">{{ formatNumber(selectedCommune.nb_pv) }}</p>
             </div>
-            <div class="rounded-lg bg-gray-50 dark:bg-gray-800 p-3">
+            <div class="rounded-lg bg-gray-50 dark:bg-gray-900 p-3">
               <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Centres vote</p>
               <p class="text-sm font-black text-gray-900 dark:text-white mt-0.5">{{ formatNumber(selectedCommune.nb_cv) }}</p>
             </div>
-            <div class="rounded-lg bg-gray-50 dark:bg-gray-800 p-3">
+            <div class="rounded-lg bg-gray-50 dark:bg-gray-900 p-3">
               <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Villages/Qtrs</p>
               <p class="text-sm font-black text-gray-900 dark:text-white mt-0.5">{{ selectedCommune.nb_villages_quartiers }}</p>
             </div>

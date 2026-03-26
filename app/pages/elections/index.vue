@@ -9,7 +9,7 @@
     </div>
 
     <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-      <div v-for="n in 3" :key="n" class="h-60 rounded-3xl bg-gray-100 dark:bg-gray-800 animate-pulse" />
+      <div v-for="n in 3" :key="n" class="h-60 rounded-3xl bg-gray-100 dark:bg-gray-800/10 animate-pulse" />
     </div>
 
     <div v-else-if="elections.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -23,7 +23,7 @@
                  <h3 class="text-base font-black text-gray-900 dark:text-white uppercase tracking-tight">{{ election.name }}</h3>
                  <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest">{{ election.type }}</p>
               </div>
-              <div v-if="election.status" class="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-[9px] font-black uppercase tracking-widest text-gray-500 rounded-full border border-gray-200 dark:border-gray-700">
+              <div v-if="election.status" class="px-3 py-1 bg-gray-100 dark:bg-gray-800/10 text-[9px] font-black uppercase tracking-widest text-gray-500 rounded-full border border-gray-200 dark:border-gray-700">
                   {{ translateStatus(election.status) }}
               </div>
               <UButton

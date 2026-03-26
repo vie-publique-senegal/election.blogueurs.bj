@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 pb-20 dark:bg-gray-950">
+  <div class="min-h-screen bg-gray-50 pb-20 dark:bg-background">
     <!-- Breadcrumb (hidden on mobile) -->
     <div class="hidden md:block max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
       <UBreadcrumb
@@ -13,19 +13,19 @@
     </div>
 
     <!-- Sticky Header Mobile -->
-    <header class="sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm dark:border-gray-800 dark:bg-gray-900/95 md:relative md:border-0 md:bg-transparent md:backdrop-blur-none dark:md:bg-transparent">
+    <header class="sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm dark:border-gray-700 dark:bg-background/95 md:relative md:border-0 md:bg-transparent md:backdrop-blur-none dark:md:bg-transparent">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center gap-3 py-3 md:hidden">
           <NuxtLink
             to="/documents"
-            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 active:scale-95 dark:bg-gray-800 dark:text-gray-400"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 active:scale-95 dark:bg-gray-800/10 dark:text-gray-400"
             aria-label="Retour"
           >
             <UIcon name="i-heroicons-arrow-left" class="h-4 w-4" />
           </NuxtLink>
           <div class="min-w-0 flex-1">
             <h1 v-if="document" class="line-clamp-2 text-xs font-semibold leading-tight text-gray-900 dark:text-white">{{ document.title }}</h1>
-            <div v-else class="h-4 w-48 bg-gray-200 dark:bg-gray-700 animate-pulse rounded" />
+            <div v-else class="h-4 w-48 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" />
             <p v-if="formattedDate" class="mt-0.5 text-[10px] text-gray-500">{{ formattedDate }}</p>
           </div>
           <div v-if="document?.file" class="flex shrink-0 items-center gap-1.5">
@@ -44,10 +44,10 @@
 
     <!-- Loading state -->
     <div v-if="loading" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
-      <div class="h-6 w-24 bg-gray-200 dark:bg-gray-700 animate-pulse rounded-full" />
-      <div class="h-8 w-3/4 bg-gray-200 dark:bg-gray-700 animate-pulse rounded" />
-      <div class="h-4 w-1/3 bg-gray-200 dark:bg-gray-700 animate-pulse rounded" />
-      <div class="mt-6 h-64 w-full bg-gray-200 dark:bg-gray-700 animate-pulse rounded-xl" />
+      <div class="h-6 w-24 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-full" />
+      <div class="h-8 w-3/4 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" />
+      <div class="h-4 w-1/3 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" />
+      <div class="mt-6 h-64 w-full bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-xl" />
     </div>
 
     <!-- Content -->
@@ -69,7 +69,7 @@
         <div class="lg:col-span-2">
           <!-- Cover Image -->
           <div v-if="document.cover_image" class="mb-6">
-            <div class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-100 dark:bg-gray-800 dark:ring-gray-700">
+            <div class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-100 dark:bg-gray-800/10 dark:ring-gray-700">
               <CmsImage
                 :src="document.cover_image"
                 :alt="document.title"
@@ -85,7 +85,7 @@
           </div>
 
           <!-- Content HTML -->
-          <div v-if="renderedContent" class="prose-document rounded-xl bg-white p-4 shadow-sm ring-1 ring-gray-100 dark:bg-gray-800 dark:ring-gray-700 sm:p-6" v-html="renderedContent" />
+          <div v-if="renderedContent" class="prose-document rounded-xl bg-white p-4 shadow-sm ring-1 ring-gray-100 dark:bg-gray-800/10 dark:ring-gray-700 sm:p-6" v-html="renderedContent" />
 
           <!-- Inline PDF Viewer -->
           <ClientOnly>
@@ -103,9 +103,9 @@
         <aside class="hidden lg:col-span-1 lg:block">
           <div class="sticky top-32 space-y-4">
             <!-- File Actions -->
-            <div v-if="document.file" class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
+            <div v-if="document.file" class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-background">
               <div class="mb-4 flex items-center gap-3">
-                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800">
+                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800/10">
                   <UIcon name="i-heroicons-document-text" class="h-5 w-5 text-gray-600 dark:text-gray-400" />
                 </div>
                 <div class="min-w-0 flex-1">
@@ -123,13 +123,13 @@
               <a
                 :href="fileUrl"
                 target="_blank"
-                class="flex w-full items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition-colors hover:bg-gray-50 active:scale-[0.98] dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+                class="flex w-full items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition-colors hover:bg-gray-50 active:scale-[0.98] dark:border-gray-700 dark:bg-gray-800/10 dark:text-gray-300 dark:hover:bg-gray-700"
               >
                 <UIcon name="i-heroicons-arrow-down-tray" class="h-3.5 w-3.5" />
                 Télécharger
               </a>
             </div>
-            <div v-else class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
+            <div v-else class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-background">
               <div class="flex items-center gap-3 text-gray-400">
                 <UIcon name="i-heroicons-document" class="h-5 w-5" />
                 <p class="text-sm">Aucun fichier disponible</p>
@@ -137,7 +137,7 @@
             </div>
 
             <!-- Partage -->
-            <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
+            <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-background">
               <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-3">Partager</p>
               <ShareButtons :title="document.title" />
             </div>
@@ -148,7 +148,7 @@
 
     <!-- Not found -->
     <div v-else class="max-w-4xl mx-auto px-4 py-16 text-center">
-      <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800">
+      <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800/10">
         <UIcon name="i-heroicons-document-magnifying-glass" class="h-8 w-8 text-gray-400" />
       </div>
       <p class="text-sm font-medium text-gray-900 dark:text-white">Document introuvable</p>

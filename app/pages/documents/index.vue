@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-gray-950 pb-20">
+  <div class="min-h-screen bg-gray-50 dark:bg-background pb-20">
     <!-- Breadcrumb hidden on mobile -->
     <div class="hidden sm:block mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
       <UBreadcrumb
@@ -12,14 +12,14 @@
     </div>
 
     <!-- Sticky Header -->
-    <header class="sticky top-20 z-40 border-b border-gray-200 bg-white/90 backdrop-blur-xl shadow-sm dark:border-gray-800 dark:bg-gray-900/90">
+    <header class="sticky top-20 z-40 border-b border-gray-200 bg-white/90 backdrop-blur-xl shadow-sm dark:border-gray-700 dark:bg-background/90">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4">
         <!-- Title + Controls -->
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
             <UIcon name="i-heroicons-document-text" class="h-5 w-5 text-primary" />
             <h1 class="text-lg font-black text-gray-900 dark:text-white uppercase tracking-tight">Documents officiels</h1>
-            <span v-if="totalItems" class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400">
+            <span v-if="totalItems" class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 dark:bg-gray-800/10 text-gray-500 dark:text-gray-400">
               {{ totalItems }}
             </span>
           </div>
@@ -28,11 +28,11 @@
             <div v-if="docTypes.length > 0" class="relative hidden sm:block">
               <select
                 :value="filterValue"
-                class="appearance-none rounded-lg border-0 bg-gray-100 dark:bg-gray-800 py-1.5 pl-3 pr-8 text-xs font-medium text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40"
+                class="appearance-none rounded-lg border-0 bg-gray-100 dark:bg-gray-900 py-1.5 pl-3 pr-8 text-xs font-medium text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40"
                 @change="(e) => setType((e.target as HTMLSelectElement).value)"
               >
-                <option value="all">Tous les types</option>
-                <option v-for="type in docTypes" :key="type" :value="type">{{ formatType(type) }}</option>
+                <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" value="all">Tous les types</option>
+                <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" v-for="type in docTypes" :key="type" :value="type">{{ formatType(type) }}</option>
               </select>
               <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
             </div>
@@ -41,18 +41,18 @@
             <div class="relative hidden sm:block">
               <select
                 :value="sortBy"
-                class="appearance-none rounded-lg border-0 bg-gray-100 dark:bg-gray-800 py-1.5 pl-3 pr-8 text-xs font-medium text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40"
+                class="appearance-none rounded-lg border-0 bg-gray-100 dark:bg-gray-900 py-1.5 pl-3 pr-8 text-xs font-medium text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40"
                 @change="(e) => setSortBy((e.target as HTMLSelectElement).value)"
               >
-                <option v-for="opt in sortOptions" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
+                <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" v-for="opt in sortOptions" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
               </select>
               <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
             </div>
             <!-- View Toggle -->
-            <div class="flex rounded-lg bg-gray-100 p-0.5 dark:bg-gray-800">
+            <div class="flex rounded-lg bg-gray-100 p-0.5 dark:bg-gray-900">
               <button
                 type="button"
-                :class="['rounded-md p-1.5 transition-colors', viewMode === 'grid' ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300']"
+                :class="['rounded-md p-1.5 transition-colors', viewMode === 'grid' ? 'bg-white dark:bg-gray-800/10 text-gray-900 dark:text-white shadow-sm' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300']"
                 aria-label="Vue grille"
                 @click="viewMode = 'grid'"
               >
@@ -60,7 +60,7 @@
               </button>
               <button
                 type="button"
-                :class="['rounded-md p-1.5 transition-colors', viewMode === 'list' ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300']"
+                :class="['rounded-md p-1.5 transition-colors', viewMode === 'list' ? 'bg-white dark:bg-gray-800/10 text-gray-900 dark:text-white shadow-sm' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300']"
                 aria-label="Vue liste"
                 @click="viewMode = 'list'"
               >
@@ -79,7 +79,7 @@
             type="search"
             :value="searchQuery"
             placeholder="Rechercher un document, un communiqué..."
-            class="block w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 py-2.5 pl-10 pr-10 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:bg-white dark:focus:bg-gray-800/80 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition-all"
+            class="block w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/10 py-2.5 pl-10 pr-10 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:bg-white dark:focus:bg-gray-800/80 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition-all"
             @input="(e) => setSearchQuery((e.target as HTMLInputElement).value)"
           />
           <button
@@ -88,7 +88,7 @@
             class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
             @click="setSearchQuery('')"
           >
-            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-gray-300 dark:bg-gray-600">
+            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-gray-300 dark:bg-gray-800/10">
               <UIcon name="i-heroicons-x-mark-20-solid" class="h-3.5 w-3.5 text-gray-600 dark:text-gray-300" />
             </span>
           </button>
@@ -101,11 +101,11 @@
             <div v-if="docTypes.length > 0" class="relative flex-1">
               <select
                 :value="filterValue"
-                class="w-full appearance-none rounded-full border-0 bg-gray-100 dark:bg-gray-800 py-1.5 pl-3 pr-7 text-xs font-medium text-gray-700 dark:text-gray-300 focus:outline-none"
+                class="w-full appearance-none rounded-full border-0 bg-gray-100 dark:bg-gray-900 py-1.5 pl-3 pr-7 text-xs font-medium text-gray-700 dark:text-gray-300 focus:outline-none"
                 @change="(e) => setType((e.target as HTMLSelectElement).value)"
               >
-                <option value="all">Tous types</option>
-                <option v-for="type in docTypes" :key="type" :value="type">{{ formatType(type) }}</option>
+                <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" value="all">Tous types</option>
+                <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" v-for="type in docTypes" :key="type" :value="type">{{ formatType(type) }}</option>
               </select>
               <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
             </div>
@@ -114,10 +114,10 @@
             <div class="relative flex-1">
               <select
                 :value="sortBy"
-                class="w-full appearance-none rounded-full border-0 bg-gray-100 dark:bg-gray-800 py-1.5 pl-3 pr-7 text-xs font-medium text-gray-700 dark:text-gray-300 focus:outline-none"
+                class="w-full appearance-none rounded-full border-0 bg-gray-100 dark:bg-gray-900 py-1.5 pl-3 pr-7 text-xs font-medium text-gray-700 dark:text-gray-300 focus:outline-none"
                 @change="(e) => setSortBy((e.target as HTMLSelectElement).value)"
               >
-                <option v-for="opt in sortOptions" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
+                <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" v-for="opt in sortOptions" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
               </select>
               <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
             </div>
@@ -136,7 +136,7 @@
       <!-- Loading Skeleton -->
       <template v-if="loading">
         <div v-if="viewMode === 'grid'" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
-          <div v-for="n in 8" :key="n" class="overflow-hidden rounded-xl bg-white dark:bg-gray-800 shadow-sm">
+          <div v-for="n in 8" :key="n" class="overflow-hidden rounded-xl bg-white dark:bg-gray-900 shadow-sm">
             <USkeleton class="aspect-[4/3] w-full" />
             <div class="space-y-2 p-3">
               <USkeleton class="h-3 w-full" />
@@ -146,7 +146,7 @@
           </div>
         </div>
         <div v-else class="space-y-2">
-          <div v-for="n in 6" :key="n" class="flex gap-3 rounded-xl bg-white dark:bg-gray-800 p-3 shadow-sm">
+          <div v-for="n in 6" :key="n" class="flex gap-3 rounded-xl bg-white dark:bg-gray-800/10 p-3 shadow-sm">
             <USkeleton class="h-16 w-20 shrink-0 rounded-lg" />
             <div class="flex flex-1 flex-col justify-between py-0.5">
               <div class="space-y-1.5">
@@ -172,7 +172,7 @@
 
       <!-- Empty State -->
       <div v-else-if="!documents.length" class="py-20 text-center">
-        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800">
+        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800/10">
           <UIcon name="i-heroicons-document-magnifying-glass" class="h-8 w-8 text-gray-400" />
         </div>
         <p class="text-sm font-bold text-gray-700 dark:text-gray-300">Aucun document trouvé</p>
@@ -189,9 +189,9 @@
             v-for="doc in documents"
             :key="doc.id"
             v-bind="docLinkProps(doc)"
-            class="group overflow-hidden rounded-xl bg-white dark:bg-gray-800 shadow-sm ring-1 ring-gray-100 dark:ring-gray-700 transition-all hover:shadow-md active:scale-[0.98]"
+            class="group overflow-hidden rounded-xl bg-white dark:bg-gray-800/10 shadow-sm border border-gray-100 dark:border-gray-700 transition-all hover:shadow-md active:scale-[0.98]"
           >
-            <div class="aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-700">
+            <div class="aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-800/10">
               <CmsImage
                 v-if="doc.cover_image"
                 :src="doc.cover_image"
@@ -221,9 +221,9 @@
             v-for="doc in documents"
             :key="doc.id"
             v-bind="docLinkProps(doc)"
-            class="group flex gap-3 rounded-xl bg-white dark:bg-gray-800 p-2.5 shadow-sm ring-1 ring-gray-100 dark:ring-gray-700 transition-all hover:shadow-md active:scale-[0.98]"
+            class="group flex gap-3 rounded-xl bg-white dark:bg-gray-800/10 p-2.5 shadow-sm border border-gray-100 dark:border-gray-700 transition-all hover:shadow-md active:scale-[0.98]"
           >
-            <div class="h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-700 sm:h-20 sm:w-24">
+            <div class="h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800/10 sm:h-20 sm:w-24">
               <CmsImage
                 v-if="doc.cover_image"
                 :src="doc.cover_image"

@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-gray-950 pb-20">
+  <div class="min-h-screen bg-gray-50 dark:bg-background pb-20">
     <!-- Breadcrumb -->
     <div class="hidden sm:block mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-4">
       <UBreadcrumb
@@ -12,7 +12,7 @@
     </div>
 
     <!-- Sticky Header -->
-    <header class="sticky top-20 z-40 border-b border-gray-200 bg-white/90 backdrop-blur-xl shadow-sm dark:border-gray-800 dark:bg-gray-900/90">
+    <header class="sticky top-20 z-40 border-b border-gray-200 bg-white/90 backdrop-blur-xl shadow-sm dark:border-gray-700 dark:bg-background/90">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-4">
         <div class="flex items-center gap-3">
           <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-yellow-100 dark:bg-yellow-900/20">
@@ -58,7 +58,7 @@
           processus électoral, vous nous aidez à :
         </p>
 
-        <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6">
+        <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background p-6">
           <ol class="space-y-4">
             <li class="flex gap-4">
               <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">1</div>
@@ -107,42 +107,42 @@
         </h2>
 
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div class="rounded-lg border-l-4 border-l-blue-500 bg-blue-50 dark:bg-gray-900 p-4">
+          <div class="rounded-lg border-l-4 border-l-blue-500 bg-blue-50 dark:bg-background p-4">
             <h4 class="font-bold text-blue-900 dark:text-white">Problème de dépouillement</h4>
             <p class="mt-1 text-sm text-blue-800 dark:text-gray-300">
               Erreurs dans le comptage des votes, incohérences dans les résultats, etc.
             </p>
           </div>
 
-          <div class="rounded-lg border-l-4 border-l-orange-500 bg-orange-50 dark:bg-gray-900 p-4">
+          <div class="rounded-lg border-l-4 border-l-orange-500 bg-orange-50 dark:bg-background p-4">
             <h4 class="font-bold text-orange-900 dark:text-white">Manque de matériel</h4>
             <p class="mt-1 text-sm text-orange-800 dark:text-gray-300">
               Manque de bulletins de vote, de récépissés, d'équipement électoral, etc.
             </p>
           </div>
 
-          <div class="rounded-lg border-l-4 border-l-red-500 bg-red-50 dark:bg-gray-900 p-4">
+          <div class="rounded-lg border-l-4 border-l-red-500 bg-red-50 dark:bg-background p-4">
             <h4 class="font-bold text-red-900 dark:text-white">Problème de sécurité</h4>
             <p class="mt-1 text-sm text-red-800 dark:text-gray-300">
               Menaces, intimidation, vol, tentative de manipulation ou autre incident de sécurité.
             </p>
           </div>
 
-          <div class="rounded-lg border-l-4 border-l-purple-500 bg-purple-50 dark:bg-gray-900 p-4">
+          <div class="rounded-lg border-l-4 border-l-purple-500 bg-purple-50 dark:bg-background p-4">
             <h4 class="font-bold text-purple-900 dark:text-white">Problème de processus</h4>
             <p class="mt-1 text-sm text-purple-800 dark:text-gray-300">
               Non-respect du protocole électoral, étapes manquées, procédures incorrectes, etc.
             </p>
           </div>
 
-          <div class="rounded-lg border-l-4 border-l-green-500 bg-green-50 dark:bg-gray-900 p-4">
+          <div class="rounded-lg border-l-4 border-l-green-500 bg-green-50 dark:bg-background p-4">
             <h4 class="font-bold text-green-900 dark:text-white">Problème de documentation</h4>
             <p class="mt-1 text-sm text-green-800 dark:text-gray-300">
               Documentation manquante, mal remplie, ou de mauvaise qualité.
             </p>
           </div>
 
-          <div class="rounded-lg border-l-4 border-l-gray-500 bg-gray-50 dark:bg-gray-900 p-4">
+          <div class="rounded-lg border-l-4 border-l-gray-500 bg-gray-50 dark:bg-background p-4">
             <h4 class="font-bold text-gray-900 dark:text-white">Autre</h4>
             <p class="mt-1 text-sm text-gray-800 dark:text-gray-300">
               Tout autre incident ou irrégularité non couvert par les catégories précédentes.
@@ -159,7 +159,7 @@
             Comment signaler ?
           </h2>
 
-          <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6">
+          <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background p-6">
             <ol class="space-y-4">
               <li class="flex gap-4">
                 <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">
@@ -214,9 +214,9 @@
           <h2 class="mb-4 text-2xl font-black text-transparent md:text-gray-900 md:dark:text-white uppercase tracking-tight select-none md:select-auto">
             &nbsp;
           </h2>
-          <div class="w-full rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-gray-900 p-6 flex flex-col justify-center text-center flex-1">
+          <div class="w-full rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-background p-6 flex flex-col justify-center text-center flex-1">
             <div class="flex flex-col items-center gap-4">
-              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 dark:bg-gray-800">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 dark:bg-gray-900">
                 <UIcon name="i-heroicons-shield-check" class="h-7 w-7 text-blue-600 dark:text-blue-400" />
               </div>
               <div>

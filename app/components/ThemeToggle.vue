@@ -13,7 +13,7 @@
     </button>
 
     <template #fallback>
-      <div class="h-8 w-8 rounded-lg bg-gray-100 dark:bg-gray-800 animate-pulse" />
+      <div class="h-8 w-8 rounded-lg bg-gray-100 dark:bg-gray-800/10 animate-pulse" />
     </template>
   </ClientOnly>
 </template>

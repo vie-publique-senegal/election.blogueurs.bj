@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+  <div class="min-h-screen bg-gray-50 dark:bg-background">
     <div v-if="pending" class="flex items-center justify-center min-h-screen">
       <UIcon name="i-heroicons-arrow-path" class="w-8 h-8 text-primary animate-spin" />
     </div>
@@ -64,7 +64,7 @@
             v-for="entry in communesForCirconscription"
             :key="entry.commune.id"
             :to="`${mapBasePath}/communes/${entry.commune.slug}`"
-            class="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-all p-4 group"
+            class="bg-white dark:bg-gray-800/10 rounded-xl shadow-md hover:shadow-lg transition-all p-4 group"
           >
             <div class="flex items-center justify-between mb-3">
               <h2 class="font-bold text-gray-900 dark:text-white group-hover:text-green-600 transition-colors">
@@ -77,13 +77,13 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2 text-center mb-3">
-              <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2">
+              <div class="bg-gray-50 dark:bg-gray-800/10 rounded-lg py-2">
                 <div class="text-sm font-bold text-gray-900 dark:text-white">
                   {{ formatNumber((entry.commune?.inscrits ?? 0)) }}
                 </div>
                 <div class="text-[9px] text-gray-500 uppercase">Inscrits</div>
               </div>
-              <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2">
+              <div class="bg-gray-50 dark:bg-gray-800/10 rounded-lg py-2">
                 <div class="text-sm font-bold text-gray-900 dark:text-white">
                   {{ entry.commune?.nb_arrondissement ?? 0 }}
                 </div>

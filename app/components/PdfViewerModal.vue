@@ -214,7 +214,7 @@ onUnmounted(() => {
   <Teleport to="body">
     <div class="fixed inset-0 z-[100] flex flex-col bg-gray-900/95 dark:bg-black/95">
       <!-- Header -->
-      <header class="flex items-center justify-between border-b border-gray-700 bg-gray-800 px-4 py-3 dark:border-gray-600 dark:bg-gray-900">
+      <header class="flex items-center justify-between border-b border-gray-700 bg-gray-800 px-4 py-3 dark:border-gray-600 dark:bg-background">
         <h2 class="truncate text-sm font-medium text-white sm:text-base">{{ title }}</h2>
         <div class="flex items-center gap-2">
           <a
@@ -244,7 +244,7 @@ onUnmounted(() => {
       </header>
 
       <!-- Toolbar -->
-      <div class="flex flex-wrap items-center justify-center gap-2 border-b border-gray-700 bg-gray-800/50 px-4 py-2 sm:gap-4 dark:border-gray-600 dark:bg-gray-900/50">
+      <div class="flex flex-wrap items-center justify-center gap-2 border-b border-gray-700 bg-gray-800/50 px-4 py-2 sm:gap-4 dark:border-gray-600 dark:bg-background/50">
         <!-- Page navigation -->
         <div class="flex items-center gap-1">
           <button

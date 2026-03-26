@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 px-4">
+  <div class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-background px-4">
     <div class="max-w-md w-full text-center space-y-6">
       <UIcon name="i-heroicons-wrench-screwdriver" class="mx-auto h-16 w-16 text-primary" />
       <h1 class="text-2xl font-bold text-gray-900 dark:text-white">

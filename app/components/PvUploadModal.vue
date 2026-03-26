@@ -31,11 +31,11 @@
             <select
               v-model="form.tour"
               required
-              class="block w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-4 py-2.5 pr-8 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40"
+              class="block w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 px-4 py-2.5 pr-8 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40"
             >
-              <option value="">— Sélectionner —</option>
-              <option value="1">1er tour</option>
-              <option value="2">2ème tour</option>
+              <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" value="">— Sélectionner —</option>
+              <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" value="1">1er tour</option>
+              <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" value="2">2ème tour</option>
             </select>
             <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
           </div>
@@ -51,11 +51,11 @@
               v-model="form.department"
               required
               :disabled="loadingDepts"
-              class="block w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-4 py-2.5 pr-8 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 disabled:opacity-50"
+              class="block w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 px-4 py-2.5 pr-8 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 disabled:opacity-50"
               @change="onDepartmentChange"
             >
-              <option value="">— Sélectionner un département —</option>
-              <option v-for="dept in departments" :key="dept.id" :value="dept.nom">{{ dept.nom }}</option>
+              <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" value="">— Sélectionner un département —</option>
+              <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" v-for="dept in departments" :key="dept.id" :value="dept.nom">{{ dept.nom }}</option>
             </select>
             <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
           </div>
@@ -71,10 +71,10 @@
               v-model="form.municipality"
               required
               :disabled="!form.department || loadingMunicipalities"
-              class="block w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-4 py-2.5 pr-8 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 disabled:opacity-50"
+              class="block w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 px-4 py-2.5 pr-8 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 disabled:opacity-50"
             >
-              <option value="">{{ form.department ? '— Sélectionner une commune —' : '— Choisir un département d\'abord —' }}</option>
-              <option v-for="m in municipalities" :key="m.id" :value="m.nom">{{ m.nom }}</option>
+              <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" value="">{{ form.department ? '— Sélectionner une commune —' : '— Choisir un département d\'abord —' }}</option>
+              <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" v-for="m in municipalities" :key="m.id" :value="m.nom">{{ m.nom }}</option>
             </select>
             <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
           </div>
@@ -90,7 +90,7 @@
             type="text"
             required
             placeholder="ex: Bureau 003"
-            class="block w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-4 py-2.5 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40"
+            class="block w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 px-4 py-2.5 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40"
           />
         </div>
 
@@ -100,7 +100,7 @@
             Photo du PV <span class="text-red-500">*</span>
           </label>
           <div
-            class="relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-4 py-6 text-center transition-colors hover:border-primary/40 hover:bg-primary/5"
+            class="relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/10 px-4 py-6 text-center transition-colors hover:border-primary/40 hover:bg-primary/5"
             :class="{ 'border-primary/60 bg-primary/5': selectedFile }"
             @dragover.prevent
             @drop.prevent="onDrop"

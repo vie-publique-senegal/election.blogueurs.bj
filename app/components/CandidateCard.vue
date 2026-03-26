@@ -1,10 +1,10 @@
 <template>
-  <div class="card-elevated overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-gray-800/90">
+  <div class="card-elevated overflow-hidden rounded-2xl bg-white shadow-sm border border-gray-200 dark:border-gray-700 dark:bg-gray-800/10">
     <div class="flex flex-col">
       <!-- Combined Photo Container -->
-      <NuxtLink :to="ticketPath" class="relative block h-44 sm:h-52 w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
+      <NuxtLink :to="ticketPath" class="relative block h-44 sm:h-52 w-full overflow-hidden bg-gray-100 dark:bg-gray-800/10">
         <!-- President Photo (Left) -->
-        <div class="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r-2 border-white dark:border-gray-800">
+        <div class="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r-2 border-white dark:border-gray-700">
           <CmsImage
             v-if="president?.photo"
             :src="president.photo"
@@ -13,7 +13,7 @@
             sizes="300px"
             loading="eager"
           />
-          <div v-else class="flex h-full w-full items-center justify-center bg-gray-200 dark:bg-gray-600">
+          <div v-else class="flex h-full w-full items-center justify-center bg-gray-200 dark:bg-gray-800/10">
             <UIcon name="i-heroicons-user" class="h-16 w-16 text-gray-400" />
           </div>
           <!-- Président label — en haut -->
@@ -32,7 +32,7 @@
             sizes="300px"
             loading="eager"
           />
-          <div v-else class="flex h-full w-full items-center justify-center bg-gray-200 dark:bg-gray-600">
+          <div v-else class="flex h-full w-full items-center justify-center bg-gray-200 dark:bg-gray-800/10">
             <UIcon name="i-heroicons-user" class="h-16 w-16 text-gray-400" />
           </div>
           <!-- VP label — en haut -->
@@ -66,7 +66,7 @@
             <p class="mt-1.5 text-xs text-primary/90 font-bold uppercase tracking-[0.18em]">Candidat à la Présidence</p>
           </div>
 
-          <div class="mx-auto h-px w-12 bg-gray-200 dark:bg-gray-700" />
+          <div class="mx-auto h-px w-12 bg-gray-200 dark:bg-gray-800/10" />
 
           <!-- VP -->
           <div v-if="vicePresident">

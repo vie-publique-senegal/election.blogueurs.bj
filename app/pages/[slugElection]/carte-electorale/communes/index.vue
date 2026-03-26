@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+  <div class="min-h-screen bg-gray-50 dark:bg-background">
     <div class="hidden sm:block mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
       <UBreadcrumb
         :links="[
@@ -21,7 +21,7 @@
     </div>
 
     <div class="max-w-7xl mx-auto px-4 py-8">
-      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 p-4 sm:p-5 mb-6">
+      <div class="bg-white dark:bg-gray-800/10 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 p-4 sm:p-5 mb-6">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider mb-1">
@@ -42,10 +42,10 @@
       </div>
 
       <div v-if="pending" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        <div v-for="n in 8" :key="`commune-skeleton-${n}`" class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-4 animate-pulse">
-          <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-2/3 mb-4" />
-          <div class="h-12 bg-gray-100 dark:bg-gray-700 rounded-lg mb-3" />
-          <div class="h-8 bg-gray-100 dark:bg-gray-700 rounded-lg" />
+        <div v-for="n in 8" :key="`commune-skeleton-${n}`" class="bg-white dark:bg-gray-800/10 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 p-4 animate-pulse">
+          <div class="h-4 bg-gray-200 dark:bg-gray-800/10 rounded w-2/3 mb-4" />
+          <div class="h-12 bg-gray-100 dark:bg-gray-800/10 rounded-lg mb-3" />
+          <div class="h-8 bg-gray-100 dark:bg-gray-800/10 rounded-lg" />
         </div>
       </div>
 
@@ -74,7 +74,7 @@
             v-for="commune in filteredCommunes"
             :key="commune.id"
             :to="`${mapBasePath}/communes/${commune.slug}`"
-            class="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-all p-4 group"
+            class="bg-white dark:bg-gray-800/10 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all p-4 group"
           >
             <div class="flex items-center justify-between mb-3">
               <h2 class="font-bold text-gray-900 dark:text-white group-hover:text-green-600 transition-colors">
@@ -84,13 +84,13 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2 text-center mb-3">
-              <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2">
+              <div class="bg-gray-50 dark:bg-gray-800/10 rounded-lg py-2">
                 <div class="text-sm font-bold text-gray-900 dark:text-white">
                   {{ formatNumber((commune?.inscrits ?? 0)) }}
                 </div>
                 <div class="text-[9px] text-gray-500 uppercase">Inscrits</div>
               </div>
-              <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2">
+              <div class="bg-gray-50 dark:bg-gray-800/10 rounded-lg py-2">
                 <div class="text-sm font-bold text-gray-900 dark:text-white">
                   {{ commune?.nb_arrondissement ?? 0 }}
                 </div>

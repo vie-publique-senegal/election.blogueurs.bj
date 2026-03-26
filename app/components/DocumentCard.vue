@@ -1,5 +1,5 @@
 <template>
-  <UCard class="card-elevated group overflow-hidden border-none transition-all duration-300 dark:bg-gray-800/90">
+  <UCard class="card-elevated group overflow-hidden border border-gray-200 dark:border-gray-700 transition-all duration-300 dark:bg-gray-800/10">
     <NuxtLink :to="`/documents/${document.slug}`" class="flex items-start p-4 gap-4">
       <!-- Icon/Cover -->
       <div v-if="document.cover_image" class="relative h-28 w-20 flex-shrink-0 overflow-hidden rounded-lg shadow-md transition-transform duration-500 group-hover:scale-105">
@@ -11,7 +11,7 @@
         />
         <div class="absolute inset-0 bg-primary/10 transition-opacity opacity-0 group-hover:opacity-100 duration-300" />
       </div>
-      <div v-else class="flex h-28 w-20 flex-shrink-0 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700 shadow-sm group-hover:bg-primary/10 transition-colors duration-300">
+      <div v-else class="flex h-28 w-20 flex-shrink-0 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800/10 shadow-sm group-hover:bg-primary/10 transition-colors duration-300">
         <UIcon name="i-heroicons-document-text" class="h-10 w-10 text-gray-400 group-hover:text-primary transition-colors" />
       </div>
 

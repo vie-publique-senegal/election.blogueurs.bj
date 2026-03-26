@@ -11,12 +11,12 @@
     />
 
     <div v-if="loading" class="space-y-4">
-      <div class="h-10 w-3/4 bg-gray-200 dark:bg-gray-800 animate-pulse rounded" />
-      <div class="h-60 w-full bg-gray-200 dark:bg-gray-800 animate-pulse rounded" />
+      <div class="h-10 w-3/4 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" />
+      <div class="h-60 w-full bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" />
       <div class="space-y-2">
-        <div class="h-4 w-full bg-gray-200 dark:bg-gray-800 animate-pulse rounded" />
-        <div class="h-4 w-full bg-gray-200 dark:bg-gray-800 animate-pulse rounded" />
-        <div class="h-4 w-2/3 bg-gray-200 dark:bg-gray-800 animate-pulse rounded" />
+        <div class="h-4 w-full bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" />
+        <div class="h-4 w-full bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" />
+        <div class="h-4 w-2/3 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" />
       </div>
     </div>
 
@@ -44,7 +44,7 @@
       </div>
     </div>
 
-    <div v-else class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-50 dark:bg-gray-900 rounded-3xl">
+    <div v-else class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-50 dark:bg-background rounded-3xl">
       Actualité introuvable
     </div>
 

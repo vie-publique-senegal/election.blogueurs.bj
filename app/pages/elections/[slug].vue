@@ -11,9 +11,9 @@
     />
 
     <div v-if="pending" class="space-y-6">
-      <div class="h-10 w-2/3 bg-gray-200 dark:bg-gray-800 animate-pulse rounded-xl" />
+      <div class="h-10 w-2/3 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-xl" />
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div v-for="n in 4" :key="n" class="h-24 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-2xl" />
+        <div v-for="n in 4" :key="n" class="h-24 bg-gray-100 dark:bg-gray-800/10 animate-pulse rounded-2xl" />
       </div>
     </div>
 
@@ -24,7 +24,7 @@
           <span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest rounded-full">
             {{ election.year }}
           </span>
-          <span class="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-[10px] font-black uppercase tracking-widest text-gray-500 rounded-full border border-gray-200 dark:border-gray-700">
+          <span class="px-3 py-1 bg-gray-100 dark:bg-gray-800/10 text-[10px] font-black uppercase tracking-widest text-gray-500 rounded-full border border-gray-200 dark:border-gray-700">
             {{ translateStatus(election.status) }}
           </span>
           <span v-if="election.type" class="px-3 py-1 bg-accent/10 text-accent text-[10px] font-black uppercase tracking-widest rounded-full">
@@ -41,7 +41,7 @@
 
       <!-- Dates clés -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div v-if="election.election_date" class="flex items-start gap-4 p-5 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800">
+        <div v-if="election.election_date" class="flex items-start gap-4 p-5 bg-gray-50 dark:bg-background rounded-2xl border border-gray-100 dark:border-gray-700">
           <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <UIcon name="i-heroicons-calendar-days" class="h-5 w-5" />
           </div>
@@ -51,7 +51,7 @@
           </div>
         </div>
 
-        <div v-if="election.election_date_round_2" class="flex items-start gap-4 p-5 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800">
+        <div v-if="election.election_date_round_2" class="flex items-start gap-4 p-5 bg-gray-50 dark:bg-background rounded-2xl border border-gray-100 dark:border-gray-700">
           <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
             <UIcon name="i-heroicons-calendar" class="h-5 w-5" />
           </div>
@@ -61,7 +61,7 @@
           </div>
         </div>
 
-        <div v-if="election.campaign_start_date" class="flex items-start gap-4 p-5 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800">
+        <div v-if="election.campaign_start_date" class="flex items-start gap-4 p-5 bg-gray-50 dark:bg-background rounded-2xl border border-gray-100 dark:border-gray-700">
           <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <UIcon name="i-heroicons-megaphone" class="h-5 w-5" />
           </div>
@@ -73,7 +73,7 @@
           </div>
         </div>
 
-        <div v-if="election.registration_deadline" class="flex items-start gap-4 p-5 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800">
+        <div v-if="election.registration_deadline" class="flex items-start gap-4 p-5 bg-gray-50 dark:bg-background rounded-2xl border border-gray-100 dark:border-gray-700">
           <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 dark:bg-orange-900/20 text-orange-500">
             <UIcon name="i-heroicons-clock" class="h-5 w-5" />
           </div>
@@ -97,7 +97,7 @@
         </div>
 
         <div v-if="loadingCandidates" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div v-for="n in 3" :key="n" class="h-72 rounded-3xl bg-gray-100 dark:bg-gray-800 animate-pulse" />
+          <div v-for="n in 3" :key="n" class="h-72 rounded-3xl bg-gray-100 dark:bg-gray-800/10 animate-pulse" />
         </div>
 
         <div v-else-if="tickets.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -117,7 +117,7 @@
       </div>
     </template>
 
-    <div v-else class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-50 dark:bg-gray-900 rounded-3xl">
+    <div v-else class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-50 dark:bg-background rounded-3xl">
       Élection introuvable
     </div>
   </div>

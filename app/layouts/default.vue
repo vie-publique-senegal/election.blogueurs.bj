@@ -40,7 +40,7 @@
     </main>
 
     <!-- Footer Inspired by premium designs -->
-    <footer class="bg-gray-50 dark:bg-gray-900 border-t border-border mt-24">
+    <footer class="bg-gray-50 dark:bg-background/70 backdrop-blur-3xl border-t border-border mt-24 z-40 relative">
       <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 gap-12 lg:grid-cols-4">
           <!-- Mission -->
@@ -58,7 +58,7 @@
               Une plateforme citoyenne dédiée à l'information éclairée pour le renforcement de la démocratie au Bénin.
             </p>
             <div class="flex gap-4">
-              <a v-for="social in socialLinks" :key="social.icon" :href="social.href" class="p-2 rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm text-gray-400 hover:text-primary hover:border-primary/30 transition-all duration-300">
+              <a v-for="social in socialLinks" :key="social.icon" :href="social.href" class="p-2 rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 shadow-sm text-gray-400 hover:text-primary hover:border-primary/30 transition-all duration-300">
                 <UIcon :name="social.icon" class="h-5 w-5" />
               </a>
             </div>
@@ -73,7 +73,7 @@
             <ul class="space-y-3">
               <li v-for="link in col.links" :key="link.text">
                 <NuxtLink :to="link.to" class="text-[11px] font-bold text-gray-500 hover:text-primary dark:text-gray-400 transition-all duration-300 uppercase tracking-widest hover:pl-1 flex items-center gap-2">
-                  <div class="h-1 w-1 rounded-full bg-gray-300 dark:bg-gray-700" />
+                  <div class="h-1 w-1 rounded-full bg-gray-300 dark:bg-gray-800/10" />
                   {{ link.text }}
                 </NuxtLink>
               </li>
@@ -81,7 +81,7 @@
           </div>
         </div>
         
-        <div class="mt-16 pt-8 border-t border-gray-100 dark:border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="mt-16 pt-8 border-t border-gray-100 dark:border-gray-700 flex flex-col md:flex-row justify-between items-center gap-4">
           <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
             © {{ new Date().getFullYear() }} <span class="text-primary">Elections Bénin</span>. Tous droits réservés.
           </p>

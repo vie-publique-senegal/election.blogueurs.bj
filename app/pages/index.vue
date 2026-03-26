@@ -32,7 +32,7 @@
           <div
             v-for="n in 3"
             :key="n"
-            class="h-[320px] w-[280px] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] sm:shrink lg:w-[calc(33.333%-1rem)] rounded-3xl bg-gray-50 dark:bg-gray-800/50 animate-pulse"
+            class="h-[320px] w-[280px] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] sm:shrink lg:w-[calc(33.333%-1rem)] rounded-3xl bg-gray-50 dark:bg-gray-800/10 animate-pulse"
           />
         </div>
       </template>
@@ -73,17 +73,17 @@
       <div
         class="h-[500px] sm:h-[600px] rounded-2xl overflow-hidden shadow-xl border border-gray-200 dark:border-gray-700"
       >
-        <div v-if="pendingLeiMap" class="h-full flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-700 text-center px-6">
+        <div v-if="pendingLeiMap" class="h-full flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-800/10 text-center px-6">
           <div class="h-10 w-10 border-4 border-primary border-t-transparent rounded-full animate-spin mb-3" />
           <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">Chargement de la carte électorale</p>
           <p class="text-xs text-gray-500 mt-1">Les données LEI sont en cours de récupération.</p>
         </div>
-        <div v-else-if="leiMapError" class="h-full flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-700 text-center px-6">
+        <div v-else-if="leiMapError" class="h-full flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-800/10 text-center px-6">
           <UIcon name="i-heroicons-exclamation-triangle" class="w-8 h-8 text-amber-500 mb-2" />
           <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">Carte momentanément indisponible</p>
           <p class="text-xs text-gray-500 mt-1">Impossible de charger les données géographiques LEI.</p>
         </div>
-        <div v-else-if="!hasLeiGeoData" class="h-full flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-700 text-center px-6">
+        <div v-else-if="!hasLeiGeoData" class="h-full flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-800/10 text-center px-6">
           <UIcon name="i-heroicons-map" class="w-8 h-8 text-gray-400 mb-2" />
           <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">Aucune donnée cartographique disponible</p>
           <p class="text-xs text-gray-500 mt-1">La carte sera affichée dès publication des départements et communes LEI.</p>
@@ -96,7 +96,7 @@
             :election-slug="defaultElectionSlug"
           />
           <template #fallback>
-            <div class="h-full flex items-center justify-center bg-gray-100 dark:bg-gray-700">
+            <div class="h-full flex items-center justify-center bg-gray-100 dark:bg-gray-800/10">
               <div class="h-10 w-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
             </div>
           </template>
@@ -121,7 +121,7 @@
           <div
             v-for="n in 3"
             :key="n"
-            class="h-72 w-[280px] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] sm:shrink lg:w-[calc(33.333%-1rem)] rounded-3xl bg-gray-50 dark:bg-gray-800/50 animate-pulse"
+            class="h-72 w-[280px] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] sm:shrink lg:w-[calc(33.333%-1rem)] rounded-3xl bg-gray-50 dark:bg-gray-800/10 animate-pulse"
           />
         </div>
       </template>
@@ -169,12 +169,12 @@
           <div
             v-for="n in 3"
             :key="n"
-            class="flex w-[260px] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] sm:shrink lg:w-[calc(33.333%-1rem)] gap-3 rounded-xl bg-white p-2.5 shadow-sm dark:bg-gray-800 animate-pulse"
+            class="flex w-[260px] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] sm:shrink lg:w-[calc(33.333%-1rem)] gap-3 rounded-xl bg-white p-2.5 shadow-sm dark:bg-gray-800/10 animate-pulse"
           >
-            <div class="h-14 w-16 shrink-0 rounded-lg bg-gray-100 dark:bg-gray-700" />
+            <div class="h-14 w-16 shrink-0 rounded-lg bg-gray-100 dark:bg-gray-800/10" />
             <div class="flex flex-1 flex-col justify-between py-0.5 space-y-2">
-              <div class="h-3.5 w-full bg-gray-100 dark:bg-gray-700 rounded" />
-              <div class="h-2.5 w-24 bg-gray-100 dark:bg-gray-700 rounded" />
+              <div class="h-3.5 w-full bg-gray-100 dark:bg-gray-800/10 rounded" />
+              <div class="h-2.5 w-24 bg-gray-100 dark:bg-gray-800/10 rounded" />
             </div>
           </div>
         </div>
@@ -184,9 +184,9 @@
           v-for="doc in latestDocs.filter(d => d.type !== 'pv').slice(0, 3)"
           :key="doc.id"
           :to="`/documents/${doc.slug}`"
-          class="w-[260px] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] sm:shrink lg:w-[calc(33.333%-1rem)] group flex flex-col rounded-2xl bg-white shadow-sm ring-1 ring-gray-100 overflow-hidden transition-all active:scale-[0.98] hover:shadow-md dark:bg-gray-800 dark:ring-gray-600"
+          class="w-[260px] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] sm:shrink lg:w-[calc(33.333%-1rem)] group flex flex-col rounded-2xl bg-white shadow-sm ring-1 ring-gray-100 overflow-hidden transition-all active:scale-[0.98] hover:shadow-md dark:bg-gray-800/10 dark:ring-gray-600"
         >
-          <div class="h-40 w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
+          <div class="h-40 w-full overflow-hidden bg-gray-100 dark:bg-gray-800/10">
             <CmsImage
               v-if="doc.cover_image"
               :src="doc.cover_image"

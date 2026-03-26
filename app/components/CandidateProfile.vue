@@ -2,7 +2,7 @@
   <div v-if="candidate" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
     <!-- Photo -->
     <div class="lg:col-span-1">
-      <div class="relative aspect-[3/4] w-full max-w-xs mx-auto overflow-hidden rounded-3xl shadow-2xl bg-gray-100 dark:bg-gray-800">
+      <div class="relative aspect-[3/4] w-full max-w-xs mx-auto overflow-hidden rounded-3xl shadow-2xl bg-gray-100 border border-gray-200 dark:border-gray-700 dark:bg-gray-800/10">
         <CmsImage
           v-if="candidate.photo"
           :src="candidate.photo"
@@ -30,14 +30,14 @@
 
       <!-- Métadonnées -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div v-if="candidate.birthdate" class="flex items-start gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800">
+        <div v-if="candidate.birthdate" class="flex items-start gap-3 p-4 bg-gray-50 dark:bg-background rounded-2xl border border-gray-100 dark:border-gray-700">
           <UIcon name="i-heroicons-calendar-days" class="h-5 w-5 text-primary shrink-0 mt-0.5" />
           <div>
             <p class="text-[9px] font-black uppercase tracking-widest text-gray-400">Date de naissance</p>
             <p class="text-sm font-bold text-gray-900 dark:text-white mt-0.5">{{ formatDate(candidate.birthdate) }}</p>
           </div>
         </div>
-        <div v-if="candidate.birthplace" class="flex items-start gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800">
+        <div v-if="candidate.birthplace" class="flex items-start gap-3 p-4 bg-gray-50 dark:bg-background rounded-2xl border border-gray-100 dark:border-gray-700">
           <UIcon name="i-heroicons-map-pin" class="h-5 w-5 text-primary shrink-0 mt-0.5" />
           <div>
             <p class="text-[9px] font-black uppercase tracking-widest text-gray-400">Lieu de naissance</p>
@@ -53,7 +53,7 @@
           :href="candidate.twitter"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-[#1DA1F2]/10 hover:text-[#1DA1F2] transition-colors"
+          class="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800/10 text-gray-600 dark:text-gray-400 hover:bg-[#1DA1F2]/10 hover:text-[#1DA1F2] transition-colors"
           aria-label="X / Twitter"
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -65,7 +65,7 @@
           :href="candidate.facebook"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-[#1877F2]/10 hover:text-[#1877F2] transition-colors"
+          class="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800/10 text-gray-600 dark:text-gray-400 hover:bg-[#1877F2]/10 hover:text-[#1877F2] transition-colors"
           aria-label="Facebook"
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -77,7 +77,7 @@
           :href="candidate.linkedin"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-[#0A66C2]/10 hover:text-[#0A66C2] transition-colors"
+          class="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800/10 text-gray-600 dark:text-gray-400 hover:bg-[#0A66C2]/10 hover:text-[#0A66C2] transition-colors"
           aria-label="LinkedIn"
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

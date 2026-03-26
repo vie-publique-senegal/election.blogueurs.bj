@@ -15,12 +15,12 @@
     <div class="px-4 sm:px-6 lg:px-8 mx-auto max-w-5xl space-y-6 mt-4 sm:mt-8">
       <!-- Loading -->
       <div v-if="loading" class="space-y-6">
-        <div class="h-12 w-1/2 bg-gray-200 dark:bg-gray-800 animate-pulse rounded-xl" />
-        <div class="h-64 w-full bg-gray-200 dark:bg-gray-800 animate-pulse rounded-3xl" />
+        <div class="h-12 w-1/2 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-xl" />
+        <div class="h-64 w-full bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-3xl" />
       </div>
 
       <!-- Not found -->
-      <div v-else-if="!ticket" class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-50 dark:bg-gray-900 rounded-3xl">
+      <div v-else-if="!ticket" class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-50 dark:bg-background rounded-3xl">
         Ticket introuvable
       </div>
 
@@ -56,7 +56,7 @@
 
         <!-- Sticky Tabs -->
         <div
-          class="sticky top-[80px] z-40 border-b border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm transition-shadow duration-200"
+          class="sticky top-[80px] z-40 border-b border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-background/95 backdrop-blur-sm transition-shadow duration-200"
           :class="isTabsSticky ? 'shadow-sm' : ''"
         >
           <div class="flex">
@@ -88,7 +88,7 @@
 
         <!-- Programme Section -->
         <div v-if="programme" ref="programmeRef" class="pt-6">
-          <div class="rounded-3xl bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800 p-6 sm:p-8 space-y-5">
+          <div class="rounded-3xl bg-gray-50 dark:bg-background border border-gray-100 dark:border-gray-700 p-6 sm:p-8 space-y-5">
             <div class="space-y-1">
               <p class="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Programme électoral</p>
               <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-gray-900 dark:text-white">

@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-gray-950 pb-20">
+  <div class="min-h-screen bg-gray-50 dark:bg-background pb-20">
     <div class="hidden md:block max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
       <UBreadcrumb
         :links="[
@@ -12,9 +12,9 @@
 
     <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div v-if="pending" class="space-y-4">
-        <div class="h-8 w-2/3 bg-gray-200 dark:bg-gray-800 animate-pulse rounded-xl" />
+        <div class="h-8 w-2/3 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-xl" />
         <div class="space-y-2">
-          <div v-for="n in 6" :key="n" class="h-4 bg-gray-200 dark:bg-gray-800 animate-pulse rounded" :class="n === 6 ? 'w-1/2' : 'w-full'" />
+          <div v-for="n in 6" :key="n" class="h-4 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" :class="n === 6 ? 'w-1/2' : 'w-full'" />
         </div>
       </div>
 

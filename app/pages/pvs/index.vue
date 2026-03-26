@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-gray-950 pb-20">
+  <div class="min-h-screen bg-gray-50 dark:bg-background pb-20">
     <!-- Breadcrumb -->
     <div class="hidden sm:block mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
       <UBreadcrumb
@@ -12,14 +12,14 @@
     </div>
 
     <!-- Sticky Header -->
-    <header class="sticky top-20 z-40 border-b border-gray-200 bg-white/90 backdrop-blur-xl shadow-sm dark:border-gray-800 dark:bg-gray-900/90">
+    <header class="sticky top-20 z-40 border-b border-gray-200 bg-white/90 backdrop-blur-xl shadow-sm dark:border-gray-700 dark:bg-background/90">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4">
         <div class="flex items-center justify-between gap-3">
           <!-- Titre -->
           <div class="flex items-center gap-2.5 min-w-0">
             <UIcon name="i-heroicons-document-check" class="h-5 w-5 shrink-0 text-primary" />
             <h1 class="text-lg font-black text-gray-900 dark:text-white uppercase tracking-tight">Procès-Verbaux</h1>
-            <span v-if="total" class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400">
+            <span v-if="total" class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 dark:bg-gray-800/10 text-gray-500 dark:text-gray-400">
               {{ total }}
             </span>
           </div>
@@ -78,11 +78,11 @@
           <div class="relative">
             <select
               :value="department"
-              class="appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 py-2.5 pl-3 pr-8 text-sm text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40 w-full sm:w-auto"
+              class="appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 py-2.5 pl-3 pr-8 text-sm text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40 w-full sm:w-auto"
               @change="onDeptChange"
             >
-              <option value="">Tous les départements</option>
-              <option v-for="dept in departments" :key="dept" :value="dept">{{ dept }}</option>
+              <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" value="">Tous les départements</option>
+              <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" v-for="dept in departments" :key="dept" :value="dept">{{ dept }}</option>
             </select>
             <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
           </div>
@@ -92,11 +92,11 @@
             <select
               :value="municipality"
               :disabled="!department || filterMunicipalities.length === 0"
-              class="appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 py-2.5 pl-3 pr-8 text-sm text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40 w-full sm:w-auto disabled:opacity-50"
+              class="appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 py-2.5 pl-3 pr-8 text-sm text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40 w-full sm:w-auto disabled:opacity-50"
               @change="(e) => setMunicipality((e.target as HTMLSelectElement).value)"
             >
-              <option value="">Toutes les communes</option>
-              <option v-for="m in filterMunicipalities" :key="m" :value="m">{{ m }}</option>
+              <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" value="">Toutes les communes</option>
+              <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" v-for="m in filterMunicipalities" :key="m" :value="m">{{ m }}</option>
             </select>
             <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
           </div>
@@ -105,11 +105,11 @@
           <div class="relative">
             <select
               :value="tour"
-              class="appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 py-2.5 pl-3 pr-8 text-sm text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40 w-full sm:w-auto"
+              class="appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 py-2.5 pl-3 pr-8 text-sm text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40 w-full sm:w-auto"
               @change="(e) => setTour((e.target as HTMLSelectElement).value)"
             >
-              <option value="">Tous les tours</option>
-              <option v-for="t in availableTours" :key="t" :value="t">{{ t === '1' ? '1er tour' : '2ème tour' }}</option>
+              <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" value="">Tous les tours</option>
+              <option class="bg-white dark:bg-[#0e1110] dark:text-gray-200" v-for="t in availableTours" :key="t" :value="t">{{ t === '1' ? '1er tour' : '2ème tour' }}</option>
             </select>
             <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
           </div>
@@ -134,7 +134,7 @@
       <!-- Loading -->
       <template v-if="loading">
         <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
-          <div v-for="n in 8" :key="n" class="overflow-hidden rounded-xl bg-white dark:bg-gray-800 shadow-sm">
+          <div v-for="n in 8" :key="n" class="overflow-hidden rounded-xl bg-white dark:bg-gray-900 shadow-sm">
             <USkeleton class="aspect-[4/3] w-full" />
             <div class="space-y-2 p-3">
               <USkeleton class="h-3 w-full" />
@@ -156,7 +156,7 @@
 
       <!-- Vide -->
       <div v-else-if="!pvs.length" class="py-20 text-center">
-        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800">
+        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800/10">
           <UIcon name="i-heroicons-document-magnifying-glass" class="h-8 w-8 text-gray-400" />
         </div>
         <p class="text-sm font-bold text-gray-700 dark:text-gray-300">Aucun PV disponible</p>
@@ -174,11 +174,11 @@
           <div
             v-for="pv in pvs"
             :key="pv.id"
-            class="group cursor-pointer overflow-hidden rounded-xl bg-white dark:bg-gray-800 shadow-sm ring-1 ring-gray-100 dark:ring-gray-700 transition-all hover:shadow-md active:scale-[0.98]"
+            class="group cursor-pointer overflow-hidden rounded-xl bg-white dark:bg-gray-800/10 shadow-sm border border-gray-200 dark:border-gray-700 transition-all hover:shadow-md active:scale-[0.98]"
             @click="openPv(pv)"
           >
             <!-- Thumbnail -->
-            <div class="aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-700">
+            <div class="aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-800/10">
               <img
                 v-if="pv.image?.id"
                 :src="useCmsFile(pv.image.id)"

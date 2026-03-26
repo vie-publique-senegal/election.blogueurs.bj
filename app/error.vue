@@ -9,7 +9,7 @@ const handleError = () => clearError({ redirect: '/' });
 </script>
 
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 px-4">
+  <div class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-background px-4">
     <div class="max-w-md w-full text-center space-y-6">
       <!-- 404 -->
       <template v-if="error?.statusCode === 404">

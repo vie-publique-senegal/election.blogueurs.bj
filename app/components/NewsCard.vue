@@ -1,5 +1,5 @@
 <template>
-  <UCard class="card-elevated group overflow-hidden border-none transition-all duration-300 dark:bg-gray-800/90">
+  <UCard class="card-elevated group overflow-hidden border border-gray-200 dark:border-gray-700 transition-all duration-300 dark:bg-gray-800/10">
     <NuxtLink :to="`/actualites/${article.slug}`" class="flex flex-col">
       <!-- Image container with overlay -->
       <div class="relative h-48 w-full overflow-hidden sm:h-56">

@@ -171,7 +171,7 @@
             </label>
 
             <!-- Fichier sélectionné -->
-            <div v-if="form.attachment" class="flex items-center justify-between bg-gray-100 dark:bg-gray-800 p-3 rounded-lg">
+            <div v-if="form.attachment" class="flex items-center justify-between bg-gray-100 dark:bg-gray-800/10 p-3 rounded-lg">
               <div class="flex items-center gap-2 min-w-0">
                 <UIcon name="i-heroicons-photo" class="h-4 w-4 shrink-0 text-gray-500" />
                 <span class="text-xs truncate">{{ form.attachment.name }}</span>

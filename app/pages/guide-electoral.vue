@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-gray-950 pb-20">
+  <div class="min-h-screen bg-gray-50 dark:bg-background pb-20">
     <div class="hidden md:block max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
       <UBreadcrumb
         :links="[
@@ -53,7 +53,7 @@
           class="px-3 py-1 rounded-full text-xs font-semibold transition-colors border"
           :class="selectedTypeElection === null
             ? 'bg-primary text-white border-primary'
-            : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-primary'"
+            : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-primary'"
           @click="selectedTypeElection = null"
         >
           Tous
@@ -64,7 +64,7 @@
           class="px-3 py-1 rounded-full text-xs font-semibold transition-colors border"
           :class="selectedTypeElection === type.value
             ? 'bg-primary text-white border-primary'
-            : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-primary'"
+            : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-primary'"
           @click="selectedTypeElection = type.value"
         >
           {{ type.label }}
@@ -77,7 +77,7 @@
           class="px-3 py-1 rounded-full text-xs font-semibold transition-colors border"
           :class="selectedLangue === null
             ? 'bg-primary text-white border-primary'
-            : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-primary'"
+            : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-primary'"
           @click="selectedLangue = null"
         >
           Toutes
@@ -88,7 +88,7 @@
           class="px-3 py-1 rounded-full text-xs font-semibold transition-colors border"
           :class="selectedLangue === langue.value
             ? 'bg-primary text-white border-primary'
-            : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-primary'"
+            : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-primary'"
           @click="selectedLangue = langue.value"
         >
           {{ langue.label }}
@@ -107,7 +107,7 @@
       <!-- Les deux types → Tabs -->
       <div
         v-else-if="displayMode === 'tabs'"
-        class="sticky top-0 z-30 bg-gray-50 dark:bg-gray-950 md:relative md:z-auto md:bg-transparent dark:md:bg-transparent"
+        class="sticky top-0 z-30 bg-gray-50 dark:bg-background md:relative md:z-auto md:bg-transparent dark:md:bg-transparent"
       >
         <UTabs :items="staticTabs" class="w-full">
           <template #default="{ item, selected }">
@@ -126,7 +126,7 @@
                   multiple
                 >
                   <template #default="{ item, open }">
-                    <UButton variant="ghost" color="gray" class="w-full border-b border-gray-100 dark:border-gray-800 rounded-none px-0 py-4">
+                    <UButton variant="ghost" color="gray" class="w-full border-b border-gray-100 dark:border-gray-700 rounded-none px-0 py-4">
                       <div class="flex items-center gap-3 w-full">
                         <UIcon name="i-heroicons-document-text" class="w-5 h-5 text-primary shrink-0" />
                         <span class="text-sm font-bold text-gray-900 dark:text-white text-left flex-1">{{ item.label }}</span>
@@ -148,10 +148,10 @@
                 <div
                   v-for="entry in videoItems"
                   :key="entry.id"
-                  class="group cursor-pointer rounded-xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all duration-300 active:scale-[0.98]"
+                  class="group cursor-pointer rounded-xl overflow-hidden bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all duration-300 active:scale-[0.98]"
                   @click="selectedVideo = entry"
                 >
-                  <div class="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-700">
+                  <div class="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-900">
                     <img
                       v-if="getYouTubeVideoId(entry.url_youtube!)"
                       :src="`https://img.youtube.com/vi/${getYouTubeVideoId(entry.url_youtube!)}/maxresdefault.jpg`"
@@ -184,7 +184,7 @@
             multiple
           >
             <template #default="{ item, open }">
-              <UButton variant="ghost" color="gray" class="w-full border-b border-gray-100 dark:border-gray-800 rounded-none px-0 py-4">
+              <UButton variant="ghost" color="gray" class="w-full border-b border-gray-100 dark:border-gray-700 rounded-none px-0 py-4">
                 <div class="flex items-center gap-3 w-full">
                   <UIcon name="i-heroicons-document-text" class="w-5 h-5 text-primary shrink-0" />
                   <span class="text-sm font-bold text-gray-900 dark:text-white text-left flex-1">{{ item.label }}</span>
@@ -205,10 +205,10 @@
           <div
             v-for="entry in videoItems"
             :key="entry.id"
-            class="group cursor-pointer rounded-xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all duration-300 active:scale-[0.98]"
+            class="group cursor-pointer rounded-xl overflow-hidden bg-white dark:bg-gray-800/10 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all duration-300 active:scale-[0.98]"
             @click="selectedVideo = entry"
           >
-            <div class="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-700">
+            <div class="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-900">
               <img
                 v-if="getYouTubeVideoId(entry.url_youtube!)"
                 :src="`https://img.youtube.com/vi/${getYouTubeVideoId(entry.url_youtube!)}/maxresdefault.jpg`"

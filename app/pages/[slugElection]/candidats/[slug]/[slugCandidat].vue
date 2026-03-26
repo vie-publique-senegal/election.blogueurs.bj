@@ -14,11 +14,11 @@
     </div>
 
     <!-- Mobile back button -->
-    <div class="md:hidden sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm dark:border-gray-800 dark:bg-gray-900/95">
+    <div class="md:hidden sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm dark:border-gray-700 dark:bg-background/95">
       <div class="max-w-5xl mx-auto px-4 flex items-center gap-3 py-3">
         <NuxtLink
           :to="ticketPath"
-          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 active:scale-95 dark:bg-gray-800 dark:text-gray-400"
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 active:scale-95 dark:bg-gray-800/10 dark:text-gray-400"
           aria-label="Retour"
         >
           <UIcon name="i-heroicons-arrow-left" class="h-4 w-4" />
@@ -30,12 +30,12 @@
     <div class="px-4 sm:px-6 lg:px-8 mx-auto max-w-5xl mt-6 sm:mt-8">
       <!-- Loading -->
       <div v-if="loading" class="space-y-6">
-        <div class="h-8 w-48 bg-gray-200 dark:bg-gray-800 animate-pulse rounded-xl" />
-        <div class="h-[500px] w-full bg-gray-200 dark:bg-gray-800 animate-pulse rounded-3xl" />
+        <div class="h-8 w-48 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-xl" />
+        <div class="h-[500px] w-full bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-3xl" />
       </div>
 
       <!-- Not found -->
-      <div v-else-if="!candidate" class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-50 dark:bg-gray-900 rounded-3xl">
+      <div v-else-if="!candidate" class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-50 dark:bg-background rounded-3xl">
         Candidat introuvable
       </div>
 
@@ -45,7 +45,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           <!-- Photo -->
           <div class="lg:col-span-1">
-            <div class="relative aspect-[3/4] w-full max-w-xs mx-auto overflow-hidden rounded-3xl shadow-2xl bg-gray-100 dark:bg-gray-800">
+            <div class="relative aspect-[3/4] w-full max-w-xs mx-auto overflow-hidden rounded-3xl shadow-2xl bg-gray-100 border border-gray-200 dark:border-gray-700 dark:bg-gray-800/10">
               <CmsImage
                 v-if="candidate.photo"
                 :src="candidate.photo"
@@ -84,14 +84,14 @@
 
             <!-- Métadonnées -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div v-if="candidate.birthdate" class="flex items-start gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800">
+              <div v-if="candidate.birthdate" class="flex items-start gap-3 p-4 bg-gray-50 dark:bg-background rounded-2xl border border-gray-100 dark:border-gray-700">
                 <UIcon name="i-heroicons-calendar-days" class="h-5 w-5 text-primary shrink-0 mt-0.5" />
                 <div>
                   <p class="text-[9px] font-black uppercase tracking-widest text-gray-400">Date de naissance</p>
                   <p class="text-sm font-bold text-gray-900 dark:text-white mt-0.5">{{ formatDate(candidate.birthdate) }}</p>
                 </div>
               </div>
-              <div v-if="candidate.birthplace" class="flex items-start gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800">
+              <div v-if="candidate.birthplace" class="flex items-start gap-3 p-4 bg-gray-50 dark:bg-background rounded-2xl border border-gray-100 dark:border-gray-700">
                 <UIcon name="i-heroicons-map-pin" class="h-5 w-5 text-primary shrink-0 mt-0.5" />
                 <div>
                   <p class="text-[9px] font-black uppercase tracking-widest text-gray-400">Lieu de naissance</p>
@@ -107,7 +107,7 @@
                 :href="candidate.twitter"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-[#1DA1F2]/10 hover:text-[#1DA1F2] transition-colors"
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800/10 text-gray-600 dark:text-gray-400 hover:bg-[#1DA1F2]/10 hover:text-[#1DA1F2] transition-colors"
                 aria-label="X / Twitter"
               >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -119,7 +119,7 @@
                 :href="candidate.facebook"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-[#1877F2]/10 hover:text-[#1877F2] transition-colors"
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800/10 text-gray-600 dark:text-gray-400 hover:bg-[#1877F2]/10 hover:text-[#1877F2] transition-colors"
                 aria-label="Facebook"
               >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -131,7 +131,7 @@
                 :href="candidate.linkedin"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-[#0A66C2]/10 hover:text-[#0A66C2] transition-colors"
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800/10 text-gray-600 dark:text-gray-400 hover:bg-[#0A66C2]/10 hover:text-[#0A66C2] transition-colors"
                 aria-label="LinkedIn"
               >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -146,7 +146,7 @@
         <section v-if="candidate.biography" class="space-y-3">
           <div class="flex items-center gap-3">
             <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-gray-900 dark:text-white">Biographie</h2>
-            <div class="h-px flex-1 bg-gray-100 dark:bg-gray-800" />
+            <div class="h-px flex-1 bg-gray-100 dark:bg-gray-800/10" />
           </div>
           <div class="prose prose-sm dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 leading-relaxed" v-html="candidate.biography" />
         </section>
@@ -155,9 +155,9 @@
         <section v-if="candidate.portrait" class="space-y-3">
           <div class="flex items-center gap-3">
             <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-gray-900 dark:text-white">Portrait</h2>
-            <div class="h-px flex-1 bg-gray-100 dark:bg-gray-800" />
+            <div class="h-px flex-1 bg-gray-100 dark:bg-gray-800/10" />
           </div>
-          <div class="rounded-2xl bg-gray-50 dark:bg-gray-900 p-5 border border-gray-100 dark:border-gray-800">
+          <div class="rounded-2xl bg-gray-50 dark:bg-background p-5 border border-gray-100 dark:border-gray-700">
             <div
               class="prose prose-sm dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 leading-relaxed"
               v-html="candidate.portrait"

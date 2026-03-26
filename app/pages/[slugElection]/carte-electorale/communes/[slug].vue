@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+  <div class="min-h-screen bg-gray-50 dark:bg-background">
     <div v-if="pending" class="flex items-center justify-center min-h-screen">
       <UIcon name="i-heroicons-arrow-path" class="w-8 h-8 text-primary animate-spin" />
     </div>
@@ -79,8 +79,8 @@
       </div>
 
       <div class="max-w-7xl mx-auto px-4 pb-8">
-        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
-          <div class="grid grid-cols-12 gap-2 px-4 py-3 bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600 text-[10px] font-black text-gray-500 uppercase tracking-wider">
+        <div class="bg-white dark:bg-gray-800/10 rounded-2xl shadow-xl overflow-hidden">
+          <div class="grid grid-cols-12 gap-2 px-4 py-3 bg-gray-50 dark:bg-gray-800/10 border-b border-gray-200 dark:border-gray-600 text-[10px] font-black text-gray-500 uppercase tracking-wider">
             <div class="col-span-5">Arrondissement</div>
             <div class="col-span-2 text-right cursor-pointer hover:text-gray-900" @click="toggleSort('inscrits')">
               Inscrits {{ sortIcon('inscrits') }}
@@ -125,7 +125,7 @@
               <!-- Accordion : villages / quartiers -->
               <div
                 v-if="expandedSlug === arr.slug"
-                class="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700"
+                class="bg-gray-50 dark:bg-background/50 border-b border-gray-200 dark:border-gray-700"
               >
                 <div v-if="loadingVillages.has(arr.slug)" class="px-8 py-4 text-center">
                   <UIcon name="i-heroicons-arrow-path" class="w-5 h-5 text-gray-400 animate-spin" />
@@ -144,7 +144,7 @@
                   <div
                     v-for="village in villagesCache[arr.slug]"
                     :key="village.id"
-                    class="grid grid-cols-12 gap-2 py-2 border-b border-gray-100 dark:border-gray-800 last:border-b-0 text-sm"
+                    class="grid grid-cols-12 gap-2 py-2 border-b border-gray-100 dark:border-gray-700 last:border-b-0 text-sm"
                   >
                     <div class="col-span-5 text-gray-700 dark:text-gray-300 pl-2">{{ village?.nom ?? 'N/A' }}</div>
                     <div class="col-span-2 text-right text-gray-600 dark:text-gray-400">{{ formatNumber((village?.inscrits ?? 0)) }}</div>

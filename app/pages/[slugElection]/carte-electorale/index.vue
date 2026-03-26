@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+  <div class="min-h-screen bg-gray-50 dark:bg-background">
     <div class="hidden sm:block mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
       <UBreadcrumb
         :links="[
@@ -32,10 +32,10 @@
         <div
           v-for="n in 6"
           :key="`stats-skeleton-${n}`"
-          class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 animate-pulse"
+          class="bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 animate-pulse"
         >
-          <div class="h-6 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mx-auto mb-2" />
-          <div class="h-3 bg-gray-100 dark:bg-gray-700 rounded w-4/5 mx-auto" />
+          <div class="h-6 bg-gray-200 dark:bg-gray-800/10 rounded w-1/2 mx-auto mb-2" />
+          <div class="h-3 bg-gray-100 dark:bg-gray-800/10 rounded w-4/5 mx-auto" />
         </div>
       </div>
 
@@ -59,7 +59,7 @@
       <div v-else class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
         <NuxtLink
           :to="`${mapBasePath}/departements`"
-          class="relative bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center hover:shadow-xl transition-all group"
+          class="relative bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center hover:shadow-xl transition-all group"
         >
           <UIcon
             name="i-heroicons-arrow-top-right-on-square"
@@ -72,7 +72,7 @@
         </NuxtLink>
         <NuxtLink
           :to="`${mapBasePath}/communes`"
-          class="relative bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center hover:shadow-xl transition-all group"
+          class="relative bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center hover:shadow-xl transition-all group"
         >
           <UIcon
             name="i-heroicons-arrow-top-right-on-square"
@@ -85,7 +85,7 @@
         </NuxtLink>
         <NuxtLink
           :to="`${mapBasePath}/circonscriptions`"
-          class="relative bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center hover:shadow-xl transition-all group"
+          class="relative bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center hover:shadow-xl transition-all group"
         >
           <UIcon
             name="i-heroicons-arrow-top-right-on-square"
@@ -96,24 +96,23 @@
             Circonscriptions
           </div>
         </NuxtLink>
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center">
+        <div class="bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center">
           <div class="text-2xl font-black text-gray-900 dark:text-white">{{ formatNumber(totalInscrits ?? 0) }}</div>
           <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Électeurs inscrits</div>
         </div>
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center">
+        <div class="bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center">
           <div class="text-2xl font-black text-gray-900 dark:text-white">{{ formatNumber(totalBureaux ?? 0) }}</div>
           <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Bureaux de vote</div>
         </div>
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 text-center">
+        <div class="bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center">
           <div class="text-2xl font-black text-gray-900 dark:text-white">{{ (percentFemmesTotal || 0).toFixed(1) }}%</div>
           <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Femmes</div>
         </div>
       </div>
     </div>
 
-    <!-- Map Section -->
     <div class="max-w-7xl mx-auto px-4 py-8">
-      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
+      <div class="bg-white dark:bg-gray-800/10 rounded-2xl shadow-xl overflow-hidden border border-gray-200 dark:border-gray-700">
         <div class="p-4 border-b border-gray-100 dark:border-gray-700">
           <h2 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider">
             Carte interactive
@@ -125,7 +124,7 @@
         <div class="h-[600px]">
           <div
             v-if="pendingDepartements || pendingCommunes"
-            class="h-full flex flex-col items-center justify-center text-center px-6 bg-gray-100 dark:bg-gray-700"
+            class="h-full flex flex-col items-center justify-center text-center px-6 bg-gray-100 dark:bg-gray-800/10"
           >
             <UIcon name="i-heroicons-arrow-path" class="w-8 h-8 text-gray-400 animate-spin mb-2" />
             <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">
@@ -137,7 +136,7 @@
           </div>
           <div
             v-else-if="departementsError || communesError"
-            class="h-full flex flex-col items-center justify-center text-center px-6 bg-gray-100 dark:bg-gray-700"
+            class="h-full flex flex-col items-center justify-center text-center px-6 bg-gray-100 dark:bg-gray-800/10"
           >
             <UIcon name="i-heroicons-exclamation-triangle" class="w-8 h-8 text-amber-500 mb-2" />
             <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">
@@ -155,7 +154,7 @@
             />
             <div
               v-else
-              class="h-full flex flex-col items-center justify-center text-center px-6 bg-gray-100 dark:bg-gray-700"
+              class="h-full flex flex-col items-center justify-center text-center px-6 bg-gray-100 dark:bg-gray-800/10"
             >
               <UIcon name="i-heroicons-map" class="w-8 h-8 text-gray-400 mb-2" />
               <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">
@@ -166,7 +165,7 @@
               </p>
             </div>
             <template #fallback>
-              <div class="h-full flex items-center justify-center bg-gray-100 dark:bg-gray-700">
+              <div class="h-full flex items-center justify-center bg-gray-100 dark:bg-gray-800/10">
                 <UIcon name="i-heroicons-arrow-path" class="w-8 h-8 text-gray-400 animate-spin" />
               </div>
             </template>
@@ -187,12 +186,12 @@
         <div
           v-for="n in 8"
           :key="`dept-list-skeleton-${n}`"
-          class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-4 animate-pulse"
+          class="bg-white dark:bg-gray-800/10 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 p-4 animate-pulse"
         >
-          <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-2/3 mb-4" />
+          <div class="h-4 bg-gray-200 dark:bg-gray-800/10 rounded w-2/3 mb-4" />
           <div class="grid grid-cols-2 gap-2">
-            <div class="h-14 bg-gray-100 dark:bg-gray-700 rounded-lg" />
-            <div class="h-14 bg-gray-100 dark:bg-gray-700 rounded-lg" />
+            <div class="h-14 bg-gray-100 dark:bg-gray-800/10 rounded-lg" />
+            <div class="h-14 bg-gray-100 dark:bg-gray-800/10 rounded-lg" />
           </div>
         </div>
       </div>
@@ -208,7 +207,7 @@
           v-for="dept in departements"
           :key="dept.id"
           :to="`${mapBasePath}/departements/${dept.slug}`"
-          class="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-all p-4 group"
+          class="bg-white dark:bg-gray-800/10 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all p-4 group"
         >
           <div class="flex items-center justify-between mb-3">
             <h3 class="font-bold text-gray-900 dark:text-white group-hover:text-green-600 transition-colors">
@@ -220,13 +219,13 @@
             />
           </div>
           <div class="grid grid-cols-2 gap-2 text-center">
-            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2">
+            <div class="bg-gray-50 dark:bg-gray-800/10 rounded-lg py-2">
               <div class="text-sm font-bold text-gray-900 dark:text-white">
                 {{ formatNumber(dept.inscrits) }}
               </div>
               <div class="text-[9px] text-gray-500 uppercase">Inscrits</div>
             </div>
-            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg py-2">
+            <div class="bg-gray-50 dark:bg-gray-800/10 rounded-lg py-2">
               <div class="text-sm font-bold text-gray-900 dark:text-white">
                 {{ dept.nb_commune }}
               </div>

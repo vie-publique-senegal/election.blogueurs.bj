@@ -167,6 +167,15 @@ const statusLabels: Record<string, string> = {
 
 const translateStatus = (status: string) => statusLabels[status] ?? status;
 
+useSchemaOrg([
+  defineEvent({
+    name: () => election.value ? `${election.value.name} ${election.value.year}` : undefined,
+    description: () => election.value?.description,
+    startDate: () => election.value?.election_date,
+    endDate: () => election.value?.election_date_round_2 || election.value?.election_date,
+  }),
+])
+
 watchEffect(() => {
   if (!election.value) return;
   useSeoMeta({
@@ -174,6 +183,11 @@ watchEffect(() => {
     description: election.value.description || `Détails de l'élection ${election.value.name} au Bénin.`,
     ogTitle: `${election.value.name} ${election.value.year}`,
     ogDescription: election.value.description || `Calendrier, candidats et statistiques de l'${election.value.name}.`,
+  });
+  defineOgImageComponent('ElectionBenin', {
+    title: `${election.value.name} ${election.value.year}`,
+    label: election.value.type || 'Élection',
+    meta: `Bénin ${election.value.year}`,
   });
 });
 </script>

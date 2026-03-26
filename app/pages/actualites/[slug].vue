@@ -67,13 +67,27 @@ const formatDate = (dateString: string) => {
   });
 };
 
+useSchemaOrg([
+  defineArticle({
+    headline: () => article.value?.title,
+    description: () => article.value?.description || article.value?.title,
+    datePublished: () => article.value?.date_published,
+    articleSection: () => article.value?.category?.name,
+  }),
+])
+
 watchEffect(() => {
   if (!article.value) return;
   useSeoMeta({
     title: `${article.value.title} | Actualités — Élections Bénin 2026`,
-    description: article.value.title,
+    description: article.value.description || article.value.title,
     ogTitle: article.value.title,
-    ogDescription: `Lire l'article complet sur les élections du Bénin.`,
+    ogDescription: article.value.description || `Lire l'article complet sur les élections du Bénin.`,
+  });
+  defineOgImageComponent('ElectionBenin', {
+    title: article.value.title,
+    label: article.value.category?.name || 'Actualité',
+    meta: article.value.date_published?.split('T')[0],
   });
 });
 </script>

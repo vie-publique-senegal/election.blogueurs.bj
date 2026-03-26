@@ -28,11 +28,59 @@ export default defineNuxtConfig({
     '@vueuse/nuxt',
     '@nuxtjs/leaflet',
     'nuxt-gtag',
+    '@nuxtjs/seo',
   ],
 
   gtag: {
     enabled: process.env.NODE_ENV === 'production',
     id: process.env.NUXT_PUBLIC_GTAG_ID,
+  },
+
+  // SEO — source de vérité pour l'URL, le nom et la locale
+  site: {
+    url: 'https://election.blogueurs.bj',
+    name: 'Guide Électoral Bénin',
+    defaultLocale: 'fr',
+  },
+
+  // Robots.txt 
+  // blockNonSeoBots: false => les crawlers LLM (GPTBot, Claude-Web, Perplexity…)
+  //   sont autorisés pour le GEO (Generative Engine Optimization).
+  // Note : on ne bloque PAS /api/ en entier (faux positif pour apps SSR) —
+  //   on bloque uniquement les routes sensibles (auth, uploads, mutations).
+  robots: {
+    blockNonSeoBots: false,
+    groups: [
+      {
+        userAgent: ['*'],
+        disallow: [
+          '/maintenance',
+          '/api/auth/',
+          '/api/pvs/upload',
+          '/api/incidents/create',
+        ],
+      },
+    ],
+  },
+
+  // Sitemap XML dynamique
+  // Les routes statiques sont auto-découvertes par @nuxtjs/sitemap.
+  // Les routes dynamiques (élections, candidats, actualités, docs) sont
+  // générées via des endpoints dédiés qui interrogent Directus.
+  sitemap: {
+    exclude: [
+      '/maintenance',
+      '/candidats',
+      '/candidats/**',
+      '/carte-electorale',
+      '/carte-electorale/**',
+    ],
+    sources: [
+      '/api/sitemap/elections',
+      '/api/sitemap/candidates',
+      '/api/sitemap/news',
+      '/api/sitemap/documents',
+    ],
   },
 
   css: ['~/assets/css/main.css'],

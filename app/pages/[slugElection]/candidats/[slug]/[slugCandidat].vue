@@ -247,6 +247,20 @@ const hasSocial = computed(() =>
   !!(candidate.value?.twitter || candidate.value?.facebook || candidate.value?.linkedin)
 );
 
+useSchemaOrg([
+  definePerson({
+    name: () => candidateName.value || undefined,
+    birthDate: () => candidate.value?.birthdate,
+    birthPlace: () => candidate.value?.birthplace,
+    jobTitle: () => candidateRole.value || undefined,
+    sameAs: () => [
+      candidate.value?.twitter,
+      candidate.value?.facebook,
+      candidate.value?.linkedin,
+    ].filter((v): v is string => !!v),
+  }),
+])
+
 const formatDate = (dateStr: string) => {
   if (!dateStr) return '';
   return new Date(dateStr).toLocaleDateString('fr-FR', {
@@ -265,6 +279,11 @@ watchEffect(() => {
     description: `Profil complet de ${name}, ${role.toLowerCase()} pour l'élection présidentielle 2026 au Bénin.`,
     ogTitle: `${name} — Présidentielle Bénin 2026`,
     ogDescription: `Découvrez le profil de ${name}, ${role.toLowerCase()}.`,
+  });
+  defineOgImageComponent('ElectionBenin', {
+    title: name,
+    label: role,
+    meta: candidate.value.list?.coalition?.acronym || candidate.value.list?.coalition?.name,
   });
 });
 </script>

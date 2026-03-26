@@ -47,7 +47,6 @@
 
     <!-- Filtres -->
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 space-y-3">
-      <!-- Type d'election -->
       <div v-if="availableTypeElections.length > 0" class="flex flex-wrap gap-2 items-center">
         <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400 shrink-0">Type :</span>
         <button
@@ -72,7 +71,6 @@
         </button>
       </div>
 
-      <!-- Langue -->
       <div v-if="availableLangues.length > 0" class="flex flex-wrap gap-2 items-center">
         <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400 shrink-0">Langue :</span>
         <button
@@ -98,117 +96,146 @@
       </div>
     </div>
 
-    <!-- Tabs -->
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 sticky top-0 z-30 bg-gray-50 dark:bg-gray-950 md:relative md:z-auto md:bg-transparent dark:md:bg-transparent">
-      <UTabs :items="tabs" class="w-full">
-        <template #default="{ item, selected }">
-          <div class="flex items-center gap-2 relative truncate">
-            <UIcon :name="item.iconName" class="w-4 h-4 shrink-0" />
-            <span class="truncate text-xs font-bold uppercase tracking-widest">{{ item.label }}</span>
-            <span v-if="selected" class="absolute -right-4 w-2 h-2 rounded-full bg-primary" />
-          </div>
-        </template>
+    <!-- Content area -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <!-- Tab 1: Guide textuel -->
-        <template #guide>
-          <div class="py-6 max-w-3xl mx-auto">
-            <!-- Loading -->
-            <div v-if="pending" class="space-y-3">
-              <USkeleton v-for="i in 4" :key="i" class="h-14 w-full rounded-xl" />
+      <!-- Loading -->
+      <div v-if="displayMode === 'loading'" class="py-6 space-y-3">
+        <USkeleton v-for="i in 4" :key="i" class="h-14 w-full rounded-xl" />
+      </div>
+
+      <!-- Les deux types → Tabs -->
+      <div
+        v-else-if="displayMode === 'tabs'"
+        class="sticky top-0 z-30 bg-gray-50 dark:bg-gray-950 md:relative md:z-auto md:bg-transparent dark:md:bg-transparent"
+      >
+        <UTabs :items="staticTabs" class="w-full">
+          <template #default="{ item, selected }">
+            <div class="flex items-center gap-2 relative truncate">
+              <UIcon :name="item.iconName" class="w-4 h-4 shrink-0" />
+              <span class="truncate text-xs font-bold uppercase tracking-widest">{{ item.label }}</span>
+              <span v-if="selected" class="absolute -right-4 w-2 h-2 rounded-full bg-primary" />
             </div>
+          </template>
 
-            <!-- Vide -->
-            <div v-else-if="guideItems.length === 0" class="flex flex-col items-center py-16 space-y-3">
-              <UIcon name="i-heroicons-book-open" class="w-10 h-10 text-gray-300 dark:text-gray-600" />
-              <p class="text-sm text-gray-500">Aucun contenu disponible pour ces filtres.</p>
-            </div>
-
-            <!-- Accordion dynamique -->
-            <div v-else class="divide-y divide-gray-100 dark:divide-gray-800">
-              <UAccordion
-                :items="guideItems.map((item) => ({ label: item.titre, slot: `guide-${item.id}`, icon: 'i-heroicons-document-text' }))"
-                multiple
-              >
-                <template #default="{ item, open }">
-                  <UButton
-                    variant="ghost"
-                    color="gray"
-                    class="w-full border-b border-gray-100 dark:border-gray-800 rounded-none px-0 py-4"
-                  >
-                    <div class="flex items-center gap-3 w-full">
-                      <UIcon name="i-heroicons-document-text" class="w-5 h-5 text-primary shrink-0" />
-                      <span class="text-sm font-bold text-gray-900 dark:text-white text-left flex-1">{{ item.label }}</span>
-                      <UIcon
-                        name="i-heroicons-chevron-down"
-                        class="w-4 h-4 text-gray-400 transition-transform duration-200 shrink-0"
-                        :class="{ 'rotate-180': open }"
-                      />
-                    </div>
-                  </UButton>
-                </template>
-
-                <template v-for="entry in guideItems" :key="entry.id" #[`guide-${entry.id}`]>
-                  <div class="prose prose-sm prose-gray dark:prose-invert max-w-none px-1 py-4" v-html="entry.description" />
-                </template>
-              </UAccordion>
-            </div>
-          </div>
-        </template>
-
-        <!-- Tab 2: Vidéos YouTube -->
-        <template #videos>
-          <div class="py-6">
-            <!-- Loading -->
-            <div v-if="pending" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <div v-for="i in 6" :key="i" class="rounded-xl overflow-hidden">
-                <div class="relative w-full" style="padding-bottom: 56.25%">
-                  <USkeleton class="absolute inset-0 w-full h-full" />
-                </div>
-                <USkeleton class="h-4 w-3/4 mt-2 mb-3 mx-2.5" />
+          <template #guide>
+            <div class="py-6 max-w-3xl mx-auto">
+              <div class="divide-y divide-gray-100 dark:divide-gray-800">
+                <UAccordion
+                  :items="guideItems.map((item) => ({ label: item.titre, slot: `guide-${item.id}`, icon: 'i-heroicons-document-text' }))"
+                  multiple
+                >
+                  <template #default="{ item, open }">
+                    <UButton variant="ghost" color="gray" class="w-full border-b border-gray-100 dark:border-gray-800 rounded-none px-0 py-4">
+                      <div class="flex items-center gap-3 w-full">
+                        <UIcon name="i-heroicons-document-text" class="w-5 h-5 text-primary shrink-0" />
+                        <span class="text-sm font-bold text-gray-900 dark:text-white text-left flex-1">{{ item.label }}</span>
+                        <UIcon name="i-heroicons-chevron-down" class="w-4 h-4 text-gray-400 transition-transform duration-200 shrink-0" :class="{ 'rotate-180': open }" />
+                      </div>
+                    </UButton>
+                  </template>
+                  <template v-for="entry in guideItems" :key="entry.id" #[`guide-${entry.id}`]>
+                    <div class="prose prose-sm prose-gray dark:prose-invert max-w-none px-1 py-4" v-html="entry.description" />
+                  </template>
+                </UAccordion>
               </div>
             </div>
+          </template>
 
-            <!-- Vide -->
-            <div v-else-if="videoItems.length === 0" class="flex flex-col items-center py-16 space-y-4">
-              <div class="h-20 w-20 rounded-2xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-                <UIcon name="i-heroicons-video-camera" class="w-10 h-10 text-gray-300 dark:text-gray-600" />
-              </div>
-              <h3 class="text-lg font-bold text-gray-900 dark:text-white">Aucune vidéo disponible</h3>
-              <p class="text-sm text-gray-500 max-w-md text-center">Aucune vidéo ne correspond aux filtres sélectionnés.</p>
-            </div>
-
-            <!-- Grille de vidéos YouTube -->
-            <div v-else class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <div
-                v-for="entry in videoItems"
-                :key="entry.id"
-                class="group cursor-pointer rounded-xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all duration-300 active:scale-[0.98]"
-                @click="selectedVideo = entry"
-              >
-                <!-- Thumbnail YouTube -->
-                <div class="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-700">
-                  <img
-                    v-if="getYouTubeVideoId(entry.url_youtube!)"
-                    :src="`https://img.youtube.com/vi/${getYouTubeVideoId(entry.url_youtube!)}/maxresdefault.jpg`"
-                    :alt="entry.titre"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                    @error="(e) => ((e.target as HTMLImageElement).src = `https://img.youtube.com/vi/${getYouTubeVideoId(entry.url_youtube!)}/hqdefault.jpg`)"
-                  />
-                  <div class="absolute inset-0 flex items-center justify-center">
-                    <div class="h-10 w-10 rounded-full bg-red-600 flex items-center justify-center shadow-lg opacity-90 group-hover:opacity-100 transition-opacity">
-                      <UIcon name="i-heroicons-play-solid" class="w-5 h-5 text-white ml-0.5" />
+          <template #videos>
+            <div class="py-6">
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div
+                  v-for="entry in videoItems"
+                  :key="entry.id"
+                  class="group cursor-pointer rounded-xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all duration-300 active:scale-[0.98]"
+                  @click="selectedVideo = entry"
+                >
+                  <div class="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-700">
+                    <img
+                      v-if="getYouTubeVideoId(entry.url_youtube!)"
+                      :src="`https://img.youtube.com/vi/${getYouTubeVideoId(entry.url_youtube!)}/maxresdefault.jpg`"
+                      :alt="entry.titre"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                      @error="(e) => ((e.target as HTMLImageElement).src = `https://img.youtube.com/vi/${getYouTubeVideoId(entry.url_youtube!)}/hqdefault.jpg`)"
+                    />
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <div class="h-10 w-10 rounded-full bg-red-600 flex items-center justify-center shadow-lg opacity-90 group-hover:opacity-100 transition-opacity">
+                        <UIcon name="i-heroicons-play-solid" class="w-5 h-5 text-white ml-0.5" />
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div class="p-2.5">
-                  <h4 class="text-xs font-bold text-gray-900 dark:text-white line-clamp-2 leading-snug">{{ entry.titre }}</h4>
+                  <div class="p-2.5">
+                    <h4 class="text-xs font-bold text-gray-900 dark:text-white line-clamp-2 leading-snug">{{ entry.titre }}</h4>
+                  </div>
                 </div>
               </div>
             </div>
+          </template>
+        </UTabs>
+      </div>
+
+      <!-- Uniquement des articles guide (pas de vidéos) -->
+      <div v-else-if="displayMode === 'guide-only'" class="py-6 max-w-3xl mx-auto">
+        <div class="divide-y divide-gray-100 dark:divide-gray-800">
+          <UAccordion
+            :items="guideItems.map((item) => ({ label: item.titre, slot: `guide-${item.id}`, icon: 'i-heroicons-document-text' }))"
+            multiple
+          >
+            <template #default="{ item, open }">
+              <UButton variant="ghost" color="gray" class="w-full border-b border-gray-100 dark:border-gray-800 rounded-none px-0 py-4">
+                <div class="flex items-center gap-3 w-full">
+                  <UIcon name="i-heroicons-document-text" class="w-5 h-5 text-primary shrink-0" />
+                  <span class="text-sm font-bold text-gray-900 dark:text-white text-left flex-1">{{ item.label }}</span>
+                  <UIcon name="i-heroicons-chevron-down" class="w-4 h-4 text-gray-400 transition-transform duration-200 shrink-0" :class="{ 'rotate-180': open }" />
+                </div>
+              </UButton>
+            </template>
+            <template v-for="entry in guideItems" :key="entry.id" #[`guide-${entry.id}`]>
+              <div class="prose prose-sm prose-gray dark:prose-invert max-w-none px-1 py-4" v-html="entry.description" />
+            </template>
+          </UAccordion>
+        </div>
+      </div>
+
+      <!-- Uniquement des vidéos (pas d'articles guide) -->
+      <div v-else-if="displayMode === 'videos-only'" class="py-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div
+            v-for="entry in videoItems"
+            :key="entry.id"
+            class="group cursor-pointer rounded-xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all duration-300 active:scale-[0.98]"
+            @click="selectedVideo = entry"
+          >
+            <div class="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-700">
+              <img
+                v-if="getYouTubeVideoId(entry.url_youtube!)"
+                :src="`https://img.youtube.com/vi/${getYouTubeVideoId(entry.url_youtube!)}/maxresdefault.jpg`"
+                :alt="entry.titre"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+                @error="(e) => ((e.target as HTMLImageElement).src = `https://img.youtube.com/vi/${getYouTubeVideoId(entry.url_youtube!)}/hqdefault.jpg`)"
+              />
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="h-10 w-10 rounded-full bg-red-600 flex items-center justify-center shadow-lg opacity-90 group-hover:opacity-100 transition-opacity">
+                  <UIcon name="i-heroicons-play-solid" class="w-5 h-5 text-white ml-0.5" />
+                </div>
+              </div>
+            </div>
+            <div class="p-2.5">
+              <h4 class="text-xs font-bold text-gray-900 dark:text-white line-clamp-2 leading-snug">{{ entry.titre }}</h4>
+            </div>
           </div>
-        </template>
-      </UTabs>
+        </div>
+      </div>
+
+      <!-- Aucun contenu (après chargement) -->
+      <div v-else class="flex flex-col items-center py-16 space-y-3">
+        <UIcon name="i-heroicons-document-magnifying-glass" class="w-10 h-10 text-gray-300 dark:text-gray-600" />
+        <p class="text-sm text-gray-500">Aucun contenu disponible pour le moment.</p>
+      </div>
+
     </div>
   </div>
 </template>
@@ -222,6 +249,11 @@ const selectedTypeElection = ref<string | null>(null)
 const selectedLangue = ref<string | null>(null)
 
 const selectedVideo = ref<ElectoralGuideItem | null>(null)
+
+const staticTabs = [
+  { label: 'Guide', slot: 'guide', iconName: 'i-heroicons-book-open' },
+  { label: 'Vidéos', slot: 'videos', iconName: 'i-heroicons-video-camera' },
+]
 
 function getYouTubeVideoId(url: string): string | null {
   if (!url) return null
@@ -245,10 +277,23 @@ const videoItems = computed(() =>
   filteredItems.value.filter((item) => item.url_youtube && item.url_youtube.trim() !== '')
 )
 
-const tabs = [
-  { label: 'Guide', slot: 'guide', iconName: 'i-heroicons-book-open' },
-  { label: 'Vidéos', slot: 'videos', iconName: 'i-heroicons-video-camera' },
-]
+/**
+ * displayMode détermine le rendu selon le contenu disponible après filtrage :
+ * - 'loading'     : fetch en cours
+ * - 'tabs'        : guide ET vidéos disponibles → afficher les deux onglets
+ * - 'guide-only'  : guide uniquement → accordion direct, pas de tabs
+ * - 'videos-only' : vidéos uniquement → grille directe, pas de tabs
+ * - 'empty'       : aucun contenu pour les filtres actifs
+ */
+const displayMode = computed<'loading' | 'tabs' | 'guide-only' | 'videos-only' | 'empty'>(() => {
+  if (pending.value) return 'loading'
+  const hasGuide = guideItems.value.length > 0
+  const hasVideos = videoItems.value.length > 0
+  if (hasGuide && hasVideos) return 'tabs'
+  if (hasGuide) return 'guide-only'
+  if (hasVideos) return 'videos-only'
+  return 'empty'
+})
 
 useSeoMeta({
   title: 'Guide Électoral — Élections Bénin 2026',

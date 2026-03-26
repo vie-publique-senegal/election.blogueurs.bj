@@ -76,6 +76,8 @@ useSchemaOrg([
   }),
 ])
 
+const { public: { directusUrl } } = useRuntimeConfig()
+
 watchEffect(() => {
   if (!article.value) return;
   useSeoMeta({
@@ -84,10 +86,15 @@ watchEffect(() => {
     ogTitle: article.value.title,
     ogDescription: article.value.description || `Lire l'article complet sur les élections du Bénin.`,
   });
-  defineOgImageComponent('ElectionBenin', {
-    title: article.value.title,
-    label: article.value.category?.name || 'Actualité',
-    meta: article.value.date_published?.split('T')[0],
-  });
+  if (article.value.cover_image) {
+    const img = `${directusUrl}/assets/${article.value.cover_image}?width=1200&height=630&fit=cover`
+    useSeoMeta({ ogImage: img, twitterImage: img })
+  } else {
+    defineOgImageComponent('ElectionBenin', {
+      title: article.value.title,
+      label: article.value.category?.name || 'Actualité',
+      meta: article.value.date_published?.split('T')[0],
+    })
+  }
 });
 </script>

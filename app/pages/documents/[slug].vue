@@ -216,6 +216,8 @@ const renderedContent = computed(() => {
   return html;
 });
 
+const { public: { directusUrl } } = useRuntimeConfig()
+
 watchEffect(() => {
   if (!document.value) return;
   useSeoMeta({
@@ -224,6 +226,16 @@ watchEffect(() => {
     ogTitle: document.value.title,
     ogDescription: document.value.description || 'Document officiel des élections du Bénin.',
   });
+  if (document.value.cover_image) {
+    const img = `${directusUrl}/assets/${document.value.cover_image}?width=1200&height=630&fit=cover`
+    useSeoMeta({ ogImage: img, twitterImage: img })
+  } else {
+    defineOgImageComponent('ElectionBenin', {
+      title: document.value.title,
+      label: (document.value as any).type || 'Document',
+      meta: formattedDate.value,
+    })
+  }
 });
 </script>
 

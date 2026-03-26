@@ -270,6 +270,8 @@ const formatDate = (dateStr: string) => {
   });
 };
 
+const { public: { directusUrl } } = useRuntimeConfig()
+
 watchEffect(() => {
   if (!candidate.value) return;
   const name = candidateName.value;
@@ -280,10 +282,15 @@ watchEffect(() => {
     ogTitle: `${name} — Présidentielle Bénin 2026`,
     ogDescription: `Découvrez le profil de ${name}, ${role.toLowerCase()}.`,
   });
-  defineOgImageComponent('ElectionBenin', {
-    title: name,
-    label: role,
-    meta: candidate.value.list?.coalition?.acronym || candidate.value.list?.coalition?.name,
-  });
+  if (candidate.value.photo) {
+    const img = `${directusUrl}/assets/${candidate.value.photo}?width=1200&height=630&fit=cover`
+    useSeoMeta({ ogImage: img, twitterImage: img })
+  } else {
+    defineOgImageComponent('ElectionBenin', {
+      title: name,
+      label: role,
+      meta: candidate.value.list?.coalition?.acronym || candidate.value.list?.coalition?.name,
+    })
+  }
 });
 </script>

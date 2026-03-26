@@ -246,6 +246,16 @@ Fond dégradé bleu nuit → bleu profond + bande drapeau Bénin (vert / jaune /
 | `elections/[slug].vue` | type élection | nom + année | année |
 | `[slugCandidat].vue` | rôle (Président…) | nom complet | coalition |
 | `actualites/[slug].vue` | catégorie | titre article | date |
+| `documents/[slug].vue` | type document | titre | date publication |
+
+**Images Directus en priorité.** Quand une image est disponible dans le CMS, elle est
+utilisée directement à la place du template Satori (URL Directus + transformation `?width=1200&height=630&fit=cover`) :
+
+| Page | Champ image | Fallback si absent |
+|---|---|---|
+| `[slugCandidat].vue` | `candidate.photo` | Template `ElectionBenin` |
+| `actualites/[slug].vue` | `article.cover_image` | Template `ElectionBenin` |
+| `documents/[slug].vue` | `document.cover_image` | Template `ElectionBenin` |
 
 ### Prévisualiser en dev
 

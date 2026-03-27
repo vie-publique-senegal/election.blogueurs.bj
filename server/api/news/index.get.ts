@@ -10,6 +10,8 @@ export default cachedHandler(
     const offset = (page - 1) * limit;
     const searchValue = ((query.search as string) || "").trim();
     const featuredFilter = ((query.featured as string) || "").trim();
+    const categoryFilter = ((query.category as string) || "").trim();
+    const excludeIds = query.exclude ? String(query.exclude).split(',') : [];
     const sort = ALLOWED_NEWS_SORTS.includes(query.sortBy as string)
       ? (query.sortBy as string)
       : "-date_published";
@@ -19,6 +21,12 @@ export default cachedHandler(
       const filter: any = { status: { _eq: "published" } };
       if (featuredFilter === "true") {
         filter.featured = { _eq: true };
+      }
+      if (categoryFilter) {
+        filter.category = { slug: { _eq: categoryFilter } };
+      }
+      if (excludeIds.length > 0) {
+        filter.id = { _nin: excludeIds };
       }
 
       const [newsData, countData] = await Promise.all([

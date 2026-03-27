@@ -18,10 +18,10 @@
         <div class="flex items-center gap-3 py-3 md:hidden">
           <button
             @click="$router.back()"
-            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 active:scale-95 dark:bg-gray-800/10 dark:text-gray-400"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white text-gray-600 shadow-sm ring-1 ring-gray-100 transition-all hover:bg-gray-50 hover:shadow active:scale-95 dark:bg-gray-800/50 dark:text-gray-300 dark:ring-gray-700/50"
             aria-label="Retour"
           >
-            <UIcon name="i-heroicons-arrow-left" class="h-4 w-4" />
+            <UIcon name="i-heroicons-arrow-left" class="h-5 w-5" />
           </button>
           <div class="min-w-0 flex-1">
             <h1 v-if="document" class="line-clamp-2 text-xs font-semibold leading-tight text-gray-900 dark:text-white">{{ document.title }}</h1>
@@ -143,6 +143,42 @@
           </div>
         </aside>
       </div>
+
+      <!-- Documents similaires -->
+      <section v-if="relatedDocuments.length > 0" class="mt-16 border-t border-gray-200 pt-12 dark:border-gray-700">
+        <h2 class="mb-6 text-2xl font-bold text-gray-900 dark:text-white">
+          Documents similaires
+        </h2>
+        <div class="flex overflow-x-auto gap-4 pb-4 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:overflow-visible sm:pb-0 snap-x snap-mandatory hide-scrollbar">
+          <NuxtLink
+            v-for="related in relatedDocuments"
+            :key="related.id"
+            :to="`/documents/${related.slug || related.id}`"
+            class="snap-start shrink-0 w-[240px] sm:w-auto group overflow-hidden rounded-xl bg-white dark:bg-gray-800/10 shadow-sm border border-gray-100 dark:border-gray-700 transition-all hover:shadow-md active:scale-[0.98]"
+          >
+            <div class="aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-800/10">
+              <CmsImage
+                v-if="related.cover_image"
+                :src="related.cover_image"
+                :quality="40"
+                :alt="related.title"
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div v-else class="flex h-full w-full items-center justify-center">
+                <UIcon name="i-heroicons-document-text" class="h-10 w-10 text-gray-300 dark:text-gray-600" />
+              </div>
+            </div>
+            <div class="p-3">
+              <span v-if="related.type" class="mb-1 inline-block truncate max-w-full text-[9px] font-black uppercase tracking-widest text-accent">{{ formatType(related.type) }}</span>
+              <h3 class="line-clamp-2 text-xs font-semibold leading-snug text-gray-900 dark:text-white group-hover:text-accent sm:text-sm">{{ related.title }}</h3>
+              <time v-if="related.publish_date" :datetime="related.publish_date" class="mt-1.5 block text-[10px] text-gray-400 dark:text-gray-500">
+                {{ formatDate(related.publish_date) }}
+              </time>
+            </div>
+          </NuxtLink>
+        </div>
+      </section>
     </article>
 
     <!-- Not found -->
@@ -172,12 +208,22 @@
 </template>
 
 <script setup lang="ts">
-import { useDocuments } from '~/composables/useDocuments';
+import { useDocuments, useRelatedDocuments } from '~/composables/useDocuments';
 
 const route = useRoute();
 const { document, loading } = useDocuments({ id: route.params.slug as string });
 
+const { documents: relatedDocuments } = useRelatedDocuments(
+  computed(() => (document.value as any)?.type),
+  computed(() => document.value?.id),
+  3
+);
+
 const showPdfViewer = ref(false);
+
+const formatType = (type: string) => {
+  return type.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+};
 
 const formatDate = (dateString: string) => {
   if (!dateString) return '';
@@ -291,5 +337,13 @@ useHead(
 }
 .prose-document :deep(strong) {
   @apply font-semibold text-gray-900 dark:text-white;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 </style>

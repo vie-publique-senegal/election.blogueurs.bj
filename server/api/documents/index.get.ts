@@ -14,6 +14,7 @@ export default cachedHandler(
       : "-publish_date";
     const typeFilter = ((query.type as string) || "").trim();
     const featuredFilter = ((query.featured as string) || "").trim();
+    const excludeIdsQuery = query.exclude ? String(query.exclude).split(',') : [];
 
     try {
       const directus = getCmsClient();
@@ -31,11 +32,12 @@ export default cachedHandler(
         })
       );
       const excludedDocIds = [
-        ...new Set(
-          archivedJunctions
+        ...new Set([
+          ...archivedJunctions
             .map((j: any) => j.documents_id)
-            .filter(Boolean)
-        ),
+            .filter(Boolean),
+          ...excludeIdsQuery
+        ]),
       ];
 
       const filter: any = { status: { _eq: "published" } };

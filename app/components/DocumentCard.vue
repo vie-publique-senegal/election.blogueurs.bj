@@ -1,6 +1,6 @@
 <template>
   <UCard class="card-elevated group overflow-hidden border border-gray-200 dark:border-gray-700 transition-all duration-300 dark:bg-gray-800/10">
-    <NuxtLink :to="`/documents/${document.slug}`" class="flex items-start p-4 gap-4">
+    <NuxtLink :to="`/documents/${document.slug || document.id}`" class="flex items-start p-4 gap-4">
       <!-- Icon/Cover -->
       <div v-if="document.cover_image" class="relative h-28 w-20 flex-shrink-0 overflow-hidden rounded-lg shadow-md transition-transform duration-500 group-hover:scale-105">
         <CmsImage

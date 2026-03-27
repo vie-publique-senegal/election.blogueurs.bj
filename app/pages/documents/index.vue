@@ -185,7 +185,7 @@
         <!-- Grid View -->
         <div v-if="viewMode === 'grid'" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
           <component
-            :is="doc.slug ? NuxtLinkComp : 'a'"
+            :is="(doc.slug || doc.id) ? NuxtLinkComp : 'a'"
             v-for="doc in documents"
             :key="doc.id"
             v-bind="docLinkProps(doc)"
@@ -217,7 +217,7 @@
         <!-- List View -->
         <div v-else class="space-y-2">
           <component
-            :is="doc.slug ? NuxtLinkComp : 'a'"
+            :is="(doc.slug || doc.id) ? NuxtLinkComp : 'a'"
             v-for="doc in documents"
             :key="doc.id"
             v-bind="docLinkProps(doc)"
@@ -297,9 +297,9 @@ function setType(type: string) {
   setCurrentPage(1);
 }
 
-function docLinkProps(doc: { slug?: string; file?: string }) {
-  if (doc.slug) {
-    return { to: `/documents/${doc.slug}` };
+function docLinkProps(doc: { id: string; slug?: string; file?: string }) {
+  if (doc.slug || doc.id) {
+    return { to: `/documents/${doc.slug || doc.id}` };
   }
   if (doc.file) {
     return { href: `/cms/${doc.file}`, target: '_blank', rel: 'noopener noreferrer' };

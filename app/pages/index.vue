@@ -137,7 +137,7 @@
         Aucune actualité disponible pour le moment.
       </div>
 
-      <div class="flex justify-center pt-4">
+      <div v-if="latestNews.length > 0" class="flex justify-center pt-4">
         <UButton
           size="xl"
           color="gray"
@@ -224,7 +224,7 @@
         Aucun document officiel disponible pour le moment.
       </div>
 
-      <div class="flex justify-center pt-4">
+      <div v-if="latestDocs.filter(d => d.type !== 'pv').length > 0" class="flex justify-center pt-4">
         <UButton
           size="xl"
           color="gray"

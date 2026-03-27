@@ -1,4 +1,4 @@
-import { readItems } from "@directus/sdk";
+import { readItems, aggregate } from "@directus/sdk";
 
 const ALLOWED_DOC_SORTS = ["-publish_date", "publish_date", "title", "-title"];
 
@@ -49,18 +49,31 @@ export default cachedHandler(
         filter.featured = { _eq: true };
       }
 
-      const docsData = await directus.request(
-        readItems("documents", {
-          fields: ["id", "title", "slug", "publish_date", "file", "description", "type", "cover_image"],
-          filter,
-          limit,
-          offset,
-          sort: [sort],
-          ...(searchValue ? { search: searchValue } : {}),
-        })
-      );
+      const [docsData, countData] = await Promise.all([
+        directus.request(
+          readItems("documents", {
+            fields: ["id", "title", "slug", "publish_date", "file", "description", "type", "cover_image"],
+            filter,
+            limit,
+            offset,
+            sort: [sort],
+            ...(searchValue ? { search: searchValue } : {}),
+          })
+        ),
+        directus.request(
+          aggregate("documents", {
+            aggregate: { count: "*" },
+            query: {
+              filter,
+              ...(searchValue ? { search: searchValue } : {}),
+            },
+          })
+        )
+      ]);
 
-      return { data: docsData, total: docsData.length + offset };
+      const totalCount = Number(countData[0]?.count) || 0;
+
+      return { data: docsData, total: totalCount };
     } catch (error: any) {
       throw createError(
         safeErrorMessage(error, "Une erreur est survenue lors de la récupération des documents")

@@ -1,4 +1,4 @@
-import { readItems } from "@directus/sdk";
+import { readItems, aggregate } from "@directus/sdk";
 
 const ALLOWED_NEWS_SORTS = ["-date_published", "date_published", "title", "-title"];
 
@@ -21,22 +21,35 @@ export default cachedHandler(
         filter.featured = { _eq: true };
       }
 
-      const newsData = await directus.request(
-        readItems("news", {
-          fields: [
-            "id", "title", "slug", "date_published",
-            "cover_image", "tags", "featured",
-            "category.name", "category.slug",
-          ],
-          filter,
-          limit,
-          offset,
-          sort: [sort],
-          ...(searchValue ? { search: searchValue } : {}),
-        })
-      );
+      const [newsData, countData] = await Promise.all([
+        directus.request(
+          readItems("news", {
+            fields: [
+              "id", "title", "slug", "date_published",
+              "cover_image", "tags", "featured",
+              "category.name", "category.slug",
+            ],
+            filter,
+            limit,
+            offset,
+            sort: [sort],
+            ...(searchValue ? { search: searchValue } : {}),
+          })
+        ),
+        directus.request(
+          aggregate("news", {
+            aggregate: { count: "*" },
+            query: {
+              filter,
+              ...(searchValue ? { search: searchValue } : {}),
+            },
+          })
+        )
+      ]);
 
-      return { data: newsData, total: newsData.length + offset };
+      const totalCount = Number(countData[0]?.count) || 0;
+
+      return { data: newsData, total: totalCount };
     } catch (error: any) {
       throw createError(
         safeErrorMessage(error, "Une erreur est survenue lors de la récupération des actualités")

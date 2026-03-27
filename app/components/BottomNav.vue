@@ -182,6 +182,13 @@ const ALL_MENU_LINKS = computed<
   }[]
 >(() => [
   {
+    text: "Élections",
+    to: "/elections",
+    icon: "i-heroicons-archive-box",
+    description: "Liste des différentes élections",
+    flag: null,
+  },
+  {
     text: "Candidats",
     to: slugElection.value ? `/${slugElection.value}/candidats` : "/candidats",
     icon: "i-heroicons-user-group",

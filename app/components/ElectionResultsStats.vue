@@ -71,36 +71,15 @@
             <!-- Photos/Avatars -->
             <div class="flex -space-x-4 shrink-0 grow-0">
                <div
-                 class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-white dark:border-gray-800 overflow-hidden bg-gray-200 dark:bg-gray-700 z-20 cursor-zoom-in group/img"
-                 @click="zoomImage(ticket.president, ticket)"
+                 class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-white dark:border-gray-800 overflow-hidden bg-gray-200 dark:bg-gray-700 z-20 group/img"
                >
                  <CmsImage
                    v-if="ticket.president?.photo"
                    :src="ticket.president.photo"
-                   class="w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-110"
+                   class="w-full h-full object-cover"
                  />
                  <div v-else class="flex items-center justify-center h-full w-full" :style="{ backgroundColor: ticket.list.coalition?.color || '#94A3B8' }">
                     <span class="text-white font-black text-xs">{{ ticket.president?.last_name?.[0] || 'P' }}</span>
-                 </div>
-                 <div v-if="ticket.president?.photo" class="absolute inset-0 bg-black/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center">
-                   <UIcon name="i-heroicons-magnifying-glass-plus" class="text-white w-4 h-4" />
-                 </div>
-               </div>
-               <div
-                 v-if="ticket.vicePresident"
-                 class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-white dark:border-gray-800 overflow-hidden bg-gray-200 dark:bg-gray-700 z-10 cursor-zoom-in group/img"
-                 @click="zoomImage(ticket.vicePresident, ticket)"
-               >
-                 <CmsImage
-                   v-if="ticket.vicePresident?.photo"
-                   :src="ticket.vicePresident.photo"
-                   class="w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-110"
-                 />
-                 <div v-else class="flex items-center justify-center h-full w-full opacity-80" :style="{ backgroundColor: ticket.list.coalition?.color || '#94A3B8' }">
-                    <span class="text-white font-black text-[10px]">{{ ticket.vicePresident?.last_name?.[0] || 'V' }}</span>
-                 </div>
-                 <div v-if="ticket.vicePresident?.photo" class="absolute inset-0 bg-black/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center">
-                   <UIcon name="i-heroicons-magnifying-glass-plus" class="text-white w-4 h-4" />
                  </div>
                </div>
             </div>
@@ -134,39 +113,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Zoom Modal -->
-    <UModal v-model="isModalOpen" :ui="{ width: 'sm:max-w-md' }">
-      <div class="p-1 relative group">
-        <CmsImage
-          v-if="selectedCandidate?.photo"
-          :src="selectedCandidate.photo"
-          :alt="`${selectedCandidate?.first_name} ${selectedCandidate?.last_name}`"
-          class="w-full rounded-xl"
-        />
-        <div class="p-4 text-center">
-          <h4 class="text-lg font-black text-gray-900 dark:text-white">
-            {{ selectedCandidate?.first_name }} {{ selectedCandidate?.last_name }}
-          </h4>
-          <p class="text-xs font-bold uppercase tracking-widest mt-1" :class="isWinner ? 'text-primary' : 'text-gray-500 dark:text-gray-400'">
-            <template v-if="isWinner">
-              {{ selectedCandidate?.position === 1 ? 'Président' : 'Vice-Président' }}
-            </template>
-            <template v-else>
-              {{ selectedCandidate?.position === 1 ? 'Candidat à la Présidence' : 'Candidat à la Vice-Présidence' }}
-            </template>
-          </p>
-        </div>
-        <UButton
-          size="sm"
-          color="gray"
-          variant="ghost"
-          icon="i-heroicons-x-mark"
-          class="absolute top-4 right-4 bg-white/50 backdrop-blur-md rounded-full"
-          @click="isModalOpen = false"
-        />
-      </div>
-    </UModal>
   </div>
 </template>
 
@@ -193,19 +139,6 @@ const ticketsWithResults = computed(() =>
 
 const sortBy = ref<'voix' | 'pourcentage'>('pourcentage');
 const sortOrder = ref<'asc' | 'desc'>('desc');
-
-// Zoom state
-const isModalOpen = ref(false);
-const selectedCandidate = ref<any>(null);
-const isWinner = ref(false);
-
-const zoomImage = (candidate: any, ticket: any) => {
-  if (!candidate?.photo) return;
-  selectedCandidate.value = candidate;
-  // A ticket is winner if it's the first one in sorted list (desc) and has votes
-  isWinner.value = sortedTickets.value[0]?.list?.id === ticket?.list?.id;
-  isModalOpen.value = true;
-};
 
 const totalVotes = computed(() =>
   ticketsWithResults.value.reduce((acc, t) => acc + (t.list?.coalition?.voix || 0), 0)

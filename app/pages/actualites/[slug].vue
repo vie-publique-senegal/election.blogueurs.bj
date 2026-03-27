@@ -1,14 +1,27 @@
 <template>
   <div class="py-12 px-4 sm:px-6 lg:px-8 mx-auto max-w-4xl space-y-8">
     <!-- Breadcrumb -->
-    <UBreadcrumb
-      :links="[
-        { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
-        { label: 'Actualités', to: '/actualites' },
-        { label: 'Article' },
-      ]"
-      class="pt-2 text-xs"
-    />
+    <div class="hidden md:block">
+      <UBreadcrumb
+        :links="[
+          { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
+          { label: 'Actualités', to: '/actualites' },
+          { label: article?.title || 'Article' },
+        ]"
+        class="pt-2 text-xs"
+      />
+    </div>
+
+    <!-- Mobile back button -->
+    <div class="md:hidden">
+      <button
+        @click="$router.back()"
+        class="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 active:scale-95 dark:bg-gray-800/10 dark:text-gray-400"
+        aria-label="Retour"
+      >
+        <UIcon name="i-heroicons-arrow-left" class="h-4 w-4" />
+      </button>
+    </div>
 
     <div v-if="loading" class="space-y-4">
       <div class="h-10 w-3/4 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" />

@@ -105,10 +105,11 @@
 </template>
 
 <script setup lang="ts">
-import { useActiveElection } from '~/composables/useActiveElection';
+import { useElections } from '~/composables/useElections';
 
 const { isEnabled } = useFeatureFlags()
-const { activeElectionSlug: slugElection } = useActiveElection()
+const { elections } = useElections()
+const slugElection = computed(() => elections.value?.[0]?.slug)
 
 const allNavLinks = computed(() => [
   { text: 'Accueil', to: '/', flag: null },

@@ -1,16 +1,33 @@
 <template>
-  <div class="py-12 px-4 sm:px-6 lg:px-8 mx-auto max-w-5xl space-y-10">
+  <div class="pb-24">
     <!-- Breadcrumb -->
-    <UBreadcrumb
-      :links="[
-        { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
-        { label: 'Élections', to: '/elections' },
-        { label: election?.name || 'Élection' },
-      ]"
-      class="pt-2 text-xs"
-    />
+    <div class="hidden md:block max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <UBreadcrumb
+        :links="[
+          { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
+          { label: 'Élections', to: '/elections' },
+          { label: election?.name || 'Élection' },
+        ]"
+        class="text-xs"
+      />
+    </div>
 
-    <div v-if="pending" class="space-y-6">
+    <!-- Mobile back button -->
+    <div class="md:hidden sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm dark:border-gray-700 dark:bg-background/95">
+      <div class="max-w-5xl mx-auto px-4 flex items-center gap-3 py-3">
+        <button
+          @click="$router.back()"
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 active:scale-95 dark:bg-gray-800/10 dark:text-gray-400"
+          aria-label="Retour"
+        >
+          <UIcon name="i-heroicons-arrow-left" class="h-4 w-4" />
+        </button>
+        <p class="text-xs font-bold text-gray-900 dark:text-white truncate">{{ election?.name || 'Élection' }}</p>
+      </div>
+    </div>
+
+    <div class="px-4 sm:px-6 lg:px-8 mx-auto max-w-5xl mt-6 sm:mt-8 space-y-10">
+      <div v-if="pending" class="space-y-6">
       <div class="h-10 w-2/3 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-xl" />
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div v-for="n in 4" :key="n" class="h-24 bg-gray-100 dark:bg-gray-800/10 animate-pulse rounded-2xl" />
@@ -28,7 +45,7 @@
             {{ translateStatus(election.status) }}
           </span>
           <span v-if="election.type" class="px-3 py-1 bg-accent/10 text-accent text-[10px] font-black uppercase tracking-widest rounded-full">
-            {{ election.type }}
+            {{ translateType(election.type) }}
           </span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tighter uppercase">
@@ -134,6 +151,7 @@
     <div v-else class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-50 dark:bg-background rounded-3xl">
       Élection introuvable
     </div>
+    </div>
   </div>
 </template>
 
@@ -181,6 +199,14 @@ const statusLabels: Record<string, string> = {
 };
 
 const translateStatus = (status: string) => statusLabels[status] ?? status;
+
+const typeLabels: Record<string, string> = {
+  presidential: 'Présidentielle',
+  legislative: 'Législatives',
+  communale: 'Communales/Locales',
+};
+
+const translateType = (type: string) => typeLabels[type] ?? type;
 
 useSchemaOrg([
   defineEvent({

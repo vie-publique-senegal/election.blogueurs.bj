@@ -25,6 +25,7 @@
     "chart.js": "^4.5.1",
     "chartjs-plugin-datalabels": "^2.2.0",
     "d3": "^7.9.0",
+    "markdown-it": "^14.1.1",
     "nuxt": "^4.2.2",
     "nuxt-gtag": "^4.1.0",
     "nuxt-og-image": "^5.1.13",
@@ -38,6 +39,7 @@
   },
   "devDependencies": {
     "@iconify-json/heroicons": "^1.2.3",
+    "@types/markdown-it": "^14.1.2",
     "@types/node": "^25.0.9"
   },
   "engines": {

@@ -81,7 +81,7 @@
         <div v-if="ticket.president" ref="presidentRef" class="pt-6">
           <CandidateProfile
             :candidate="ticket.president"
-            role="Candidat à la Présidence de la République"
+            :role="ticket.president.gender === 'F' ? `Candidate à la Présidence de la République${electionData?.data?.year ? ' de ' + electionData.data.year : ''}` : `Candidat à la Présidence de la République${electionData?.data?.year ? ' de ' + electionData.data.year : ''}`"
             :candidate-path="presidentPath"
           />
         </div>
@@ -123,7 +123,7 @@
         <div v-if="ticket.vicePresident" ref="vpRef" class="pt-6">
           <CandidateProfile
             :candidate="ticket.vicePresident"
-            :role="ticket.vicePresident?.gender === 'female' ? 'Candidate à la Vice-Présidence' : 'Candidat à la Vice-Présidence'"
+            :role="ticket.vicePresident?.gender === 'F' ? `Candidate à la Vice-Présidence${electionData?.data?.year ? ' de ' + electionData.data.year : ''}` : `Candidat à la Vice-Présidence${electionData?.data?.year ? ' de ' + electionData.data.year : ''}`"
             :candidate-path="vpPath"
           />
         </div>
@@ -205,7 +205,7 @@ const tabItems = computed(() => {
   if (ticket.value?.president) items.push({ key: 'president', label: 'Président' });
   if (programme.value) items.push({ key: 'programme', label: 'Programme' });
   if (ticket.value?.vicePresident) {
-    const vpLabel = ticket.value.vicePresident.gender === 'female' ? 'Vice-Présidente' : 'Vice-Président';
+    const vpLabel = ticket.value.vicePresident.gender === 'F' ? 'Vice-Présidente' : 'Vice-Président';
     items.push({ key: 'vp', label: vpLabel });
   }
   return items;

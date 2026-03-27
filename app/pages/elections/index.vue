@@ -21,7 +21,6 @@
               <div class="space-y-1.5">
                  <span class="text-xs font-black text-primary uppercase tracking-[0.2em]">{{ election.year }}</span>
                  <h3 class="text-base font-black text-gray-900 dark:text-white uppercase tracking-tight">{{ election.name }}</h3>
-                 <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest">{{ election.type }}</p>
               </div>
               <div v-if="election.status" class="px-3 py-1 bg-gray-100 dark:bg-gray-800/10 text-[9px] font-black uppercase tracking-widest text-gray-500 rounded-full border border-gray-200 dark:border-gray-700">
                   {{ translateStatus(election.status) }}

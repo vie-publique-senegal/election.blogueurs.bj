@@ -105,7 +105,7 @@
 </template>
 
 <script setup lang="ts">
-import { useActiveElection } from "~/composables/useActiveElection";
+import { useElections } from "~/composables/useElections";
 import {
   useFeatureFlags,
   type FeatureFlags,
@@ -132,7 +132,8 @@ const props = withDefaults(
 
 const { isEnabled } = useFeatureFlags();
 const route = useRoute();
-const { activeElectionSlug: slugElection } = useActiveElection();
+const { elections } = useElections();
+const slugElection = computed(() => elections.value?.[0]?.slug);
 
 const REGISTRY = computed<
   Record<NavItemKey, { text: string; to: string; icon: string }>

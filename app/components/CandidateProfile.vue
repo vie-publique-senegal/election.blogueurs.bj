@@ -87,18 +87,13 @@
       </div>
 
       <!-- Biographie -->
-      <div v-if="candidate.biography" class="space-y-2">
+      <div v-if="candidate.short_bio" class="space-y-2">
         <h3 class="text-[10px] font-black uppercase tracking-[0.25em] text-gray-900 dark:text-white">Biographie</h3>
         <div class="h-0.5 w-8 bg-primary rounded-full" />
         <div class="relative">
           <div
             class="prose prose-sm dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 leading-relaxed overflow-hidden"
-            :class="candidatePath ? 'max-h-32' : ''"
-            v-html="candidate.biography"
-          />
-          <div
-            v-if="candidatePath"
-            class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white dark:from-gray-900 to-transparent pointer-events-none"
+            v-html="candidate.short_bio"
           />
         </div>
         <NuxtLink
@@ -113,7 +108,7 @@
 
       <!-- Lien profil complet si pas de biographie -->
       <NuxtLink
-        v-if="candidatePath && !candidate.biography"
+        v-if="candidatePath && !candidate.short_bio"
         :to="candidatePath"
         class="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary/80 transition-colors mt-1"
       >

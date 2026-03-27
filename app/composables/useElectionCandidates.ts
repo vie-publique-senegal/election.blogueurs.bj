@@ -5,8 +5,8 @@ export interface Candidate {
   position: number;
   photo?: string;
   profession?: string;
-  biography?: string;
-  portrait?: string;
+  short_bio?: string;
+  long_bio?: string;
   slug?: string;
   gender?: string;
   birthdate?: string;

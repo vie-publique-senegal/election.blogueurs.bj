@@ -6,7 +6,7 @@
         :links="[
           { label: 'Accueil', to: '/', icon: 'i-heroicons-home' },
           { label: 'Documents', to: '/documents' },
-          { label: 'Document' },
+          { label: document?.title || 'Document' },
         ]"
         class="text-xs"
       />
@@ -16,13 +16,13 @@
     <header class="sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm dark:border-gray-700 dark:bg-background/95 md:relative md:border-0 md:bg-transparent md:backdrop-blur-none dark:md:bg-transparent">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center gap-3 py-3 md:hidden">
-          <NuxtLink
-            to="/documents"
+          <button
+            @click="$router.back()"
             class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 active:scale-95 dark:bg-gray-800/10 dark:text-gray-400"
             aria-label="Retour"
           >
             <UIcon name="i-heroicons-arrow-left" class="h-4 w-4" />
-          </NuxtLink>
+          </button>
           <div class="min-w-0 flex-1">
             <h1 v-if="document" class="line-clamp-2 text-xs font-semibold leading-tight text-gray-900 dark:text-white">{{ document.title }}</h1>
             <div v-else class="h-4 w-48 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" />
@@ -31,7 +31,7 @@
           <div v-if="document?.file" class="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
-              class="bg-primary hover:bg-primary/90 flex h-8 items-center gap-1 rounded-lg px-2.5 text-[11px] font-medium text-white transition-colors active:scale-95"
+              class="bg-accent hover:bg-accent/90 flex h-8 items-center gap-1 rounded-lg px-2.5 text-[11px] font-bold text-accent-foreground transition-colors active:scale-95"
               @click="showPdfViewer = true"
             >
               <UIcon name="i-heroicons-eye" class="h-3.5 w-3.5" />
@@ -56,8 +56,7 @@
       <header class="hidden md:block mb-6">
         <div class="space-y-3">
           <div class="flex items-center gap-2">
-            <span v-if="document.type" class="px-2 py-0.5 bg-accent text-accent-foreground text-[10px] font-bold uppercase rounded-full shadow-sm">{{ document.type }}</span>
-            <span v-if="formattedDate" class="text-xs text-gray-400 font-medium">{{ formattedDate }}</span>
+            <span v-if="formattedDate" class="text-xs text-gray-400 font-medium">Publié le {{ formattedDate }}</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white leading-tight">{{ document.title }}</h1>
           <p v-if="document.description" class="text-sm text-gray-500 leading-relaxed italic border-l-4 border-accent pl-4">{{ document.description }}</p>
@@ -114,7 +113,7 @@
               </div>
               <button
                 type="button"
-                class="mb-2 flex w-full items-center justify-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-gray-800 active:scale-[0.98] dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
+                class="mb-2 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-bold text-accent-foreground transition-colors hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 active:scale-[0.98]"
                 @click="showPdfViewer = true"
               >
                 <UIcon name="i-heroicons-eye" class="h-4 w-4" />

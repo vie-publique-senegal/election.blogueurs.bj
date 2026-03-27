@@ -16,13 +16,13 @@
     <!-- Mobile back button -->
     <div class="md:hidden sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm dark:border-gray-700 dark:bg-background/95">
       <div class="max-w-5xl mx-auto px-4 flex items-center gap-3 py-3">
-        <NuxtLink
-          :to="ticketPath"
+        <button
+          @click="$router.back()"
           class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 active:scale-95 dark:bg-gray-800/10 dark:text-gray-400"
           aria-label="Retour"
         >
           <UIcon name="i-heroicons-arrow-left" class="h-4 w-4" />
-        </NuxtLink>
+        </button>
         <p class="text-xs font-bold text-gray-900 dark:text-white truncate">{{ candidateName }}</p>
       </div>
     </div>
@@ -143,26 +143,12 @@
         </div>
 
         <!-- Biographie complète -->
-        <section v-if="candidate.biography" class="space-y-3">
+        <section v-if="candidate.long_bio" class="space-y-3">
           <div class="flex items-center gap-3">
             <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-gray-900 dark:text-white">Biographie</h2>
             <div class="h-px flex-1 bg-gray-100 dark:bg-gray-800/10" />
           </div>
-          <div class="prose prose-sm dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 leading-relaxed" v-html="candidate.biography" />
-        </section>
-
-        <!-- Portrait -->
-        <section v-if="candidate.portrait" class="space-y-3">
-          <div class="flex items-center gap-3">
-            <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-gray-900 dark:text-white">Portrait</h2>
-            <div class="h-px flex-1 bg-gray-100 dark:bg-gray-800/10" />
-          </div>
-          <div class="rounded-2xl bg-gray-50 dark:bg-background p-5 border border-gray-100 dark:border-gray-700">
-            <div
-              class="prose prose-sm dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 leading-relaxed"
-              v-html="candidate.portrait"
-            />
-          </div>
+          <div class="prose prose-sm dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 leading-relaxed" v-html="candidate.long_bio" />
         </section>
 
         <!-- Partage -->
@@ -235,12 +221,13 @@ const ticketName = computed(() =>
 const candidateRole = computed(() => {
   if (!candidate.value) return '';
   const isFemale = candidate.value.gender === 'F';
+  const yearSuffix = electionData.value?.data?.year ? ` de ${electionData.value.data.year}` : '';
   if (candidate.value.position === 1) {
     return isFemale
-      ? 'Candidate à la Présidence de la République'
-      : 'Candidat à la Présidence de la République';
+      ? `Candidate à la Présidence de la République${yearSuffix}`
+      : `Candidat à la Présidence de la République${yearSuffix}`;
   }
-  return isFemale ? 'Candidate à la Vice-Présidence' : 'Candidat à la Vice-Présidence';
+  return isFemale ? `Candidate à la Vice-Présidence${yearSuffix}` : `Candidat à la Vice-Présidence${yearSuffix}`;
 });
 
 const hasSocial = computed(() =>

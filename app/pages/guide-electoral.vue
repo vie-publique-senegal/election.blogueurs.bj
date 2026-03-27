@@ -135,7 +135,7 @@
                     </UButton>
                   </template>
                   <template v-for="entry in guideItems" :key="entry.id" #[`guide-${entry.id}`]>
-                    <div class="prose prose-sm prose-gray dark:prose-invert max-w-none px-1 py-4" v-html="entry.description" />
+                      <div class="prose prose-sm prose-primary dark:prose-invert max-w-none px-1 py-4" v-html="renderMarkdown(entry.description)" />
                   </template>
                 </UAccordion>
               </div>
@@ -193,7 +193,7 @@
               </UButton>
             </template>
             <template v-for="entry in guideItems" :key="entry.id" #[`guide-${entry.id}`]>
-              <div class="prose prose-sm prose-gray dark:prose-invert max-w-none px-1 py-4" v-html="entry.description" />
+                <div class="prose prose-sm prose-primary dark:prose-invert max-w-none px-1 py-4" v-html="renderMarkdown(entry.description)" />
             </template>
           </UAccordion>
         </div>
@@ -242,6 +242,14 @@
 
 <script setup lang="ts">
 import type { ElectoralGuideItem } from '~/composables/useElectoralGuide'
+import MarkdownIt from 'markdown-it'
+
+const md = new MarkdownIt({ html: true })
+
+const renderMarkdown = (text: string | null | undefined) => {
+  if (!text) return ''
+  return md.render(text)
+}
 
 const { allItems, pending, availableTypeElections, availableLangues } = useElectoralGuide()
 

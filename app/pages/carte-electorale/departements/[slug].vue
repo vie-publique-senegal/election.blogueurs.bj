@@ -26,6 +26,20 @@
         />
       </div>
 
+      <!-- Mobile back button -->
+      <div class="sm:hidden sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm dark:border-gray-700 dark:bg-background/95">
+        <div class="max-w-7xl mx-auto px-4 flex items-center gap-3 py-3">
+          <button
+            @click="$router.back()"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 active:scale-95 dark:bg-gray-800/10 dark:text-gray-400"
+            aria-label="Retour"
+          >
+            <UIcon name="i-heroicons-arrow-left" class="h-4 w-4" />
+          </button>
+          <p class="text-xs font-bold text-gray-900 dark:text-white truncate">{{ departement.nom }}</p>
+        </div>
+      </div>
+
       <div class="bg-gradient-to-r from-green-600 to-green-800 text-white py-8 px-4">
         <div class="max-w-7xl mx-auto">
           <h1 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">

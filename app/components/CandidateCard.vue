@@ -18,7 +18,7 @@
           </div>
           <!-- Président label — en haut -->
           <div class="absolute top-2 left-2 bg-primary px-2 py-0.5 text-[10px] font-bold text-white rounded-md uppercase tracking-wider shadow-lg">
-            Président
+            {{ president?.gender === 'F' ? 'Présidente' : 'Président' }}
           </div>
         </div>
 
@@ -37,7 +37,7 @@
           </div>
           <!-- VP label — en haut -->
           <div class="absolute top-2 right-2 bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-foreground rounded-md uppercase tracking-wider shadow-lg">
-            {{ vicePresident?.gender === 'female' ? 'Vice-Pdte' : 'Vice-Pdt' }}
+            {{ vicePresident?.gender === 'F' ? 'Vice-Pdte' : 'Vice-Pdt' }}
           </div>
         </div>
 
@@ -74,7 +74,7 @@
               {{ vicePresident?.first_name }} {{ vicePresident?.last_name }}
             </h4>
             <p class="mt-1.5 text-[11px] text-amber-700 dark:text-accent font-bold uppercase tracking-[0.16em]">
-              {{ vicePresident?.gender === 'female' ? 'Vice-Présidente' : 'Vice-Président' }}
+              {{ vicePresident?.gender === 'F' ? 'Vice-Présidente' : 'Vice-Président' }}
             </p>
           </div>
           <div v-else class="text-xs text-gray-400 italic">Ticket incomplet</div>

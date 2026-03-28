@@ -208,34 +208,45 @@ const typeLabels: Record<string, string> = {
 
 const translateType = (type: string) => typeLabels[type] ?? type;
 
+const electionTitle = computed(() => {
+  const e = election.value
+  if (!e) return ''
+  const year = String(e.year)
+  return e.name?.includes(year) ? e.name : `${e.name} ${year}`
+})
+
 useSchemaOrg([
   defineEvent({
-    name: () => election.value ? `${election.value.name} ${election.value.year}` : undefined,
+    name: () => electionTitle.value || undefined,
     description: () => election.value?.description,
     startDate: () => election.value?.election_date,
     endDate: () => election.value?.election_date_round_2 || election.value?.election_date,
+    eventStatus: 'https://schema.org/EventScheduled',
+    location: {
+      '@type': 'Place',
+      name: 'Bénin',
+      address: { '@type': 'PostalAddress', addressCountry: 'BJ' },
+    },
   }),
   defineBreadcrumb({
     itemListElement: [
       { name: 'Accueil', item: '/' },
       { name: 'Élections', item: '/elections' },
-      { name: () => election.value ? `${election.value.name} ${election.value.year}` : 'Élection' },
+      { name: () => electionTitle.value || 'Élection' },
     ],
   }),
 ])
 
 useSeoMeta({
-  title: () => election.value
-    ? `${election.value.name} ${election.value.year} — Élections Bénin`
-    : 'Élections Bénin',
+  title: () => electionTitle.value ? `${electionTitle.value} — Élections Bénin` : 'Élections Bénin',
   description: () => election.value?.description || `Détails de l'élection au Bénin.`,
-  ogTitle: () => election.value ? `${election.value.name} ${election.value.year}` : '',
+  ogTitle: () => electionTitle.value,
   ogDescription: () => election.value?.description || `Calendrier, candidats et statistiques.`,
   ogType: 'website',
 })
 
 defineOgImageComponent('ElectionBenin', {
-  title: () => election.value ? `${election.value.name} ${election.value.year}` : '',
+  title: () => electionTitle.value,
   label: () => election.value?.type || 'Élection',
   meta: () => election.value?.year ? `Bénin ${election.value.year}` : '',
 })

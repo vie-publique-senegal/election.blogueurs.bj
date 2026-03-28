@@ -361,10 +361,21 @@ defineOgImageComponent('ElectionBenin', {
 
 useSchemaOrg([
   defineEvent({
-    name: () => mostRecentElection.value ? `${mostRecentElection.value.name} ${mostRecentElection.value.year}` : undefined,
+    name: () => {
+      const e = mostRecentElection.value
+      if (!e) return undefined
+      const year = String(e.year)
+      return e.name?.includes(year) ? e.name : `${e.name} ${year}`
+    },
     description: () => mostRecentElection.value?.description,
     startDate: () => (mostRecentElection.value as any)?.election_date,
     endDate: () => (mostRecentElection.value as any)?.election_date_round_2 || (mostRecentElection.value as any)?.election_date,
+    eventStatus: 'https://schema.org/EventScheduled',
+    location: {
+      '@type': 'Place',
+      name: 'Bénin',
+      address: { '@type': 'PostalAddress', addressCountry: 'BJ' },
+    },
   }),
 ])
 </script>

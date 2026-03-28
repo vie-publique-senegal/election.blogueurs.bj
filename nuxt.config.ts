@@ -18,6 +18,10 @@ export default defineNuxtConfig({
         // Preconnect pour Google Fonts (réduit le temps de connexion)
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        // Preconnect pour les tuiles Leaflet (cartocdn.com)
+        { rel: 'preconnect', href: 'https://a.basemaps.cartocdn.com' },
+        { rel: 'preconnect', href: 'https://b.basemaps.cartocdn.com' },
+        { rel: 'preconnect', href: 'https://c.basemaps.cartocdn.com' },
         // Chargement asynchrone des polices (non-render-blocking)
         {
           rel: 'stylesheet',
@@ -135,6 +139,15 @@ export default defineNuxtConfig({
     '/cms/**': {
       proxy: process.env.CMS_API_URL + '/assets/**',
     },
+    // Cache long pour les assets statiques (images locales)
+    '/images/**': {
+      headers: { 'cache-control': 'public, max-age=604800, stale-while-revalidate=86400' },
+    },
+  },
+
+  experimental: {
+    // Inline les styles des composants SSR pour réduire les requêtes CSS bloquantes
+    inlineSSRStyles: true,
   },
 
   tailwindcss: {

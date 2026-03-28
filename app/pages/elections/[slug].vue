@@ -173,7 +173,7 @@ const electionId = computed(() => election.value?.id ? String(election.value.id)
 const { presidentialTickets, loading: loadingCandidates } = useElectionCandidates({ electionId });
 
 const tickets = computed(() => presidentialTickets.value);
-const hasResults = computed(() => tickets.value.some(t => t.list?.coalition?.voix || t.list?.coalition?.pourcentage));
+const hasResults = computed(() => tickets.value.some(t => t.list?.voix || t.list?.pourcentage));
 
 const hasStats = computed(() =>
   !!(election.value?.registered_voters || election.value?.voters_count ||

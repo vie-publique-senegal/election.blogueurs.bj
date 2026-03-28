@@ -1,4 +1,4 @@
-import { readItems } from "@directus/sdk";
+import { safeReadItems } from "~~/server/utils/cms-safe-read";
 
 export default cachedHandler(
   async (event) => {
@@ -6,52 +6,42 @@ export default cachedHandler(
     const electionId = query.electionId;
 
     try {
-      const directus = getCmsClient();
-
       const filter: any = {};
 
       if (electionId) {
-        // Filtre uniquement sur l'id — pas de filtre sur le statut de l'élection
         filter.election = { id: { _eq: electionId } };
       } else {
-        // Sans élection précisée, exclure les élections archivées
         filter.election = { status: { _neq: "archived" } };
       }
 
-      // Requête sur les listes électorales avec les candidats via M2M
-      const listsData = await directus.request(
-        readItems("election_electoral_lists", {
-          fields: [
-            "id",
-            "name",
-            "slug",
-            "election.id",
-            "election.type",
-            "election.status",
-            "coalition.id",
-            "coalition.name",
-            "coalition.acronym",
-            "coalition.color",
-            "coalition.logo",
-            "coalition.list_order",
-            "coalition.voix",
-            "coalition.pourcentage",
-            "programme.id",
-            "programme.slug",
-            "programme.title",
-            "programme.description",
-            "programme.content_markdown",
-            // M2M via junction election_electoral_lists_election_candidates
-            "candidates.election_candidates_id.*",
-          ] as any,
-          filter,
-          sort: ["coalition.list_order", "name"] as any,
-        })
-      );
+      const listsData = await safeReadItems("election_electoral_lists", {
+        fields: [
+          "id",
+          "name",
+          "slug",
+          "election.id",
+          "election.type",
+          "election.status",
+          "coalition.id",
+          "coalition.name",
+          "coalition.acronym",
+          "coalition.color",
+          "coalition.logo",
+          "coalition.list_order",
+          "programme.id",
+          "programme.slug",
+          "programme.title",
+          "programme.description",
+          "programme.content_markdown",
+          // M2M via junction election_electoral_lists_election_candidates
+          "candidates.election_candidates_id.*",
+        ],
+        optionalFields: ["voix", "pourcentage", "sieges", "sieges_departement", "sieges_national"],
+        filter,
+        sort: ["coalition.list_order", "name"],
+      });
 
-      return {
-        data: listsData,
-      };
+      return { data: listsData };
     } catch (error: any) {
       throw createError(
         safeErrorMessage(error, "Une erreur est survenue lors de la récupération des candidats")

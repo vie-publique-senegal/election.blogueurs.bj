@@ -21,12 +21,18 @@ export interface ElectoralList {
   id: string;
   name: string;
   slug?: string;
+  // Champs résultats directement sur la liste électorale (nouveau schéma)
+  voix?: number;
+  pourcentage?: number;
+  sieges?: number;
+  sieges_departement?: number;
+  sieges_national?: number;
   election: {
     id: string;
     type: string;
     status?: string;
   };
-  coalition: {
+  coalition?: {
     id?: string;
     name?: string;
     acronym?: string;
@@ -34,8 +40,6 @@ export interface ElectoralList {
     logo?: string;
     type?: string;
     list_order?: number;
-    voix?: number;
-    pourcentage?: number;
   };
   programme?: {
     id?: number;

@@ -470,5 +470,23 @@ useSeoMeta({
   ogTitle: "Actualités électorales — Élections Bénin 2026",
   ogDescription:
     "Toute l'information sur l'élection présidentielle béninoise de 2026.",
+  ogType: 'website',
 });
+
+defineOgImageComponent('ElectionBenin', {
+  title: 'Actualités Électorales',
+  label: 'Actualité',
+  meta: 'Bénin 2026',
+})
+
+useSchemaOrg([
+  defineItemList({
+    itemListElement: () => articles.value?.map((a: any, i: number) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: a.title,
+      url: `/actualites/${a.slug}`,
+    })) ?? [],
+  }),
+])
 </script>

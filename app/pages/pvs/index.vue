@@ -320,5 +320,6 @@ useSeoMeta({
   description: "Consultez les procès-verbaux officiels des bureaux de vote des élections au Bénin.",
   ogTitle: "Procès-Verbaux — Élections Bénin",
   ogDescription: "Accédez aux procès-verbaux électoraux des bureaux de vote.",
+  robots: 'noindex, follow',
 });
 </script>

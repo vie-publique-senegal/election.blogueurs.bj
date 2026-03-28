@@ -119,6 +119,13 @@ useSchemaOrg([
     datePublished: () => article.value?.date_published,
     articleSection: () => article.value?.category?.name,
   }),
+  defineBreadcrumb({
+    itemListElement: [
+      { name: 'Accueil', item: '/' },
+      { name: 'Actualités', item: '/actualites' },
+      { name: () => article.value?.title || 'Article' },
+    ],
+  }),
 ])
 
 const { origin } = useRequestURL()
@@ -140,6 +147,8 @@ useSeoMeta({
   description: () => article.value?.description || article.value?.title || '',
   ogTitle: () => article.value?.title || '',
   ogDescription: () => article.value?.description || `Lire l'article complet sur les élections du Bénin.`,
+  ogType: 'article',
+  author: 'Guide Électoral Bénin',
 })
 
 defineOgImageComponent('ElectionBenin', {

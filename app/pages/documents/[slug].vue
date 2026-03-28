@@ -276,7 +276,24 @@ useSeoMeta({
   description: () => document.value?.description || document.value?.title || '',
   ogTitle: () => document.value?.title || '',
   ogDescription: () => document.value?.description || 'Document officiel des élections du Bénin.',
+  ogType: 'article',
+  author: 'Guide Électoral Bénin',
 })
+
+useSchemaOrg([
+  defineCreativeWork({
+    name: () => document.value?.title,
+    description: () => document.value?.description || document.value?.title,
+    datePublished: () => document.value?.publish_date,
+  }),
+  defineBreadcrumb({
+    itemListElement: [
+      { name: 'Accueil', item: '/' },
+      { name: 'Documents', item: '/documents' },
+      { name: () => document.value?.title || 'Document' },
+    ],
+  }),
+])
 
 defineOgImageComponent('ElectionBenin', {
   title: () => document.value?.title || '',

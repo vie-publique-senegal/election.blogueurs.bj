@@ -108,7 +108,8 @@ const circonscriptions = computed(() => {
 });
 
 useSeoMeta({
-  title: "Circonscriptions - Carte électorale LEI 2026",
-  description: "Liste des circonscriptions électorales LEI 2026 du Bénin",
+  title: "Circonscriptions — Carte électorale LEI 2026",
+  description: "Liste des circonscriptions électorales du Bénin (LEI 2026) : communes rattachées et données d'inscription pour l'élection présidentielle.",
+  ogType: 'website',
 });
 </script>

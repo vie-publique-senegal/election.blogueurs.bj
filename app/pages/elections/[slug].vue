@@ -215,6 +215,13 @@ useSchemaOrg([
     startDate: () => election.value?.election_date,
     endDate: () => election.value?.election_date_round_2 || election.value?.election_date,
   }),
+  defineBreadcrumb({
+    itemListElement: [
+      { name: 'Accueil', item: '/' },
+      { name: 'Élections', item: '/elections' },
+      { name: () => election.value ? `${election.value.name} ${election.value.year}` : 'Élection' },
+    ],
+  }),
 ])
 
 useSeoMeta({
@@ -224,6 +231,7 @@ useSeoMeta({
   description: () => election.value?.description || `Détails de l'élection au Bénin.`,
   ogTitle: () => election.value ? `${election.value.name} ${election.value.year}` : '',
   ogDescription: () => election.value?.description || `Calendrier, candidats et statistiques.`,
+  ogType: 'website',
 })
 
 defineOgImageComponent('ElectionBenin', {

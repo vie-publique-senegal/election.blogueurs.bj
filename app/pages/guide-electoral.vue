@@ -307,5 +307,13 @@ useSeoMeta({
   title: 'Guide Électoral — Élections Bénin 2026',
   description: 'Tout savoir sur le processus électoral au Bénin : inscription, vote, système de scrutin et institutions.',
   ogTitle: 'Guide Électoral — Élections Bénin 2026',
+  ogDescription: 'Comprendre le processus électoral béninois : inscription sur les listes, déroulement du vote et institutions.',
+  ogType: 'website',
+})
+
+defineOgImageComponent('ElectionBenin', {
+  title: 'Guide Électoral Bénin 2026',
+  label: 'Guide Citoyen',
+  meta: 'election.blogueurs.bj',
 })
 </script>

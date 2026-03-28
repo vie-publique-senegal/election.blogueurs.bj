@@ -350,5 +350,21 @@ useSeoMeta({
   ogTitle: "Élections Bénin 2026 — Guide Citoyen",
   ogDescription:
     "Suivez la présidentielle béninoise 2026 : candidats, résultats, actualités et documents officiels.",
+  ogType: 'website',
 });
+
+defineOgImageComponent('ElectionBenin', {
+  title: 'Guide Électoral Bénin 2026',
+  label: 'Élection Présidentielle',
+  meta: 'election.blogueurs.bj',
+})
+
+useSchemaOrg([
+  defineEvent({
+    name: () => mostRecentElection.value ? `${mostRecentElection.value.name} ${mostRecentElection.value.year}` : undefined,
+    description: () => mostRecentElection.value?.description,
+    startDate: () => (mostRecentElection.value as any)?.election_date,
+    endDate: () => (mostRecentElection.value as any)?.election_date_round_2 || (mostRecentElection.value as any)?.election_date,
+  }),
+])
 </script>

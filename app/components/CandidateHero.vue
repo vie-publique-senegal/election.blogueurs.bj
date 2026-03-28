@@ -55,7 +55,8 @@
                   :alt="`${ticket1.president.first_name} ${ticket1.president.last_name}`"
                   class="h-full w-full object-cover object-top"
                   sizes="300px"
-                  loading="lazy"
+                  loading="eager"
+                  fetchpriority="high"
                 />
               </template>
               <div v-else class="flex h-full w-full items-center justify-center bg-blue-800">

@@ -328,5 +328,23 @@ useSeoMeta({
   description: "Accédez aux communiqués, codes électoraux, rapports et guides officiels de l'élection présidentielle du Bénin 2026.",
   ogTitle: 'Documents électoraux officiels — Bénin 2026',
   ogDescription: "Bibliothèque complète des documents officiels de l'élection présidentielle béninoise.",
+  ogType: 'website',
 });
+
+defineOgImageComponent('ElectionBenin', {
+  title: 'Documents Officiels',
+  label: 'Documentation',
+  meta: 'Élections Bénin 2026',
+})
+
+useSchemaOrg([
+  defineItemList({
+    itemListElement: () => documents.value?.map((d: any, i: number) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: d.title,
+      url: `/documents/${d.slug || d.id}`,
+    })) ?? [],
+  }),
+])
 </script>

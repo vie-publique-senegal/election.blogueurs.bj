@@ -246,6 +246,14 @@ useSchemaOrg([
       candidate.value?.linkedin,
     ].filter((v): v is string => !!v),
   }),
+  defineBreadcrumb({
+    itemListElement: [
+      { name: 'Accueil', item: '/' },
+      { name: 'Candidats', item: () => candidatesBasePath.value },
+      { name: () => ticketName.value, item: () => ticketPath.value },
+      { name: () => candidateName.value || 'Candidat' },
+    ],
+  }),
 ])
 
 const formatDate = (dateStr: string) => {
@@ -268,6 +276,8 @@ useSeoMeta({
     : '',
   ogTitle: () => candidateName.value ? `${candidateName.value} — Présidentielle Bénin 2026` : '',
   ogDescription: () => candidateName.value ? `Découvrez le profil de ${candidateName.value}, ${candidateRole.value.toLowerCase()}.` : '',
+  ogType: 'profile',
+  author: () => candidateName.value || 'Guide Électoral Bénin',
 })
 
 defineOgImageComponent('ElectionBenin', {

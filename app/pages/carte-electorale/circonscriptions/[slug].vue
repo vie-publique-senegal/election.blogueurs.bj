@@ -217,8 +217,9 @@ useSeoMeta({
   ),
   description: computed(() =>
     circonscription.value
-      ? `${communesForCirconscription.value.length} communes rattachees a ${circonscription.value.name}.`
+      ? `Circonscription ${circonscription.value.name} : ${communesForCirconscription.value.length} communes rattachées. Données de la Liste Électorale Informatique (LEI) Bénin 2026.`
       : ''
   ),
+  ogType: 'website',
 });
 </script>

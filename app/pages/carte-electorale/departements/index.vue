@@ -123,7 +123,8 @@ const {
 const departements = computed(() => departementsData.value?.data || []);
 
 useSeoMeta({
-  title: "Départements - Carte électorale LEI 2026",
-  description: "Vue détaillée des départements avec les indicateurs LEI 2026 du Bénin",
+  title: "Départements — Carte électorale LEI 2026",
+  description: "Consultez les 12 départements du Bénin avec leurs statistiques électorales LEI 2026 : inscrits, communes et arrondissements. Présidentielle 2026.",
+  ogType: 'website',
 });
 </script>

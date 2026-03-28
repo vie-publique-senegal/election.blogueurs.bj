@@ -53,7 +53,25 @@ useSeoMeta({
   description: 'Consultez le calendrier des élections au Bénin : présidentielle, législatives, communales. Résultats, statistiques et documents officiels.',
   ogTitle: 'Calendrier électoral — Bénin 2026',
   ogDescription: 'Toutes les élections au Bénin : présidentielle, législatives et communales.',
+  ogType: 'website',
 });
+
+defineOgImageComponent('ElectionBenin', {
+  title: 'Calendrier Électoral — Bénin',
+  label: 'Élections',
+  meta: '2026',
+})
+
+useSchemaOrg([
+  defineItemList({
+    itemListElement: () => elections.value?.map((e: any, i: number) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${e.name} ${e.year}`,
+      url: `/elections/${e.slug || e.id}`,
+    })) ?? [],
+  }),
+])
 
 const statusLabels: Record<string, string> = {
   draft: 'Brouillon',

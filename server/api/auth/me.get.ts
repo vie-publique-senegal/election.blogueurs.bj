@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 401, message: "Non authentifié" });
   }
 
-  const cmsUrl = config.cmsApiUrl || config.public.directusUrl;
+  const cmsUrl = config.cmsApiUrl;
 
   try {
     const res = await $fetch<any>(`${cmsUrl}/users/me`, {

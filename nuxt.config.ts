@@ -135,7 +135,6 @@ export default defineNuxtConfig({
     cmsApiUrl: process.env.CMS_API_URL,
     cmsApiKey: process.env.CMS_API_KEY,
     public: {
-      directusUrl: process.env.CMS_API_URL,
       maintenanceMode: process.env.NUXT_PUBLIC_MAINTENANCE_MODE === 'true',
 
       // ─── Feature Flags ───────────────────────────────────────────────────────

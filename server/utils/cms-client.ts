@@ -7,7 +7,7 @@ export const getCmsClient = () => {
   const config = useRuntimeConfig();
 
   if (!cmsClient) {
-    const url = config.cmsApiUrl || config.public.directusUrl;
+    const url = config.cmsApiUrl;
     const token = config.cmsApiKey;
 
     if (!url) {

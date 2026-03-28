@@ -42,8 +42,20 @@
       </div>
     </header>
 
+    <!-- Page-level error fallback -->
+    <div v-if="pageError" class="max-w-4xl mx-auto px-4 py-16 text-center">
+      <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-50 dark:bg-red-900/20">
+        <UIcon name="i-heroicons-exclamation-triangle" class="h-8 w-8 text-red-400" />
+      </div>
+      <p class="text-sm font-medium text-gray-900 dark:text-white">Impossible d'afficher ce document</p>
+      <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ pageError }}</p>
+      <NuxtLink to="/documents" class="inline-block mt-4 bg-primary hover:bg-primary/90 rounded-full px-4 py-2 text-xs font-medium text-white transition-colors active:scale-95">
+        Voir tous les documents
+      </NuxtLink>
+    </div>
+
     <!-- Loading state -->
-    <div v-if="loading" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
+    <div v-else-if="loading" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
       <div class="h-6 w-24 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-full" />
       <div class="h-8 w-3/4 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" />
       <div class="h-4 w-1/3 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" />
@@ -51,7 +63,7 @@
     </div>
 
     <!-- Content -->
-    <article v-else-if="document" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <article v-else-if="!pageError && document" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <!-- Desktop Header -->
       <header class="hidden md:block mb-6">
         <div class="space-y-3">
@@ -182,7 +194,7 @@
     </article>
 
     <!-- Not found -->
-    <div v-else class="max-w-4xl mx-auto px-4 py-16 text-center">
+    <div v-else-if="!pageError" class="max-w-4xl mx-auto px-4 py-16 text-center">
       <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800/10">
         <UIcon name="i-heroicons-document-magnifying-glass" class="h-8 w-8 text-gray-400" />
       </div>
@@ -211,6 +223,14 @@
 import { useDocuments, useRelatedDocuments } from '~/composables/useDocuments';
 
 const route = useRoute();
+
+const pageError = ref<string | null>(null);
+onErrorCaptured((err) => {
+  pageError.value = 'Une erreur inattendue s\'est produite lors du chargement de ce document.';
+  console.error('[documents/[slug]]', err);
+  return false;
+});
+
 const { document, loading } = useDocuments({ id: route.params.slug as string });
 
 const { documents: relatedDocuments } = useRelatedDocuments(
@@ -281,7 +301,7 @@ useSeoMeta({
 })
 
 useSchemaOrg([
-  defineCreativeWork({
+  defineArticle({
     name: () => document.value?.title,
     description: () => document.value?.description || document.value?.title,
     datePublished: () => document.value?.publish_date,

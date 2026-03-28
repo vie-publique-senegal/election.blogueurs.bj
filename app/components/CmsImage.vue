@@ -57,13 +57,11 @@ const provider = computed(() => {
 });
 
 // Transformer le src si nécessaire
+// Note: les modifiers (quality, width, height, format) sont gérés par le provider
 const imageSrc = computed(() => {
   if (!props.src) return "";
 
   if (props.useProxy && !props.src.startsWith("http")) {
-    if (props.quality) {
-      return `${props.src}?quality=${props.quality}`;
-    }
     return props.src;
   }
 

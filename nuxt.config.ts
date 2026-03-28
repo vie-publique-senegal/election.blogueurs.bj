@@ -15,6 +15,16 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/png', href: '/images/logo-abb.png' },
         { rel: 'apple-touch-icon', href: '/images/logo-abb.png' },
+        // Preconnect pour Google Fonts (réduit le temps de connexion)
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        // Chargement asynchrone des polices (non-render-blocking)
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap',
+          media: 'print',
+          onload: "this.media='all'",
+        },
       ],
     },
   },
@@ -91,6 +101,7 @@ export default defineNuxtConfig({
   },
 
   image: {
+    quality: 75,
     providers: {
       cms: {
         provider: './app/providers/cms-image.ts',

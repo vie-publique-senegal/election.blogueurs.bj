@@ -6,10 +6,11 @@
     <div class="aspect-video overflow-hidden bg-gray-100 dark:bg-gray-800/10 shrink-0">
       <CmsImage
         :src="article.cover_image"
-        :quality="50"
+        :quality="60"
         :alt="article.title"
         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         loading="lazy"
+        sizes="(min-width: 1024px) 430px, (min-width: 640px) 50vw, 280px"
       />
     </div>
     <div class="p-4 flex flex-col flex-1">

@@ -14,7 +14,7 @@ useSeoMeta({
 })
 useSchemaOrg([
   defineWebSite({ name: 'Guide Électoral Bénin', inLanguage: 'fr' }),
-  // Étend le nœud #identity auto-généré par @nuxtjs/seo pour y ajouter le logo.
+  // Étend le nœud #identity auto-généré par @nuxtjs/seo.
   // Même @id => fusion dans le graph JSON-LD (spec JSON-LD §8.2).
   {
     '@id': '#identity',
@@ -22,6 +22,17 @@ useSchemaOrg([
     name: 'Guide Électoral Bénin',
     url: site.url,
     logo: `${site.url}/images/logo-abb.png`,
+    description: 'Plateforme citoyenne sur les élections au Bénin : candidats, résultats, actualités et documents officiels.',
+    email: 'blogueursdubenin@gmail.com',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Cotonou',
+      addressCountry: 'BJ',
+    },
+    sameAs: [
+      'https://twitter.com/ab_benin',
+      'https://x.com/ab_benin',
+    ],
   },
 ])
 </script>

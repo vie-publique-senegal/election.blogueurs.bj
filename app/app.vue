@@ -5,6 +5,8 @@
 </template>
 
 <script setup>
+const site = useSiteConfig()
+
 useSeoMeta({
   twitterCard: 'summary_large_image',
   // Mettre à jour avec le handle Twitter officiel de la plateforme
@@ -14,8 +16,8 @@ useSchemaOrg([
   defineWebSite({ name: 'Guide Électoral Bénin', inLanguage: 'fr' }),
   defineOrganization({
     name: 'Guide Électoral Bénin',
-    url: 'https://election.blogueurs.bj',
-    logo: 'https://election.blogueurs.bj/images/logo-abb.png',
+    url: site.url,
+    logo: `${site.url}/images/logo-abb.png`,
   }),
 ])
 </script>

@@ -58,15 +58,6 @@ export default defineNuxtConfig({
     indexable: true,
   },
 
-  // Schema.org — identité du site (évite le double nœud Organization généré par nuxt-schema-org)
-  schemaOrg: {
-    identity: {
-      type: 'Organization',
-      name: 'Guide Électoral Bénin',
-      logo: '/images/logo-abb.png',
-    },
-  },
-
   // Robots.txt 
   // blockNonSeoBots: false => les crawlers LLM (GPTBot, Claude-Web, Perplexity…)
   //   sont autorisés pour le GEO (Generative Engine Optimization).

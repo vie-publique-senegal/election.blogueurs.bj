@@ -27,7 +27,6 @@ export default cachedHandler(
           "coalition.acronym",
           "coalition.color",
           "coalition.logo",
-          "coalition.list_order",
           "programme.id",
           "programme.slug",
           "programme.title",
@@ -36,9 +35,9 @@ export default cachedHandler(
           // M2M via junction election_electoral_lists_election_candidates
           "candidates.election_candidates_id.*",
         ],
-        optionalFields: ["voix", "pourcentage", "sieges", "sieges_departement", "sieges_national"],
+        optionalFields: ["list_order", "voix", "pourcentage", "sieges", "sieges_departement", "sieges_national"],
         filter,
-        sort: ["coalition.list_order", "name"],
+        sort: ["name"],
       });
 
       return { data: listsData };

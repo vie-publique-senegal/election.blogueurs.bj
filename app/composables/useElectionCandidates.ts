@@ -21,6 +21,7 @@ export interface ElectoralList {
   id: string;
   name: string;
   slug?: string;
+  list_order?: number;
   // Champs résultats directement sur la liste électorale (nouveau schéma)
   voix?: number;
   pourcentage?: number;
@@ -39,7 +40,6 @@ export interface ElectoralList {
     color?: string;
     logo?: string;
     type?: string;
-    list_order?: number;
   };
   programme?: {
     id?: number;
@@ -70,7 +70,7 @@ export const useElectionCandidates = (options: CandidateOptions = {}) => {
   const collection = useCmsCollection<ElectoralList>({
     collection: 'election-candidates',
     filters,
-    sort: 'coalition.list_order,name',
+    sort: 'list_order,name',
   });
 
   // Construit les tickets présidentiels depuis les listes électorales (M2M)
@@ -89,8 +89,8 @@ export const useElectionCandidates = (options: CandidateOptions = {}) => {
 
       return { list, president, vicePresident };
     }).sort((a, b) => {
-      const orderA = a.list?.coalition?.list_order ?? Infinity;
-      const orderB = b.list?.coalition?.list_order ?? Infinity;
+      const orderA = a.list?.list_order ?? Infinity;
+      const orderB = b.list?.list_order ?? Infinity;
       return orderA - orderB;
     });
   });

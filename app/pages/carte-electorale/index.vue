@@ -65,7 +65,7 @@
           class="relative bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center hover:shadow-xl transition-all group"
         >
           <UIcon
-            name="i-heroicons-arrow-top-right-on-square"
+            name="i-heroicons-arrow-right"
             class="absolute top-3 right-3 w-3.5 h-3.5 text-gray-300 dark:text-gray-500 group-hover:text-green-600 transition-colors"
           />
           <div class="text-2xl font-black text-gray-900 dark:text-white">{{ departements.length || 0 }}</div>
@@ -78,7 +78,7 @@
           class="relative bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center hover:shadow-xl transition-all group"
         >
           <UIcon
-            name="i-heroicons-arrow-top-right-on-square"
+            name="i-heroicons-arrow-right"
             class="absolute top-3 right-3 w-3.5 h-3.5 text-gray-300 dark:text-gray-500 group-hover:text-green-600 transition-colors"
           />
           <div class="text-2xl font-black text-gray-900 dark:text-white">{{ communes.length || 0 }}</div>
@@ -91,7 +91,7 @@
           class="relative bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center hover:shadow-xl transition-all group"
         >
           <UIcon
-            name="i-heroicons-arrow-top-right-on-square"
+            name="i-heroicons-arrow-right"
             class="absolute top-3 right-3 w-3.5 h-3.5 text-gray-300 dark:text-gray-500 group-hover:text-green-600 transition-colors"
           />
           <div class="text-2xl font-black text-gray-900 dark:text-white">{{ circonscriptions.length || 0 }}</div>

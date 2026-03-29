@@ -9,7 +9,7 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex h-20 items-center justify-between">
           <NuxtLink to="/" class="flex items-center gap-2 group">
-            <img src="https://blogueurs.bj/wp-content/uploads/elementor/thumbs/cropped-LOGO-AB-BENIN-scaled-1-r8y8sohj3mkavatue2ozrkdcev4cigfthhbvvt0m8i.png" alt="Elections Bénin Logo" class="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105 shrink-0 dark:bg-white/95 dark:p-1 dark:rounded-lg" />
+            <NuxtImg src="/images/logo-abb.png" alt="Elections Bénin Logo" width="120" height="48" class="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105 shrink-0 dark:bg-white/95 dark:p-1 dark:rounded-lg" />
             <div class="hidden sm:flex flex-col mt-0.5">
               <span class="text-[13px] sm:text-sm font-black tracking-tight text-gray-900 dark:text-white uppercase leading-none">Election Bénin</span>
               <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.15em] text-primary uppercase leading-none mt-1">2026</span>
@@ -48,7 +48,7 @@
           <div class="space-y-6 lg:col-span-1">
             <div class="flex items-center gap-3 group">
               <NuxtLink to="/" class="flex transition-transform group-hover:scale-110">
-                <img src="https://blogueurs.bj/wp-content/uploads/elementor/thumbs/cropped-LOGO-AB-BENIN-scaled-1-r8y8sohj3mkavatue2ozrkdcev4cigfthhbvvt0m8i.png" alt="Logo ABB" class="h-12 w-auto object-contain dark:bg-white/95 dark:p-1 dark:rounded-lg" />
+                <NuxtImg src="/images/logo-abb.png" alt="Logo ABB" width="120" height="48" class="h-12 w-auto object-contain dark:bg-white/95 dark:p-1 dark:rounded-lg" />
               </NuxtLink>
               <div class="flex flex-col">
                 <span class="text-base font-black tracking-tight text-gray-900 dark:text-white uppercase leading-none">ABB</span>

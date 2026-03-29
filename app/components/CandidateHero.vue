@@ -56,6 +56,7 @@
                   class="h-full w-full object-cover object-top"
                   sizes="300px"
                   loading="eager"
+                  fetchpriority="high"
                 />
               </template>
               <div v-else class="flex h-full w-full items-center justify-center bg-blue-800">
@@ -87,7 +88,7 @@
                   :alt="`${ticket2.president.first_name} ${ticket2.president.last_name}`"
                   class="h-full w-full object-cover object-top"
                   sizes="300px"
-                  loading="eager"
+                  loading="lazy"
                 />
               </template>
               <div v-else class="flex h-full w-full items-center justify-center bg-gray-200">

@@ -5,7 +5,7 @@ const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
-  const cmsUrl = config.cmsApiUrl || config.public.directusUrl;
+  const cmsUrl = config.cmsApiUrl;
 
   // Vérifier l'authentification via le cookie
   const token = getCookie(event, "cms_token");

@@ -269,5 +269,6 @@ useSeoMeta({
   ogTitle: "Signaler un incident — Élections Bénin",
   ogDescription:
     "Votre contribution aide à assurer la transparence et l'intégrité des élections.",
+  robots: 'noindex, follow',
 });
 </script>

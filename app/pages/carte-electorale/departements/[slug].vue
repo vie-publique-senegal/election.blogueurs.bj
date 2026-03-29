@@ -155,7 +155,10 @@ useSeoMeta({
     departement.value ? `${departementTitle.value} — LEI Bénin 2026` : "Département — LEI Bénin"
   ),
   description: computed(() =>
-    departement.value ? `${formatNumber(departement.value.inscrits ?? 0)} inscrits, ${departement.value.nb_commune ?? 0} communes` : ""
+    departement.value
+      ? `Données électorales ${departementTitle.value} : ${formatNumber(departement.value.inscrits ?? 0)} inscrits, ${departement.value.nb_commune ?? 0} communes. Scrutin présidentiel Bénin 2026.`
+      : ""
   ),
+  ogType: 'website',
 });
 </script>

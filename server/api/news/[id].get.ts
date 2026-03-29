@@ -12,11 +12,24 @@ export default defineEventHandler(async (event) => {
   try {
     const directus = getCmsClient();
 
+    const isNumeric = /^\d+$/.test(slug);
+    const filterConditions: any[] = [{ status: { _eq: "published" } }];
+
+    if (isNumeric) {
+      filterConditions.push({
+        _or: [
+          { slug: { _eq: slug } },
+          { id: { _eq: Number(slug) } }
+        ]
+      });
+    } else {
+      filterConditions.push({ slug: { _eq: slug } });
+    }
+
     const results = await directus.request(
       readItems("news", {
         filter: {
-          slug: { _eq: slug },
-          status: { _eq: "published" },
+          _and: filterConditions
         },
         fields: [
           "id",

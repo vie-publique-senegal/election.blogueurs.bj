@@ -53,7 +53,7 @@
     </section>
 
     <!-- Carte électorale -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section ref="mapSectionRef" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div
         class="flex flex-col items-center text-center space-y-2 max-w-3xl mx-auto mb-6"
       >
@@ -90,11 +90,15 @@
         </div>
         <ClientOnly v-else>
           <LeiCarteBeninInteractive
+            v-if="mapVisible"
             :departements="leiDepartements"
             :communes="leiCommunes"
             :minimal="true"
             :election-slug="defaultElectionSlug"
           />
+          <div v-else class="h-full flex items-center justify-center bg-gray-100 dark:bg-gray-800/10">
+            <UIcon name="i-heroicons-map" class="h-10 w-10 text-gray-300 dark:text-gray-600" />
+          </div>
           <template #fallback>
             <div class="h-full flex items-center justify-center bg-gray-100 dark:bg-gray-800/10">
               <div class="h-10 w-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
@@ -276,6 +280,9 @@ const newsStore = useNews({ limit: 3, featured: true });
 const docsStore = useDocuments({ limit: 3, featured: true });
 const { fetchDepartements, fetchCommunes } = useLeiGeo();
 
+// Lazy-loading de la carte (ne charge Leaflet qu'au scroll)
+const { target: mapSectionRef, isVisible: mapVisible } = useLazyIntersection('300px 0px');
+
 // Most recent election (sorted by -year), regardless of status
 const mostRecentElection = computed(() => elections.value?.[0]);
 const mostRecentElectionId = computed(() => mostRecentElection.value?.id ?? '');
@@ -343,5 +350,32 @@ useSeoMeta({
   ogTitle: "Élections Bénin 2026 — Guide Citoyen",
   ogDescription:
     "Suivez la présidentielle béninoise 2026 : candidats, résultats, actualités et documents officiels.",
+  ogType: 'website',
 });
+
+defineOgImageComponent('ElectionBenin', {
+  title: 'Guide Électoral Bénin 2026',
+  label: 'Élection Présidentielle',
+  meta: 'election.blogueurs.bj',
+})
+
+useSchemaOrg([
+  defineEvent({
+    name: () => {
+      const e = mostRecentElection.value
+      if (!e) return undefined
+      const year = String(e.year)
+      return e.name?.includes(year) ? e.name : `${e.name} ${year}`
+    },
+    description: () => mostRecentElection.value?.description,
+    startDate: () => (mostRecentElection.value as any)?.election_date,
+    endDate: () => (mostRecentElection.value as any)?.election_date_round_2 || (mostRecentElection.value as any)?.election_date,
+    eventStatus: 'https://schema.org/EventScheduled',
+    location: {
+      '@type': 'Place',
+      name: 'Bénin',
+      address: { '@type': 'PostalAddress', addressCountry: 'BJ' },
+    },
+  }),
+])
 </script>

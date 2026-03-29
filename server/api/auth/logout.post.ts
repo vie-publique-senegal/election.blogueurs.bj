@@ -3,7 +3,7 @@ export default defineEventHandler(async (event) => {
   const token = getCookie(event, "cms_token");
 
   if (token) {
-    const cmsUrl = config.cmsApiUrl || config.public.directusUrl;
+    const cmsUrl = config.cmsApiUrl;
     // Tenter de déconnecter côté Directus (best-effort)
     await $fetch(`${cmsUrl}/auth/logout`, {
       method: "POST",

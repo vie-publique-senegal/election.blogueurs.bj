@@ -15,6 +15,20 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/png', href: '/images/logo-abb.png' },
         { rel: 'apple-touch-icon', href: '/images/logo-abb.png' },
+        // Preconnect pour Google Fonts (réduit le temps de connexion)
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        // Preconnect pour les tuiles Leaflet (cartocdn.com)
+        { rel: 'preconnect', href: 'https://a.basemaps.cartocdn.com' },
+        { rel: 'preconnect', href: 'https://b.basemaps.cartocdn.com' },
+        { rel: 'preconnect', href: 'https://c.basemaps.cartocdn.com' },
+        // Chargement asynchrone des polices (non-render-blocking)
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap',
+          media: 'print',
+          onload: "this.media='all'",
+        },
       ],
     },
   },
@@ -91,6 +105,7 @@ export default defineNuxtConfig({
   },
 
   image: {
+    quality: 75,
     providers: {
       cms: {
         provider: './app/providers/cms-image.ts',
@@ -124,6 +139,15 @@ export default defineNuxtConfig({
     '/cms/**': {
       proxy: process.env.CMS_API_URL + '/assets/**',
     },
+    // Cache long pour les assets statiques (images locales)
+    '/images/**': {
+      headers: { 'cache-control': 'public, max-age=604800, stale-while-revalidate=86400' },
+    },
+  },
+
+  experimental: {
+    // Inline les styles des composants SSR pour réduire les requêtes CSS bloquantes
+    inlineSSRStyles: true,
   },
 
   tailwindcss: {
@@ -135,7 +159,6 @@ export default defineNuxtConfig({
     cmsApiUrl: process.env.CMS_API_URL,
     cmsApiKey: process.env.CMS_API_KEY,
     public: {
-      directusUrl: process.env.CMS_API_URL,
       maintenanceMode: process.env.NUXT_PUBLIC_MAINTENANCE_MODE === 'true',
 
       // ─── Feature Flags ───────────────────────────────────────────────────────

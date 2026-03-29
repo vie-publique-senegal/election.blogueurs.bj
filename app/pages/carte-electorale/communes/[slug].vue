@@ -272,6 +272,11 @@ const sortIcon = (field: typeof sortField.value) => {
 
 useSeoMeta({
   title: computed(() => (commune.value ? `${commune.value.nom} - LEI Benin 2026` : 'Commune')),
-  description: computed(() => (commune.value ? `${formatNumber(commune.value.inscrits ?? 0)} inscrits` : '')),
+  description: computed(() =>
+    commune.value
+      ? `Commune de ${commune.value.nom} : ${formatNumber(commune.value.inscrits ?? 0)} inscrits sur les listes électorales (LEI Bénin 2026), ${commune.value.nb_arrondissement ?? 0} arrondissements.`
+      : ''
+  ),
+  ogType: 'website',
 });
 </script>

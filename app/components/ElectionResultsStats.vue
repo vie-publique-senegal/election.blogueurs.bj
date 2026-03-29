@@ -103,10 +103,10 @@
             <!-- Results Data -->
             <div class="text-right shrink-0">
               <p class="text-sm font-black text-gray-900 dark:text-white">
-                {{ ticket.list.coalition?.pourcentage ? formatPercent(ticket.list.coalition.pourcentage) + ' %' : '-' }}
+                {{ ticket.list.pourcentage ? formatPercent(ticket.list.pourcentage) + ' %' : '-' }}
               </p>
               <p class="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">
-                {{ ticket.list.coalition?.voix ? formatNumber(ticket.list.coalition.voix) : '0' }} voix
+                {{ ticket.list.voix ? formatNumber(ticket.list.voix) : '0' }} voix
               </p>
             </div>
           </div>
@@ -134,14 +134,14 @@ const props = defineProps<{
 }>();
 
 const ticketsWithResults = computed(() =>
-  props.tickets.filter(t => t.list?.coalition?.voix || t.list?.coalition?.pourcentage)
+  props.tickets.filter(t => t.list?.voix || t.list?.pourcentage)
 );
 
 const sortBy = ref<'voix' | 'pourcentage'>('pourcentage');
 const sortOrder = ref<'asc' | 'desc'>('desc');
 
 const totalVotes = computed(() =>
-  ticketsWithResults.value.reduce((acc, t) => acc + (t.list?.coalition?.voix || 0), 0)
+  ticketsWithResults.value.reduce((acc, t) => acc + (t.list?.voix || 0), 0)
 );
 
 const formatNumber = (val: number) => new Intl.NumberFormat('fr-FR').format(val);
@@ -158,8 +158,8 @@ const toggleSort = (key: 'voix' | 'pourcentage') => {
 
 const sortedTickets = computed(() => {
   return [...ticketsWithResults.value].sort((a, b) => {
-    const valA = a.list?.coalition?.[sortBy.value] || 0;
-    const valB = b.list?.coalition?.[sortBy.value] || 0;
+    const valA = a.list?.[sortBy.value] || 0;
+    const valB = b.list?.[sortBy.value] || 0;
     return sortOrder.value === 'desc' ? valB - valA : valA - valB;
   });
 });
@@ -170,7 +170,7 @@ const chartData = computed(() => {
     labels: data.map(t => t.list.coalition?.name || 'Inconnu'),
     datasets: [
       {
-        data: data.map(t => t.list.coalition?.pourcentage || 0),
+        data: data.map(t => t.list.pourcentage || 0),
         backgroundColor: data.map(t => t.list.coalition?.color || '#CBD5E1'),
         borderWidth: 2,
         borderColor: '#ffffff',
@@ -212,8 +212,8 @@ const chartOptions = computed<any>(() => ({
         label: (context: any) => {
           const index = context.dataIndex;
           const ticket = sortedTickets.value[index];
-          const pct = ticket.list.coalition?.pourcentage || 0;
-          const votes = ticket.list.coalition?.voix || 0;
+          const pct = ticket.list.pourcentage || 0;
+          const votes = ticket.list.voix || 0;
           return [
             ` ${formatPercent(pct)}%`,
             ` ${formatNumber(votes)} voix`

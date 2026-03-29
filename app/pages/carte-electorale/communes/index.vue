@@ -138,7 +138,8 @@ const filteredCommunes = computed(() => {
 });
 
 useSeoMeta({
-  title: "Communes - Carte électorale LEI 2026",
-  description: "Liste des communes avec indicateurs LEI 2026 du Bénin",
+  title: "Communes — Carte électorale LEI 2026",
+  description: "Liste des communes du Bénin avec les inscrits sur les listes électorales LEI 2026 : nombre de votants, arrondissements et bureaux de vote. Présidentielle 2026.",
+  ogType: 'website',
 });
 </script>

@@ -33,7 +33,7 @@ export default defineEventHandler(async (event) => {
   }
 
   // --- Tentative de connexion ---
-  const cmsUrl = config.cmsApiUrl || config.public.directusUrl;
+  const cmsUrl = config.cmsApiUrl;
 
   try {
     const res = await $fetch<any>(`${cmsUrl}/auth/login`, {

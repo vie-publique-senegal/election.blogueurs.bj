@@ -59,3 +59,30 @@ export const useDocuments = (options: DocOptions = {}) => {
     resetFilters: state.resetFilters,
   };
 };
+
+export const useRelatedDocuments = (
+  type: Ref<string | undefined> | string | undefined,
+  excludeId: Ref<string | undefined> | string | undefined,
+  limit: number = 3
+) => {
+  const typeValue = computed(() => (isRef(type) ? type.value : type));
+  const excludeIdValue = computed(() => (isRef(excludeId) ? excludeId.value : excludeId));
+
+  const filters = computed(() => {
+    const f: Record<string, string> = {};
+    if (typeValue.value) f.type = typeValue.value;
+    if (excludeIdValue.value) f.exclude = excludeIdValue.value;
+    return f;
+  });
+
+  const collection = useCmsCollection<Doc>({
+    collection: 'documents',
+    limit,
+    filters,
+  });
+
+  return {
+    documents: collection.items,
+    loading: collection.loading,
+  };
+};

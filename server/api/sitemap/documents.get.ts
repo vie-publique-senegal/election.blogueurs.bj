@@ -1,4 +1,5 @@
 import { readItems } from "@directus/sdk";
+import { normalizeSitemapDate } from "../../utils/sitemap";
 
 /**
  * GET /api/sitemap/documents
@@ -23,7 +24,7 @@ export default cachedHandler(
         .filter((d) => d.slug)
         .map((d) => ({
           loc: `/documents/${d.slug}`,
-          ...(d.publish_date ? { lastmod: d.publish_date } : {}),
+          ...(normalizeSitemapDate(d.publish_date) ? { lastmod: normalizeSitemapDate(d.publish_date) } : {}),
         }));
     } catch {
       return [];

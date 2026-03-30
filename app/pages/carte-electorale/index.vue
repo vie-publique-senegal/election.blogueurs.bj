@@ -32,7 +32,7 @@
         <div
           v-for="n in 6"
           :key="`stats-skeleton-${n}`"
-          class="bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 animate-pulse"
+          class="bg-white dark:bg-gray-800/10 dark:backdrop-blur-md rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 animate-pulse"
         >
           <div class="h-6 bg-gray-200 dark:bg-gray-800/10 rounded w-1/2 mx-auto mb-2" />
           <div class="h-3 bg-gray-100 dark:bg-gray-800/10 rounded w-4/5 mx-auto" />
@@ -62,7 +62,7 @@
       <div v-else class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
         <NuxtLink
           :to="`${mapBasePath}/departements`"
-          class="relative bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center hover:shadow-xl transition-all group"
+          class="relative bg-white dark:bg-gray-800/10 dark:backdrop-blur-md rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center hover:shadow-xl transition-all group"
         >
           <UIcon
             name="i-heroicons-arrow-right"
@@ -75,7 +75,7 @@
         </NuxtLink>
         <NuxtLink
           :to="`${mapBasePath}/communes`"
-          class="relative bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center hover:shadow-xl transition-all group"
+          class="relative bg-white dark:bg-gray-800/10 dark:backdrop-blur-md rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center hover:shadow-xl transition-all group"
         >
           <UIcon
             name="i-heroicons-arrow-right"
@@ -88,7 +88,7 @@
         </NuxtLink>
         <NuxtLink
           :to="`${mapBasePath}/circonscriptions`"
-          class="relative bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center hover:shadow-xl transition-all group"
+          class="relative bg-white dark:bg-gray-800/10 dark:backdrop-blur-md rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center hover:shadow-xl transition-all group"
         >
           <UIcon
             name="i-heroicons-arrow-right"
@@ -99,15 +99,15 @@
             Circonscriptions
           </div>
         </NuxtLink>
-        <div class="bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center">
+        <div class="bg-white dark:bg-gray-800/10 dark:backdrop-blur-md rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center">
           <div class="text-2xl font-black text-gray-900 dark:text-white">{{ formatNumber(totalInscrits ?? 0) }}</div>
           <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Électeurs inscrits</div>
         </div>
-        <div class="bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center">
+        <div class="bg-white dark:bg-gray-800/10 dark:backdrop-blur-md rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center">
           <div class="text-2xl font-black text-gray-900 dark:text-white">{{ formatNumber(totalBureaux ?? 0) }}</div>
           <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Bureaux de vote</div>
         </div>
-        <div class="bg-white dark:bg-gray-800/10 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center">
+        <div class="bg-white dark:bg-gray-800/10 dark:backdrop-blur-md rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-center">
           <div class="text-2xl font-black text-gray-900 dark:text-white">{{ (percentFemmesTotal || 0).toFixed(1) }}%</div>
           <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Femmes</div>
         </div>
@@ -184,7 +184,7 @@
       </h2>
       <div
         v-if="pendingDepartements"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+        class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
       >
         <div
           v-for="n in 8"
@@ -205,7 +205,7 @@
         <div class="font-bold mb-1">Aucun departement à afficher</div>
         <p class="text-sm">La liste sera disponible dés que les données LEI seront publiées.</p>
       </div>
-      <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      <div v-else class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         <NuxtLink
           v-for="dept in departements"
           :key="dept.id"

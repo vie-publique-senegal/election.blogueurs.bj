@@ -15,19 +15,16 @@
         v-if="menuOpen"
         class="fixed bottom-16 left-0 right-0 z-40 lg:hidden bg-background border-t border-border rounded-t-3xl shadow-2xl max-h-[70vh] overflow-y-auto"
       >
-        <div class="p-4 space-y-1">
+        <!-- Drag handle -->
+        <div class="w-12 h-1.5 bg-gray-300 dark:bg-gray-700/50 rounded-full mx-auto mt-2 mb-4" />
+
+        <div class="p-4 pt-0 space-y-1">
           <div class="flex items-center justify-between px-2 mb-3">
             <p
               class="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400"
             >
               Navigation
             </p>
-            <button
-              class="p-1 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-              @click="menuOpen = false"
-            >
-              <UIcon name="i-heroicons-x-mark" class="h-5 w-5" />
-            </button>
           </div>
           <NuxtLink
             v-for="link in menuLinks"

@@ -183,6 +183,9 @@ const chartData = computed(() => {
 const chartOptions = computed<any>(() => ({
   responsive: true,
   maintainAspectRatio: true,
+  layout: {
+    padding: 20
+  },
   plugins: {
     legend: {
       display: false

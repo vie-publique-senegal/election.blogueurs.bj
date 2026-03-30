@@ -41,9 +41,9 @@
     </main>
 
     <!-- Footer Inspired by premium designs -->
-    <footer class="bg-gray-50 dark:bg-background/70 backdrop-blur-3xl border-t border-border mt-24 z-40 relative">
+    <footer class="bg-gray-50 dark:bg-background/70 backdrop-blur-3xl border-t border-border mt-8 z-40 relative">
       <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-12 lg:grid-cols-4">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           <!-- Mission -->
           <div class="space-y-6 lg:col-span-1">
             <div class="flex items-center gap-3 group">
@@ -55,11 +55,11 @@
                 <span class="text-[9px] font-bold tracking-[0.2em] text-primary uppercase leading-none mt-1.5">Guide Officiel</span>
               </div>
             </div>
-            <p class="text-xs font-medium leading-relaxed text-gray-500 dark:text-gray-400 max-w-xs uppercase tracking-wider">
+            <p class="text-[10px] sm:text-xs font-medium leading-relaxed text-gray-500 dark:text-gray-400 max-w-xs uppercase tracking-wider">
               Une plateforme citoyenne dédiée à l'information éclairée pour le renforcement de la démocratie au Bénin.
             </p>
-            <div class="flex gap-4">
-              <a v-for="social in socialLinks" :key="social.icon" :href="social.href" :aria-label="social.name" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 shadow-sm text-gray-400 hover:text-primary hover:border-primary/30 transition-all duration-300">
+            <div class="flex gap-4 justify-center sm:justify-start">
+              <a v-for="social in socialLinks" :key="social.icon" :href="social.href" :aria-label="social.name" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-white dark:bg-white/5 border border-gray-200 dark:border-gray-700 shadow-sm text-gray-500 hover:text-primary hover:border-primary/30 transition-all duration-300">
                 <UIcon :name="social.icon" class="h-5 w-5" />
               </a>
             </div>
@@ -137,6 +137,7 @@ const footerLinks = computed(() => [
       { text: 'Elections', to: '/elections' },
       { text: 'Candidats', to: slugElection.value ? `/${slugElection.value}/candidats` : '/candidats' },
       { text: 'Guide Électoral', to: '/guide-electoral' },
+      ...(isEnabled('incidents') ? [{ text: 'Signaler un incident', to: '/signalements' }] : [])
     ]
   },
   {
@@ -149,12 +150,6 @@ const footerLinks = computed(() => [
       { text: 'Confidentialité', to: '/confidentialite' },
       { text: 'Contact', to: "https://blogueurs.bj/contact" },
     ]
-  },
-  ...(isEnabled('incidents') ? [{
-    title: 'Participation',
-    links: [
-      { text: 'Signaler un incident', to: '/signalements' },
-    ]
-  }] : [])
+  }
 ]);
 </script>

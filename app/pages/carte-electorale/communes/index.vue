@@ -50,7 +50,12 @@
             placeholder="Ex. Abomey, Cotonou, Parakou"
             icon="i-heroicons-magnifying-glass"
             size="lg"
-            class="w-full sm:w-96"
+            class="w-full sm:w-96 dark:bg-background"
+            variant="none"
+            :ui="{ 
+              base: 'dark:ring-1 dark:ring-gray-700 focus:ring-2 focus:ring-primary h-12',
+              rounded: 'rounded-xl'
+            }"
           />
         </div>
       </div>

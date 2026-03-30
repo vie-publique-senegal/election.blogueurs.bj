@@ -1,12 +1,12 @@
 <template>
-  <div class="relative overflow-hidden bg-gradient-to-br from-[#1a5c2a] via-[#1e6b31] to-[#145224] py-12 sm:py-16 lg:py-20">
+  <div class="relative overflow-hidden bg-gradient-to-br from-[#1a5c2a] via-[#1e6b31] to-[#145224] py-8 sm:py-16 lg:py-20">
     <!-- Subtle pattern overlay -->
     <div class="absolute inset-0 bg-[linear-gradient(160deg,#008a4c,#124931,#122b23)]" />
 
     <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
         <!-- Left: Text Content -->
-        <div class="space-y-6 text-center lg:text-left" :class="{ 'hero-fade-in': visible }">
+        <div class="space-y-4 text-center lg:text-left" :class="{ 'hero-fade-in': visible }">
           <!-- Date Badge -->
           <div class="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 px-4 py-1.5">
             <UIcon name="i-heroicons-calendar-days" class="h-4 w-4 text-white/80" />

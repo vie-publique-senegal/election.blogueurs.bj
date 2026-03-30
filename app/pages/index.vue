@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-10 pb-24">
+  <div class="space-y-10 pb-12">
     <!-- Hero Section -->
     <CandidateHero />
 
@@ -28,7 +28,7 @@
       </div>
 
       <template v-if="loadingCandidates && featuredTickets.length === 0">
-        <div class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <div class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] -mx-4 px-4 py-4 scroll-px-4 sm:mx-0 sm:px-0 sm:py-0">
           <div
             v-for="n in 3"
             :key="n"
@@ -36,7 +36,7 @@
           />
         </div>
       </template>
-      <div v-else-if="featuredTickets.length" class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      <div v-else-if="featuredTickets.length" class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] -mx-4 px-4 py-4 scroll-px-4 sm:mx-0 sm:px-0 sm:py-0">
         <CandidateCard
           v-for="ticket in featuredTickets"
           :key="ticket.list.id"
@@ -121,7 +121,7 @@
       </div>
 
       <template v-if="loadingNews && latestNews.length === 0">
-        <div class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <div class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] -mx-4 px-4 py-4 scroll-px-4 sm:mx-0 sm:px-0 sm:py-0">
           <div
             v-for="n in 3"
             :key="n"
@@ -129,7 +129,7 @@
           />
         </div>
       </template>
-      <div v-else-if="latestNews.length" class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      <div v-else-if="latestNews.length" class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] -mx-4 px-4 py-4 scroll-px-4 sm:mx-0 sm:px-0 sm:py-0">
         <NewsCard
           v-for="article in latestNews.slice(0, 3)"
           :key="article.id"
@@ -169,7 +169,7 @@
       </div>
 
       <template v-if="loadingDocs && latestDocs.length === 0">
-        <div class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <div class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] -mx-4 px-4 py-4 scroll-px-4 sm:mx-0 sm:px-0 sm:py-0">
           <div
             v-for="n in 3"
             :key="n"
@@ -183,7 +183,7 @@
           </div>
         </div>
       </template>
-      <div v-else-if="latestDocs.filter(d => d.type !== 'pv').length" class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      <div v-else-if="latestDocs.filter(d => d.type !== 'pv').length" class="flex overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 pb-4 sm:pb-0 snap-x sm:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] -mx-4 px-4 py-4 scroll-px-4 sm:mx-0 sm:px-0 sm:py-0">
         <NuxtLink
           v-for="doc in latestDocs.filter(d => d.type !== 'pv').slice(0, 3)"
           :key="doc.id"

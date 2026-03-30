@@ -74,20 +74,24 @@
             v-model="searchQuery"
             placeholder="Rechercher un arrondissement..."
             icon="i-heroicons-magnifying-glass"
-            class="w-full sm:w-64"
+            class="w-full sm:w-64 dark:bg-background"
             size="sm"
+            variant="none"
+            :ui="{ 
+              base: 'dark:ring-1 dark:ring-gray-700 focus:ring-2 focus:ring-primary',
+              rounded: 'rounded-xl'
+            }"
           />
-          <div class="flex items-center gap-2 text-sm">
-            <span class="text-gray-500">% femmes min :</span>
-            <input
-              v-model.number="minFemmes"
-              type="range"
-              min="0"
-              max="60"
-              step="5"
-              class="w-24"
+          <div class="flex items-center gap-4 text-sm flex-1 sm:justify-end">
+            <span class="text-gray-500 whitespace-nowrap">% femmes min :</span>
+            <USlider
+              v-model="minFemmes"
+              :min="0"
+              :max="60"
+              :step="1"
+              class="w-32"
             />
-            <span class="text-gray-900 dark:text-white font-bold w-10">{{ minFemmes }}%</span>
+            <span class="text-gray-900 dark:text-white font-black w-10 text-right">{{ minFemmes }}%</span>
           </div>
         </div>
       </div>
@@ -224,7 +228,7 @@ const toggleArrondissement = async (arr: LeiArrondissement) => {
 };
 
 const searchQuery = ref('');
-const minFemmes = ref(0);
+const minFemmes = ref(30);
 const sortField = ref<'inscrits' | 'femmes' | 'nb_pv' | 'nb_villages_quartiers'>('inscrits');
 const sortAsc = ref(false);
 

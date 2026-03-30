@@ -13,7 +13,7 @@
     </div>
 
     <div v-else-if="elections.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-      <UCard v-for="election in elections" :key="election.id" class="card-elevated group overflow-hidden border-none text-center p-6 transition-all hover:scale-105">
+      <UCard v-for="election in elections" :key="election.id" class="group overflow-hidden rounded-2xl bg-white dark:bg-gray-800/10 shadow-sm border border-gray-100 dark:border-gray-700 text-center p-6 transition-all hover:shadow-md hover:scale-[1.02]">
           <div class="flex flex-col items-center gap-5">
               <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                  <UIcon :name="getElectionIcon(election.type)" class="h-7 w-7" />

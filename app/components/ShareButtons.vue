@@ -62,7 +62,7 @@ const shareFacebook = () => {
   <div class="flex items-center gap-1">
     <button
       type="button"
-      class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 hover:bg-green-50 hover:text-green-600 dark:hover:bg-green-900/20 transition-colors"
+      class="flex h-8 w-8 items-center justify-center text-green-600 hover:text-green-700 transition-colors"
       title="Partager sur WhatsApp"
       @click="shareWhatsApp"
     >
@@ -70,7 +70,7 @@ const shareFacebook = () => {
     </button>
     <button
       type="button"
-      class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-800 dark:hover:text-white transition-colors"
+      class="flex h-8 w-8 items-center justify-center text-gray-900 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300 transition-colors"
       title="Partager sur X"
       @click="shareX"
     >
@@ -78,7 +78,7 @@ const shareFacebook = () => {
     </button>
     <button
       type="button"
-      class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-900/20 transition-colors"
+      class="flex h-8 w-8 items-center justify-center text-blue-600 hover:text-blue-700 transition-colors"
       title="Partager sur Facebook"
       @click="shareFacebook"
     >
@@ -86,7 +86,7 @@ const shareFacebook = () => {
     </button>
     <button
       type="button"
-      class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-primary dark:hover:bg-gray-800 transition-colors"
+      class="flex h-8 w-8 items-center justify-center text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors"
       :title="copied ? 'Lien copié !' : 'Copier le lien'"
       @click="handleShare"
     >

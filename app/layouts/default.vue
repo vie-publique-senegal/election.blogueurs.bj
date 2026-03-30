@@ -59,7 +59,12 @@
               Une plateforme citoyenne dédiée à l'information éclairée pour le renforcement de la démocratie au Bénin.
             </p>
             <div class="flex gap-4 justify-center sm:justify-start">
-              <a v-for="social in socialLinks" :key="social.icon" :href="social.href" :aria-label="social.name" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-white dark:bg-white/5 border border-gray-200 dark:border-gray-700 shadow-sm text-gray-500 hover:text-primary hover:border-primary/30 transition-all duration-300">
+              <a v-for="social in socialLinks" :key="social.icon" :href="social.href" :aria-label="social.name" target="_blank" rel="noopener noreferrer" :class="[
+                'transition-colors duration-300',
+                social.icon === 'i-simple-icons-x' && 'text-gray-900 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300',
+                social.icon === 'i-simple-icons-facebook' && 'text-blue-600 hover:text-blue-700',
+                social.icon === 'i-simple-icons-instagram' && 'text-pink-600 hover:text-pink-700',
+              ]">
                 <UIcon :name="social.icon" class="h-5 w-5" />
               </a>
             </div>

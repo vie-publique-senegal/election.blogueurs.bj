@@ -151,6 +151,8 @@ election-benin/
 
 Pour contribuer à ce projet, veuillez consulter notre [Guide de Contribution](CONTRIBUTING.md).
 
+## Licence
+Ce projet est sous licence GNU General Public License v3.0. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
 ## Contact
 
 Pour toute question ou demande, contacter l'équipe VPSN / Blogueurs du Bénin.

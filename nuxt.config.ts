@@ -34,7 +34,6 @@ export default defineNuxtConfig({
   },
 
   modules: [
-    '@nuxt/content',
     '@nuxt/image',
     '@nuxt/ui',
     '@nuxt/test-utils',

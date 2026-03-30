@@ -1,3 +1,5 @@
+import { createDirectus, readMe, rest, staticToken } from "@directus/sdk";
+
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
   const token = getCookie(event, "cms_token");
@@ -6,13 +8,14 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 401, message: "Non authentifié" });
   }
 
-  const cmsUrl = config.cmsApiUrl;
-
   try {
-    const res = await $fetch<any>(`${cmsUrl}/users/me`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    return { user: res?.data ?? null };
+    const client = createDirectus(config.cmsApiUrl)
+      .with(rest())
+      .with(staticToken(token));
+
+    const user = await client.request(readMe());
+
+    return { user };
   } catch {
     deleteCookie(event, "cms_token", { path: "/" });
     throw createError({ statusCode: 401, message: "Session expirée" });

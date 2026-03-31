@@ -3,7 +3,6 @@
  * pour les signalements d'incidents
  */
 
-// Enums strictes
 export const INCIDENT_TYPES = {
   DEPOUILLEMENT: "depouillement",
   MATERIEL: "materiel",
@@ -19,11 +18,9 @@ export const SCOPE_LEVELS = {
   DEPARTMENT: "department",
 } as const;
 
-// Types dérivés
 export type IncidentType = (typeof INCIDENT_TYPES)[keyof typeof INCIDENT_TYPES];
 export type ScopeLevel = (typeof SCOPE_LEVELS)[keyof typeof SCOPE_LEVELS];
 
-// Limites
 export const VALIDATION_LIMITS = {
   DESCRIPTION_MIN: 10,
   DESCRIPTION_MAX: 2000,
@@ -37,7 +34,6 @@ export const VALIDATION_LIMITS = {
   ALLOWED_FILE_TYPES: ["image/jpeg", "image/png", "image/webp"],
 } as const;
 
-// Regex patterns
 export const VALIDATION_PATTERNS = {
   // Email: RFC 5322 simplifié
   EMAIL: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
@@ -49,7 +45,6 @@ export const VALIDATION_PATTERNS = {
   BUREAU: /^[A-Z0-9-]+$/i,
 } as const;
 
-// Messages d'erreur standard
 export const ERROR_MESSAGES = {
   REQUIRED: (field: string) => `Le champ "${field}" est requis`,
   MIN_LENGTH: (field: string, min: number) => `"${field}" doit contenir au moins ${min} caractères`,

@@ -7,23 +7,16 @@
  * @param filePath - Le chemin ou ID du fichier
  */
 
-export const useCmsFile = (filePath: string | null | undefined): string => {
-  // Si pas de fichier, retourner une URL vide
+export const useCmsFile = (filePath: string | null | undefined): string => {
   if (!filePath) {
     return "";
-  }
-
-  // Si le fichier est déjà une URL externe complète (http/https), retourner telle quelle
+  }
   if (filePath.startsWith("http://") || filePath.startsWith("https://")) {
     return filePath;
-  }
-
-  // Si le fichier commence par /, c'est déjà une URL locale
+  }
   if (filePath.startsWith("/")) {
     return filePath;
-  }
-
-  // Sinon, c'est un ID du CMS, transformer en URL proxy SEO-friendly
+  }
   return `/cms/${filePath}`;
 };
 
@@ -36,19 +29,13 @@ export const useCmsFileAbsolute = (
   filePath: string | null | undefined,
 ): string => {
   const { siteUrl } = useSiteMetadata();
-  const relativeUrl = useCmsFile(filePath);
-
-  // Si c'est déjà une URL absolue
+  const relativeUrl = useCmsFile(filePath);
   if (relativeUrl.startsWith("http://") || relativeUrl.startsWith("https://")) {
     return relativeUrl;
-  }
-
-  // Si pas de fichier
+  }
   if (!relativeUrl) {
     return "";
-  }
-
-  // Construire l'URL absolue
+  }
   return `${siteUrl}${relativeUrl}`;
 };
 
@@ -65,9 +52,7 @@ export const openCmsFile = (
   const fileUrl = useCmsFile(filePath);
 
   if (fileUrl) {
-    const newWindow = window.open(fileUrl, "_blank");
-
-    // Optionnel : changer le titre de l'onglet si un nom de fichier est fourni
+    const newWindow = window.open(fileUrl, "_blank");
     if (newWindow && filename) {
       newWindow.addEventListener("load", () => {
         if (newWindow.document) {

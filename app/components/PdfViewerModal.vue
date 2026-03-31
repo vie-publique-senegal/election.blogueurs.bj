@@ -213,7 +213,7 @@ onUnmounted(() => {
 <template>
   <Teleport to="body">
     <div class="fixed inset-0 z-[100] flex flex-col bg-gray-900/95 dark:bg-black/95">
-      <!-- Header -->
+
       <header class="flex items-center justify-between border-b border-gray-700 bg-gray-800 px-4 py-3 dark:border-gray-600 dark:bg-background">
         <h2 class="truncate text-sm font-medium text-white sm:text-base">{{ title }}</h2>
         <div class="flex items-center gap-2">
@@ -242,10 +242,7 @@ onUnmounted(() => {
           </button>
         </div>
       </header>
-
-      <!-- Toolbar -->
       <div class="flex flex-wrap items-center justify-center gap-2 border-b border-gray-700 bg-gray-800/50 px-4 py-2 sm:gap-4 dark:border-gray-600 dark:bg-background/50">
-        <!-- Page navigation -->
         <div class="flex items-center gap-1">
           <button
             @click="goToPrev"
@@ -267,8 +264,6 @@ onUnmounted(() => {
         </div>
 
         <div class="hidden h-6 w-px bg-gray-600 sm:block" />
-
-        <!-- Zoom -->
         <div class="flex items-center gap-1">
           <button
             @click="zoomOut"
@@ -295,10 +290,8 @@ onUnmounted(() => {
           </button>
         </div>
       </div>
-
-      <!-- PDF Content -->
       <div ref="containerRef" class="relative flex-1 overflow-auto bg-gray-950 p-4 dark:bg-black">
-        <!-- Loading -->
+
         <div v-if="loading" class="absolute inset-0 z-10 flex items-center justify-center bg-gray-900/90">
           <div class="text-center">
             <UIcon class="mx-auto h-8 w-8 animate-spin text-gray-400" name="i-heroicons-arrow-path" />
@@ -309,7 +302,6 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <!-- Error -->
         <div v-if="error" class="flex h-full items-center justify-center">
           <div class="text-center">
             <UIcon name="i-heroicons-exclamation-triangle" class="mx-auto h-12 w-12 text-red-400" />
@@ -324,8 +316,6 @@ onUnmounted(() => {
             </a>
           </div>
         </div>
-
-        <!-- PDF Canvas Pages -->
         <div v-show="!loading && !error" class="flex flex-col items-center gap-4">
           <canvas
             v-for="i in totalPages"
@@ -339,3 +329,4 @@ onUnmounted(() => {
     </div>
   </Teleport>
 </template>
+

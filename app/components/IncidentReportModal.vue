@@ -9,8 +9,6 @@
           <UButton color="gray" variant="ghost" icon="i-heroicons-x-mark-20-solid" class="-my-1" @click="handleClose" />
         </div>
       </template>
-
-      <!-- Message de succès -->
       <UAlert
         v-if="successMessage"
         color="green"
@@ -18,8 +16,6 @@
         :title="successMessage"
         class="mb-4"
       />
-
-      <!-- Erreurs -->
       <UAlert
         v-if="errors.length > 0"
         color="red"
@@ -34,9 +30,7 @@
         </template>
       </UAlert>
 
-      <!-- Formulaire -->
       <form v-if="!successMessage" @submit.prevent="handleSubmit" class="space-y-4">
-        <!-- Type -->
         <UFormGroup label="Type d'incident" :error="getFieldError('type')">
           <USelectMenu
             v-model="form.type"
@@ -48,7 +42,6 @@
           />
         </UFormGroup>
 
-        <!-- Description -->
         <UFormGroup label="Description *" :error="getFieldError('description')">
           <UTextarea
             v-model="form.description"
@@ -62,8 +55,6 @@
             </span>
           </template>
         </UFormGroup>
-
-        <!-- Niveau -->
         <UFormGroup label="Niveau de localisation" :error="getFieldError('scope_level')">
           <USelectMenu
             v-model="form.scope_level"
@@ -76,7 +67,6 @@
         </UFormGroup>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Département -->
           <UFormGroup label="Département" :error="getFieldError('department')">
             <USelectMenu
               v-model="form.department"
@@ -89,8 +79,6 @@
               @change="onDepartmentChange"
             />
           </UFormGroup>
-
-          <!-- Commune -->
           <UFormGroup v-if="form.scope_level !== 'department'" label="Commune" :error="getFieldError('municipality')">
             <USelectMenu
               v-model="form.municipality"
@@ -105,8 +93,6 @@
             />
           </UFormGroup>
         </div>
-
-        <!-- Bureau -->
         <UFormGroup v-if="form.scope_level === 'bureau'" label="Bureau de vote" :error="getFieldError('bureau')">
           <UInput
             v-model="form.bureau"
@@ -114,8 +100,6 @@
             @blur="validateFieldRealtime('bureau')"
           />
         </UFormGroup>
-
-        <!-- Nom (optionnel) -->
         <UFormGroup label="Votre nom (optionnel)" :error="getFieldError('reporter_name')">
           <UInput
             v-model="form.reporter_name"
@@ -125,7 +109,6 @@
         </UFormGroup>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Email -->
           <UFormGroup label="Email (optionnel)" :error="getFieldError('reporter_email')">
             <UInput
               v-model="form.reporter_email"
@@ -134,8 +117,6 @@
               @blur="validateFieldRealtime('reporter_email')"
             />
           </UFormGroup>
-
-          <!-- Téléphone -->
           <UFormGroup label="Téléphone (optionnel)" :error="getFieldError('reporter_phone')">
             <UInput
               v-model="form.reporter_phone"
@@ -145,8 +126,6 @@
             />
           </UFormGroup>
         </div>
-
-        <!-- Pièces jointes (photos) -->
         <UFormGroup label="Pièce jointe (optionnel)" :error="getFieldError('attachment')">
           <div class="space-y-2">
             <label
@@ -169,8 +148,6 @@
                 @change="handleFileSelect"
               />
             </label>
-
-            <!-- Fichier sélectionné -->
             <div v-if="form.attachment" class="flex items-center justify-between bg-gray-100 dark:bg-gray-800/10 p-3 rounded-lg">
               <div class="flex items-center gap-2 min-w-0">
                 <UIcon name="i-heroicons-photo" class="h-4 w-4 shrink-0 text-gray-500" />
@@ -187,8 +164,6 @@
             </div>
           </div>
         </UFormGroup>
-
-        <!-- Actions -->
         <div class="flex gap-3 pt-4 justify-end">
           <UButton type="button" color="gray" variant="ghost" @click="handleClose" :disabled="loading">
             Annuler
@@ -203,8 +178,6 @@
           </UButton>
         </div>
       </form>
-
-      <!-- Bouton après succès -->
       <div v-else class="flex justify-end pt-4">
         <UButton @click="handleClose">Fermer</UButton>
       </div>
@@ -264,9 +237,7 @@ const departments = ref<Department[]>([]);
 const municipalities = ref<Municipality[]>([]);
 const loadingDepts = ref(false);
 const loadingMunicipalities = ref(false);
-const fileInput = ref<HTMLInputElement | null>(null);
-
-// Options pour les types d'incidents (définis dans le schéma Directus)
+const fileInput = ref<HTMLInputElement | null>(null);
 const typeOptions = [
   { label: "Problème de dépouillement", value: "depouillement" },
   { label: "Manque de matériel", value: "materiel" },
@@ -385,3 +356,4 @@ onMounted(() => {
   fetchDepartments();
 });
 </script>
+

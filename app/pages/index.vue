@@ -1,9 +1,8 @@
 <template>
   <div class="space-y-10 pb-12">
-    <!-- Hero Section -->
+
     <CandidateHero />
 
-    <!-- Featured Tickets (Candidates) -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div
         class="flex flex-col items-center text-center space-y-2 max-w-3xl mx-auto"
@@ -52,7 +51,6 @@
       </div>
     </section>
 
-    <!-- Carte électorale -->
     <section ref="mapSectionRef" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div
         class="flex flex-col items-center text-center space-y-2 max-w-3xl mx-auto mb-6"
@@ -108,7 +106,6 @@
       </div>
     </section>
 
-    <!-- Dernières Nouvelles -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div class="flex flex-col items-center text-center space-y-2 max-w-3xl mx-auto">
         <h2 class="text-xs font-black uppercase tracking-[0.3em] text-primary">
@@ -155,7 +152,6 @@
       </div>
     </section>
 
-    <!-- Documentation Officielle -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div class="flex flex-col items-center text-center space-y-2 max-w-3xl mx-auto">
         <h2 class="text-xs font-black uppercase tracking-[0.3em] text-primary">
@@ -242,7 +238,6 @@
       </div>
     </section>
 
-    <!-- Signalement d'incidents -->
     <section v-if="isEnabled('incidents')" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="rounded-2xl border border-yellow-200 dark:border-yellow-800 bg-yellow-50 dark:bg-yellow-900/10 p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:justify-between">
         <div class="flex items-center gap-3">
@@ -260,7 +255,6 @@
       </div>
     </section>
 
-    <!-- Modal signalement -->
     <IncidentReportModal v-if="isEnabled('incidents')" v-model="showIncidentModal" />
   </div>
 </template>
@@ -272,7 +266,6 @@ import { useElections } from "~/composables/useElections";
 import { useFeatureFlags } from "~/composables/useFeatureFlags";
 import { useNews } from "~/composables/useNews";
 
-// Data Logic
 const { isEnabled } = useFeatureFlags();
 const showIncidentModal = ref(false);
 const { elections, refresh: refreshElections } = useElections();
@@ -280,7 +273,6 @@ const newsStore = useNews({ limit: 3, featured: true });
 const docsStore = useDocuments({ limit: 3, featured: true });
 const { fetchDepartements, fetchCommunes } = useLeiGeo();
 
-// Lazy-loading de la carte (ne charge Leaflet qu'au scroll)
 const { target: mapSectionRef, isVisible: mapVisible } = useLazyIntersection('300px 0px');
 
 // Most recent election (sorted by -year), regardless of status
@@ -290,12 +282,10 @@ const defaultElectionSlug = computed(() => mostRecentElection.value?.slug);
 
 const candidatesStore = useElectionCandidates({ electionId: mostRecentElectionId });
 
-// Extraction des données réactives
 const { presidentialTickets, loading: loadingCandidates } = candidatesStore;
 const { articles: latestNews, loading: loadingNews } = newsStore;
 const { documents: latestDocs, loading: loadingDocs } = docsStore;
 
-// LEI data
 const {
   data: departementsData,
   pending: pendingLeiDepartements,
@@ -379,3 +369,4 @@ useSchemaOrg([
   }),
 ])
 </script>
+

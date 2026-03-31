@@ -1,18 +1,15 @@
 <template>
   <div class="relative w-full" style="padding-bottom: 56.25%">
-    <!-- Frame extraite -->
     <img
       v-if="thumbnailUrl"
       :src="thumbnailUrl"
       class="absolute inset-0 w-full h-full object-cover"
       aria-hidden="true"
     />
-    <!-- Gradient fallback pendant le chargement -->
     <div
       class="absolute inset-0 bg-gradient-to-br from-gray-700 to-gray-900 transition-opacity duration-300"
       :class="thumbnailUrl ? 'opacity-0' : 'opacity-100'"
     />
-    <!-- Vidéo cachée pour extraction de frame -->
     <video
       ref="videoRef"
       :src="src"
@@ -24,7 +21,6 @@
       @seeked="onSeeked"
       @error="onError"
     />
-    <!-- Play button overlay -->
     <div class="absolute inset-0 flex items-center justify-center">
       <div
         class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-white transition-all duration-200"

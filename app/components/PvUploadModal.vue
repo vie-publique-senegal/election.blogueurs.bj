@@ -13,8 +13,6 @@
           </p>
         </div>
       </div>
-
-      <!-- Feature désactivé -->
       <div v-if="!activeElection && !loadingElection" class="rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 px-4 py-4 text-center">
         <UIcon name="i-heroicons-lock-closed" class="mx-auto mb-2 h-8 w-8 text-amber-500" />
         <p class="text-sm font-bold text-amber-800 dark:text-amber-200">Upload désactivé</p>
@@ -22,7 +20,6 @@
       </div>
 
       <form v-else class="space-y-4" @submit.prevent="handleUpload">
-        <!-- Tour -->
         <div>
           <label class="mb-1 block text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
             Tour <span class="text-red-500">*</span>
@@ -40,8 +37,6 @@
             <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
           </div>
         </div>
-
-        <!-- Département -->
         <div>
           <label class="mb-1 block text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
             Département <span class="text-red-500">*</span>
@@ -60,8 +55,6 @@
             <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
           </div>
         </div>
-
-        <!-- Commune -->
         <div>
           <label class="mb-1 block text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
             Commune <span class="text-red-500">*</span>
@@ -79,8 +72,6 @@
             <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
           </div>
         </div>
-
-        <!-- Bureau de vote -->
         <div>
           <label class="mb-1 block text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
             Bureau de vote <span class="text-red-500">*</span>
@@ -94,7 +85,6 @@
           />
         </div>
 
-        <!-- Image -->
         <div>
           <label class="mb-1 block text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
             Photo du PV <span class="text-red-500">*</span>
@@ -126,13 +116,9 @@
             <p class="mt-1 text-[10px] text-gray-400">JPG, PNG, WEBP — max 20 Mo</p>
           </div>
         </div>
-
-        <!-- Erreur -->
         <div v-if="errorMsg" class="rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 px-4 py-3 text-xs font-medium text-red-700 dark:text-red-300">
           {{ errorMsg }}
         </div>
-
-        <!-- Succès -->
         <div v-if="successMsg" class="rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 px-4 py-3 text-xs font-medium text-green-700 dark:text-green-300">
           {{ successMsg }}
         </div>
@@ -293,3 +279,4 @@ const handleUpload = async () => {
   }
 };
 </script>
+

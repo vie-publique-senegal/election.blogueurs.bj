@@ -1,7 +1,7 @@
 <template>
   <UCard class="card-elevated group overflow-hidden border border-gray-200 dark:border-gray-700 transition-all duration-300 dark:bg-gray-800/10">
     <NuxtLink :to="`/documents/${document.slug || document.id}`" class="flex items-start p-4 gap-4">
-      <!-- Icon/Cover -->
+
       <div v-if="document.cover_image" class="relative h-28 w-20 flex-shrink-0 overflow-hidden rounded-lg shadow-md transition-transform duration-500 group-hover:scale-105">
         <CmsImage
           :src="document.cover_image"
@@ -15,7 +15,6 @@
         <UIcon name="i-heroicons-document-text" class="h-10 w-10 text-gray-400 group-hover:text-primary transition-colors" />
       </div>
 
-      <!-- Content -->
       <div class="flex flex-col flex-1 space-y-2 py-1">
         <div class="flex items-center gap-2">
             <span v-if="document.type" class="inline-flex items-center rounded-full bg-accent/20 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-accent-foreground border border-accent/30 shadow-sm backdrop-blur-sm">
@@ -64,3 +63,4 @@ const formatDate = (dateString: string) => {
   });
 };
 </script>
+

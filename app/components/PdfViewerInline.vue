@@ -162,7 +162,6 @@ onUnmounted(() => {
 
 <template>
   <div ref="containerRef" class="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700">
-    <!-- Mini toolbar -->
     <div class="flex items-center justify-between bg-gray-50 px-3 py-2 dark:bg-background">
       <span class="text-xs text-gray-500 dark:text-gray-400">
         <template v-if="totalPages">
@@ -180,14 +179,12 @@ onUnmounted(() => {
         Plein écran
       </button>
     </div>
-
-    <!-- PDF scroll area -->
     <div
       ref="scrollRef"
       class="relative overflow-auto bg-gray-100 dark:bg-background"
       :style="{ maxHeight }"
     >
-      <!-- Loading -->
+
       <div v-if="loading" class="flex items-center justify-center py-20">
         <div class="text-center">
           <UIcon class="mx-auto h-6 w-6 animate-spin text-gray-400" name="i-heroicons-arrow-path" />
@@ -198,7 +195,6 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- Error -->
       <div v-if="error" class="flex items-center justify-center py-20">
         <div class="text-center">
           <UIcon name="i-heroicons-exclamation-triangle" class="mx-auto h-8 w-8 text-red-400" />
@@ -213,8 +209,6 @@ onUnmounted(() => {
           </a>
         </div>
       </div>
-
-      <!-- Pages -->
       <div v-show="!loading && !error" class="flex flex-col items-center gap-3 p-4">
         <canvas
           v-for="i in totalPages"
@@ -227,3 +221,4 @@ onUnmounted(() => {
     </div>
   </div>
 </template>
+

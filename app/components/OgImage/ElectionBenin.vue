@@ -21,7 +21,7 @@
       <div :style="{ width: '14px', height: '56px', background: '#008751', marginRight: '6px', borderRadius: '6px' }" />
       <div :style="{ width: '14px', height: '56px', background: '#FCD116', marginRight: '6px', borderRadius: '6px' }" />
       <div :style="{ width: '14px', height: '56px', background: '#E8112D', borderRadius: '6px', marginRight: '28px' }" />
-      <!-- Badge site -->
+
       <div
         :style="{
           display: 'flex',
@@ -38,7 +38,6 @@
       </div>
     </div>
 
-    <!-- Label (type page : Élection, Candidat, Actualité…) -->
     <div
       :style="{
         display: 'flex',
@@ -52,8 +51,6 @@
     >
       {{ label || 'Guide Électoral Bénin' }}
     </div>
-
-    <!-- Titre principal -->
     <div
       :style="{
         display: 'flex',
@@ -68,8 +65,6 @@
     >
       {{ title || 'Guide Électoral Bénin 2026' }}
     </div>
-
-    <!-- Pied -->
     <div
       :style="{
         display: 'flex',
@@ -80,7 +75,6 @@
         borderTop: '1px solid rgba(255,255,255,0.15)',
       }"
     >
-      <!-- Drapeau Bénin miniature -->
       <div :style="{ display: 'flex', alignItems: 'center', gap: '8px' }">
         <div :style="{ display: 'flex', gap: '3px' }">
           <div :style="{ width: '6px', height: '22px', background: '#008751', borderRadius: '3px' }" />
@@ -112,3 +106,4 @@ const titleFontSize = computed(() => {
   return '60px'
 })
 </script>
+

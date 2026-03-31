@@ -1,9 +1,7 @@
 <template>
   <div class="card-elevated overflow-hidden rounded-2xl bg-white shadow-sm border border-gray-200 dark:border-gray-700 dark:bg-gray-800/10">
     <div class="flex flex-col">
-      <!-- Combined Photo Container -->
       <NuxtLink :to="ticketPath" class="relative block h-44 sm:h-52 w-full overflow-hidden bg-gray-100 dark:bg-gray-800/10">
-        <!-- President Photo (Left) -->
         <div class="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r-2 border-white dark:border-gray-700">
           <CmsImage
             v-if="president?.photo"
@@ -16,13 +14,10 @@
           <div v-else class="flex h-full w-full items-center justify-center bg-gray-200 dark:bg-gray-800/10">
             <UIcon name="i-heroicons-user" class="h-16 w-16 text-gray-400" />
           </div>
-          <!-- Président label — en haut -->
           <div class="absolute top-2 left-2 bg-primary px-2 py-0.5 text-[10px] font-bold text-white rounded-md uppercase tracking-wider shadow-lg">
             {{ president?.gender === 'F' ? 'Présidente' : 'Président' }}
           </div>
         </div>
-
-        <!-- Vice-President Photo (Right) -->
         <div class="absolute inset-y-0 right-0 w-1/2 overflow-hidden">
           <CmsImage
             v-if="vicePresident?.photo"
@@ -35,13 +30,10 @@
           <div v-else class="flex h-full w-full items-center justify-center bg-gray-200 dark:bg-gray-800/10">
             <UIcon name="i-heroicons-user" class="h-16 w-16 text-gray-400" />
           </div>
-          <!-- VP label — en haut -->
           <div class="absolute top-2 right-2 bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-foreground rounded-md uppercase tracking-wider shadow-lg">
             {{ vicePresident?.gender === 'F' ? 'Vice-Pdte' : 'Vice-Pdt' }}
           </div>
         </div>
-
-        <!-- Bandeau coalition (bas de la photo) -->
         <div
           class="absolute bottom-0 inset-x-0 flex items-center justify-center gap-2 px-4 py-1.5 text-white font-black tracking-tight"
           :style="{ backgroundColor: list?.coalition?.color || 'hsl(var(--primary))' }"
@@ -58,7 +50,6 @@
 
       <div class="p-4 sm:p-5 space-y-4 text-center">
         <div class="space-y-3">
-          <!-- Président -->
           <div>
             <h3 class="text-xl font-black text-gray-900 dark:text-white leading-tight tracking-tight sm:text-[1.7rem] text-balance break-words">
               {{ president?.first_name }} {{ president?.last_name }}
@@ -67,8 +58,6 @@
           </div>
 
           <div class="mx-auto h-px w-12 bg-gray-200 dark:bg-gray-800/10" />
-
-          <!-- VP -->
           <div v-if="vicePresident">
             <h4 class="text-base font-bold text-gray-700 dark:text-gray-100 leading-tight tracking-tight sm:text-[1.35rem] text-balance break-words">
               {{ vicePresident?.first_name }} {{ vicePresident?.last_name }}

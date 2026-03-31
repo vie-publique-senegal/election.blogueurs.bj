@@ -21,20 +21,14 @@ export const useCmsCollection = <T>(options: CmsCollectionOptions) => {
     page = 1,
     search = '',
     transform,
-  } = options;
-
-  // Construction des paramètres de requête réactifs
+  } = options;
   const query = computed(() => {
-    const params: Record<string, any> = {};
-
-    // Si c'est une collection (liste)
+    const params: Record<string, any> = {};
     if (!unref(id)) {
       params.limit = unref(limit);
       params.page = unref(page);
       params.sortBy = unref(sort);
-    }
-
-    // Ajout des filtres
+    }
     const resolvedFilters = unref(filters);
     if (resolvedFilters && Object.keys(resolvedFilters).length > 0) {
       Object.keys(resolvedFilters).forEach((key) => {
@@ -42,23 +36,17 @@ export const useCmsCollection = <T>(options: CmsCollectionOptions) => {
           params[key] = resolvedFilters[key];
         }
       });
-    }
-
-    // Ajout de la recherche
+    }
     const searchValue = unref(search);
     if (searchValue) {
       params.search = searchValue;
-    }
-
-    // Ajout des champs si spécifiés
+    }
     if (fields.length > 0) {
       params.fields = fields.join(',');
     }
 
     return params;
-  });
-
-  // Construction de l'URL selon la collection
+  });
   const url = computed(() => {
     const _id = unref(id);
     if (_id) {
@@ -66,17 +54,14 @@ export const useCmsCollection = <T>(options: CmsCollectionOptions) => {
     } else {
       return `/api/${collection}`;
     }
-  });
-
-  // Appel API
+  });
   const { data, pending, error, refresh } = useFetch(url, {
     query: computed(() => (unref(id) ? undefined : query.value)),
     transform: (response: any) => {
       let items: any[] = [];
       let paginationData = {};
 
-      if (unref(id)) {
-        // Pour les détails
+      if (unref(id)) {
         items = [response.data || response.item || response];
         paginationData = {
           page: 1,
@@ -84,8 +69,7 @@ export const useCmsCollection = <T>(options: CmsCollectionOptions) => {
           total: 1,
           totalPages: 1,
         };
-      } else {
-        // Pour les collections
+      } else {
         items = response.data || response.items || [];
         paginationData = response.pagination || {
           page: unref(page),
@@ -102,11 +86,7 @@ export const useCmsCollection = <T>(options: CmsCollectionOptions) => {
 
       return transform ? transform(baseData) : baseData;
     },
-  });
-
-  // Vue native watch on the query computed: fires whenever query.value changes
-  // (new object reference = new filter/page/sort/search). More reliable than
-  // Nuxt's built-in watch option which can miss changes in computed-returned objects.
+  });
   watch(query, () => refresh());
 
   return {

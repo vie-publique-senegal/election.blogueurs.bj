@@ -8,26 +8,17 @@
  * @param quality - La qualité de l'image (optionnel, entre 1-100)
  */
 
-export const useCmsImage = (imagePath: string | null | undefined, quality?: number | string): string => {
-  // Si pas d'image, retourner une image par défaut
+export const useCmsImage = (imagePath: string | null | undefined, quality?: number | string): string => {
   if (!imagePath) {
     return '/images/placeholder.jpg'
-  }
-
-  // Si l'image est déjà une URL externe complète (http/https), retourner telle quelle
+  }
   if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
     return imagePath
-  }
-
-  // Si l'image commence par /, c'est déjà une URL locale
+  }
   if (imagePath.startsWith('/')) {
     return imagePath
-  }
-
-  // Sinon, c'est un ID du CMS, transformer en URL proxy SEO-friendly
-  let proxyUrl = `/cms/${imagePath}`
-
-  // Ajouter le paramètre de qualité si fourni
+  }
+  let proxyUrl = `/cms/${imagePath}`
   if (quality) {
     proxyUrl += `?quality=${quality}`
   }
@@ -43,13 +34,9 @@ export const useCmsImage = (imagePath: string | null | undefined, quality?: numb
  */
 export const useCmsImageAbsolute = (imagePath: string | null | undefined, quality?: number | string): string => {
   const { siteUrl } = useSiteMetadata()
-  const relativeUrl = useCmsImage(imagePath, quality)
-  
-  // Si c'est déjà une URL absolue
+  const relativeUrl = useCmsImage(imagePath, quality)
   if (relativeUrl.startsWith('http://') || relativeUrl.startsWith('https://')) {
     return relativeUrl
-  }
-  
-  // Construire l'URL absolue
+  }
   return `${siteUrl}${relativeUrl}`
 }

@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-gray-50 dark:bg-background pb-20">
-    <!-- Breadcrumb hidden on mobile -->
+
     <div class="hidden sm:block mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
       <UBreadcrumb
         :links="[
@@ -11,10 +11,9 @@
       />
     </div>
 
-    <!-- Sticky Header -->
     <header class="sticky top-20 z-40 border-b border-gray-200 bg-white/90 backdrop-blur-xl shadow-sm dark:border-gray-700 dark:bg-background/90">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4">
-        <!-- Title + Controls -->
+
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
             <UIcon name="i-heroicons-document-text" class="h-5 w-5 text-primary" />
@@ -24,7 +23,6 @@
             </span>
           </div>
           <div class="flex items-center gap-2">
-            <!-- Type Filter (desktop) -->
             <div v-if="docTypes.length > 0" class="relative hidden sm:block">
               <select
                 :value="filterValue"
@@ -36,8 +34,6 @@
               </select>
               <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
             </div>
-
-            <!-- Sort (desktop) -->
             <div class="relative hidden sm:block">
               <select
                 :value="sortBy"
@@ -48,7 +44,6 @@
               </select>
               <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
             </div>
-            <!-- View Toggle -->
             <div class="flex rounded-lg bg-gray-100 p-0.5 dark:bg-gray-900">
               <button
                 type="button"
@@ -70,7 +65,6 @@
           </div>
         </div>
 
-        <!-- Search -->
         <div class="group relative mt-3">
           <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
             <UIcon name="i-heroicons-magnifying-glass-20-solid" class="h-4 w-4 text-gray-400 group-focus-within:text-primary transition-colors" />
@@ -93,11 +87,9 @@
             </span>
           </button>
         </div>
-
-        <!-- Mobile Controls -->
         <div class="mt-2 flex flex-col gap-2 sm:hidden">
           <div class="flex items-center gap-2">
-            <!-- Filter Type -->
+
             <div v-if="docTypes.length > 0" class="relative flex-1">
               <select
                 :value="filterValue"
@@ -109,8 +101,6 @@
               </select>
               <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
             </div>
-
-            <!-- Sort -->
             <div class="relative flex-1">
               <select
                 :value="sortBy"
@@ -128,12 +118,10 @@
     </header>
 
     <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6">
-      <!-- Results info (desktop) -->
       <p v-if="searchQuery && totalItems" class="hidden sm:block mb-4 text-xs text-gray-500 dark:text-gray-400">
         {{ totalItems }} résultat{{ totalItems > 1 ? 's' : '' }} pour « {{ searchQuery }} »
       </p>
 
-      <!-- Loading Skeleton -->
       <template v-if="loading">
         <div v-if="viewMode === 'grid'" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
           <div v-for="n in 8" :key="n" class="overflow-hidden rounded-xl bg-white dark:bg-gray-900 shadow-sm">
@@ -160,7 +148,6 @@
         </div>
       </template>
 
-      <!-- Error State -->
       <div v-else-if="error" class="py-16 text-center">
         <div class="mx-auto max-w-sm rounded-2xl border border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-900/20 p-6">
           <UIcon name="i-heroicons-exclamation-triangle" class="mx-auto mb-3 h-10 w-10 text-red-500" />
@@ -169,8 +156,6 @@
           <UButton color="red" variant="soft" size="xs" class="mt-4" icon="i-heroicons-arrow-path" @click="refresh()">Réessayer</UButton>
         </div>
       </div>
-
-      <!-- Empty State -->
       <div v-else-if="!documents.length" class="py-20 text-center">
         <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800/10">
           <UIcon name="i-heroicons-document-magnifying-glass" class="h-8 w-8 text-gray-400" />
@@ -180,9 +165,8 @@
         <UButton v-if="searchQuery" color="gray" variant="soft" size="sm" class="mt-4" @click="setSearchQuery('')">Effacer la recherche</UButton>
       </div>
 
-      <!-- Content -->
       <template v-else>
-        <!-- Grid View -->
+
         <div v-if="viewMode === 'grid'" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
           <component
             :is="(doc.slug || doc.id) ? NuxtLinkComp : 'a'"
@@ -213,8 +197,6 @@
             </div>
           </component>
         </div>
-
-        <!-- List View -->
         <div v-else class="space-y-2">
           <component
             :is="(doc.slug || doc.id) ? NuxtLinkComp : 'a'"
@@ -249,7 +231,6 @@
           </component>
         </div>
 
-        <!-- Pagination -->
         <div v-if="totalPages > 1" class="mt-8 flex justify-center">
           <UPagination
             :model-value="currentPage"
@@ -286,9 +267,7 @@ const {
   setSortBy,
   filterValue,
   setFilterValue,
-} = useDocuments({ limit: 12 });
-
-// Fetch document types from CMS
+} = useDocuments({ limit: 12 });
 const { data: typesData } = await useFetch<{ data: string[] }>('/api/documents/types');
 const docTypes = computed(() => typesData.value?.data ?? []);
 
@@ -348,3 +327,4 @@ useSchemaOrg([
   }),
 ])
 </script>
+

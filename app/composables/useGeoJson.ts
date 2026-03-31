@@ -1,6 +1,3 @@
-/**
- * Types pour les features GeoJSON
- */
 export interface GeoJsonFeature {
   type: 'Feature';
   properties: Record<string, any>;
@@ -20,9 +17,6 @@ export interface GeoJsonCollection {
  * Utilise les routes serveur /api/geojson/* pour le chargement
  */
 export const useGeoJson = () => {
-  /**
-   * Charge le GeoJSON des départements
-   */
   const fetchDepartementsGeoJson = () => {
     return useAsyncData<GeoJsonCollection>(
       'geojson-departements',
@@ -33,9 +27,6 @@ export const useGeoJson = () => {
     );
   };
 
-  /**
-   * Charge le GeoJSON des communes
-   */
   const fetchCommunesGeoJson = () => {
     return useAsyncData<GeoJsonCollection>(
       'geojson-communes',
@@ -46,9 +37,6 @@ export const useGeoJson = () => {
     );
   };
 
-  /**
-   * Charge les deux GeoJSON en parallèle
-   */
   const fetchAllGeoJson = async () => {
     const [depts, communes] = await Promise.all([
       fetchDepartementsGeoJson(),
@@ -61,9 +49,6 @@ export const useGeoJson = () => {
     };
   };
 
-  /**
-   * Calcule les bounds d'un feature GeoJSON
-   */
   const getFeatureBounds = (feature: GeoJsonFeature): [[number, number], [number, number]] | null => {
     if (!feature?.geometry?.coordinates) return null;
 

@@ -1,6 +1,5 @@
 <template>
   <div class="pb-24">
-    <!-- Breadcrumb (hidden on mobile) -->
     <div class="hidden md:block max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
       <UBreadcrumb
         :links="[
@@ -13,20 +12,14 @@
     </div>
 
     <div class="px-4 sm:px-6 lg:px-8 mx-auto max-w-5xl space-y-6 mt-4 sm:mt-8">
-      <!-- Loading -->
       <div v-if="loading" class="space-y-6">
         <div class="h-12 w-1/2 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-xl" />
         <div class="h-64 w-full bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-3xl" />
       </div>
-
-      <!-- Not found -->
       <div v-else-if="!ticket" class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-50 dark:bg-background rounded-3xl">
         Ticket introuvable
       </div>
-
-      <!-- Content -->
       <template v-else>
-        <!-- Header du ticket -->
         <div class="space-y-4">
           <div class="flex items-center gap-3">
             <CmsImage
@@ -53,8 +46,6 @@
           </div>
           <div class="h-1 w-16 rounded-full" :style="{ backgroundColor: ticket.list?.coalition?.color || 'hsl(var(--primary))' }" />
         </div>
-
-        <!-- Sticky Tabs -->
         <div
           class="sticky top-[80px] z-40 border-b border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-background/95 backdrop-blur-sm transition-shadow duration-200"
           :class="isTabsSticky ? 'shadow-sm' : ''"
@@ -76,8 +67,6 @@
             </button>
           </div>
         </div>
-
-        <!-- President Section -->
         <div v-if="ticket.president" ref="presidentRef" class="pt-6">
           <CandidateProfile
             :candidate="ticket.president"
@@ -85,8 +74,6 @@
             :candidate-path="presidentPath"
           />
         </div>
-
-        <!-- Programme Section -->
         <div v-if="programme" ref="programmeRef" class="pt-6">
           <div class="rounded-3xl bg-gray-50 dark:bg-background border border-gray-100 dark:border-gray-700 p-6 sm:p-8 space-y-5">
             <div class="space-y-1">
@@ -118,8 +105,6 @@
             </NuxtLink>
           </div>
         </div>
-
-        <!-- VP Section -->
         <div v-if="ticket.vicePresident" ref="vpRef" class="pt-6">
           <CandidateProfile
             :candidate="ticket.vicePresident"
@@ -209,9 +194,7 @@ const tabItems = computed(() => {
     items.push({ key: 'vp', label: vpLabel });
   }
   return items;
-});
-
-// Sticky tabs
+});
 const presidentRef = ref<HTMLElement | null>(null);
 const programmeRef = ref<HTMLElement | null>(null);
 const vpRef = ref<HTMLElement | null>(null);

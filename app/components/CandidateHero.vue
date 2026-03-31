@@ -1,13 +1,10 @@
 <template>
   <div class="relative overflow-hidden bg-gradient-to-br from-[#1a5c2a] via-[#1e6b31] to-[#145224] py-8 sm:py-16 lg:py-20">
-    <!-- Subtle pattern overlay -->
     <div class="absolute inset-0 bg-[linear-gradient(160deg,#008a4c,#124931,#122b23)]" />
 
     <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-        <!-- Left: Text Content -->
         <div class="space-y-4 text-center lg:text-left" :class="{ 'hero-fade-in': visible }">
-          <!-- Date Badge -->
           <div class="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 px-4 py-1.5">
             <UIcon name="i-heroicons-calendar-days" class="h-4 w-4 text-white/80" />
             <span class="text-sm font-bold text-white/90 tracking-wide">12 avril 2026</span>
@@ -43,10 +40,8 @@
             </UButton>
           </div>
         </div>
-
-        <!-- Right: Candidate Cards -->
         <div v-if="ticket1 && ticket2" class="relative hidden sm:flex items-center justify-center h-[340px] sm:h-[380px] lg:h-[420px]" :class="{ 'hero-cards-in': visible }">
-          <!-- Card Left (first ticket) -->
+
           <div class="hero-card-left absolute w-[190px] sm:w-[230px] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 transform -rotate-3 -translate-x-20 sm:-translate-x-28 z-10 transition-all duration-700">
             <div class="relative h-[300px] sm:h-[340px] overflow-hidden">
               <template v-if="ticket1.president?.photo">
@@ -62,7 +57,6 @@
               <div v-else class="flex h-full w-full items-center justify-center bg-blue-800">
                 <UIcon name="i-heroicons-user" class="h-20 w-20 text-blue-400" />
               </div>
-              <!-- Name overlay -->
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-4 pt-10">
                 <p class="text-sm font-black text-white leading-snug tracking-tight" style="text-shadow: 0 2px 8px rgba(0,0,0,0.6)">
                   {{ ticket1.president?.first_name }} {{ ticket1.president?.last_name }}
@@ -73,13 +67,10 @@
               </div>
             </div>
           </div>
-
-          <!-- VS Badge -->
           <div class="absolute z-30 flex h-12 w-12 items-center justify-center rounded-full bg-yellow-400 shadow-xl border-2 border-white/30 font-black text-sm text-gray-900">
             VS
           </div>
 
-          <!-- Card Right (second ticket) -->
           <div class="hero-card-right absolute w-[190px] sm:w-[230px] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 transform rotate-3 translate-x-20 sm:translate-x-28 z-20 transition-all duration-700">
             <div class="relative h-[300px] sm:h-[340px] overflow-hidden">
               <template v-if="ticket2.president?.photo">
@@ -94,7 +85,6 @@
               <div v-else class="flex h-full w-full items-center justify-center bg-gray-200">
                 <UIcon name="i-heroicons-user" class="h-20 w-20 text-gray-400" />
               </div>
-              <!-- Name overlay -->
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-4 pt-10">
                 <p class="text-sm font-black text-white leading-snug tracking-tight" style="text-shadow: 0 2px 8px rgba(0,0,0,0.6)">
                   {{ ticket2.president?.first_name }} {{ ticket2.president?.last_name }}
@@ -215,3 +205,4 @@ onMounted(() => {
   }
 }
 </style>
+

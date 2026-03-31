@@ -1,14 +1,12 @@
 <template>
   <div class="relative w-full h-full min-h-[500px]">
-    <!-- Loading -->
+
     <div v-if="loading || !geoJsonReady" class="absolute inset-0 z-20 flex items-center justify-center bg-gray-100/80 dark:bg-background/80">
       <div class="text-center space-y-3">
         <div class="h-10 w-10 mx-auto border-4 border-primary border-t-transparent rounded-full animate-spin" />
         <p class="text-sm font-bold text-gray-500 uppercase tracking-widest">Chargement de la carte...</p>
       </div>
     </div>
-
-    <!-- Map -->
     <LMap
       ref="mapRef"
       :zoom="currentZoom"
@@ -24,8 +22,6 @@
         :options="{ maxZoom: 19 }"
       />
       <LControlZoom position="topright" />
-
-      <!-- Layer Départements -->
       <LGeoJson
         v-if="geoJsonReady"
         :key="`dept-${departementsKey}-${isDark}`"
@@ -42,7 +38,6 @@
       />
     </LMap>
 
-    <!-- Breadcrumb quand département sélectionné -->
     <div
       v-if="selectedDepartement"
       class="absolute top-4 left-4 z-40 bg-white/95 dark:bg-background/95 backdrop-blur-sm rounded-lg shadow-md border border-gray-200 dark:border-gray-700 px-3 py-2"
@@ -118,8 +113,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Desktop: Popup Commune -->
     <Transition
       enter-active-class="transition duration-300 ease-out"
       enter-from-class="translate-x-full opacity-0"
@@ -132,7 +125,7 @@
         v-if="selectedCommune && !isMobile"
         class="absolute top-4 right-4 z-40 w-72 bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden"
       >
-        <!-- Header -->
+
         <div
           class="text-white px-4 py-3 relative"
           :style="{ backgroundColor: communeColorMap[selectedCommune.slug] || '#3b82f6' }"
@@ -146,8 +139,6 @@
           <h3 class="font-bold text-base">{{ selectedCommune.nom }}</h3>
           <p class="text-white/80 text-xs">{{ selectedDepartement?.nom || "" }}</p>
         </div>
-
-        <!-- Stats -->
         <div class="p-4 space-y-4">
           <div class="text-center">
             <div class="text-2xl font-black text-gray-900 dark:text-white">{{ formatNumber(selectedCommune.inscrits) }}</div>
@@ -194,8 +185,6 @@
         </div>
       </div>
     </Transition>
-
-    <!-- Mobile: Backdrop -->
     <Transition
       enter-active-class="transition duration-200 ease-out"
       enter-from-class="opacity-0"
@@ -210,8 +199,6 @@
         @click="closePopup"
       />
     </Transition>
-
-    <!-- Mobile: Bottom sheet pour commune -->
     <Transition
       enter-active-class="transition duration-300 ease-out"
       enter-from-class="translate-y-full"
@@ -225,13 +212,12 @@
         class="fixed bottom-0 left-0 right-0 z-[101] bg-white dark:bg-background rounded-t-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.12)] border-t border-gray-200 dark:border-gray-700 max-h-[85vh] overflow-y-auto"
         style="-webkit-overflow-scrolling: touch;"
       >
-        <!-- Drag handle -->
         <div class="sticky top-0 bg-white/95 dark:bg-background/95 backdrop-blur-md pt-3 pb-1 flex justify-center z-10">
           <div class="h-1 w-10 rounded-full bg-gray-300 dark:bg-gray-900" />
         </div>
 
         <div class="px-5 pb-28 space-y-4">
-          <!-- Header -->
+
           <div class="flex items-start justify-between">
             <div>
               <h3 class="text-lg font-black text-gray-900 dark:text-white tracking-tight">
@@ -245,8 +231,6 @@
               <UIcon name="i-heroicons-x-mark" class="h-4 w-4 text-gray-400" />
             </button>
           </div>
-
-          <!-- Indicateur couleur -->
           <div class="flex items-center gap-2">
             <div
               class="h-4 w-4 rounded-full"
@@ -254,8 +238,6 @@
             />
             <span class="text-sm font-bold text-gray-700 dark:text-gray-300">{{ formatNumber(selectedCommune.inscrits) }} inscrits</span>
           </div>
-
-          <!-- Stats en grille -->
           <div class="grid grid-cols-2 gap-2">
             <div class="rounded-lg bg-gray-50 dark:bg-gray-900 p-3">
               <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Arrondissements</p>
@@ -274,8 +256,6 @@
               <p class="text-sm font-black text-gray-900 dark:text-white mt-0.5">{{ selectedCommune.nb_villages_quartiers }}</p>
             </div>
           </div>
-
-          <!-- Répartition H/F -->
           <div>
             <div class="flex justify-between text-xs mb-1">
               <span class="text-blue-600 font-medium">Hommes {{ (100 - percentFemmes(selectedCommune)).toFixed(1) }}%</span>
@@ -285,8 +265,6 @@
               <div class="h-full bg-blue-500 rounded-full" :style="{ width: `${100 - percentFemmes(selectedCommune)}%` }" />
             </div>
           </div>
-
-          <!-- Bouton -->
           <NuxtLink
             :to="mapPath(`communes/${selectedCommune.slug}`)"
             class="block w-full text-white text-center py-3 rounded-xl font-bold text-sm uppercase tracking-wider transition-colors hover:opacity-90"
@@ -321,7 +299,6 @@ const mapPath = (suffix = '') => {
   return suffix ? `${base}/${suffix.replace(/^\//, '')}` : base;
 };
 
-// Constantes
 const DEPT_PROP = "NAME_1";
 const COM_PROP = "NAME_2";
 const BENIN_CENTER: [number, number] = [9.3, 2.3];
@@ -427,7 +404,6 @@ const communeColorsReady = ref(false);
 const departementsKey = ref(0);
 const communesKey = ref(0);
 
-// Helpers
 const { percentFemmes, formatNumber } = useLeiGeo();
 const { getFeatureBounds } = useGeoJson();
 
@@ -503,9 +479,7 @@ watch(selectedDepartement, (dept) => {
       communeColorsReady.value = true;
     });
   }
-}, { immediate: true });
-
-// Options GeoJSON pour les départements
+}, { immediate: true });
 const departementsOptions = computed(() => ({
   style: (feature: any) => {
     const geoSlug = normalize(feature.properties[DEPT_PROP] || "");
@@ -580,9 +554,7 @@ const departementsOptions = computed(() => ({
       },
     });
   },
-}));
-
-// Options GeoJSON pour les communes
+}));
 const communesOptions = computed(() => ({
   style: (feature: any) => {
     const geoSlug = normalize(feature.properties[COM_PROP] || "");
@@ -731,3 +703,4 @@ const onMapReady = () => {
   display: none !important;
 }
 </style>
+

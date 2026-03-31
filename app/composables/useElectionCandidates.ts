@@ -21,8 +21,7 @@ export interface ElectoralList {
   id: string;
   name: string;
   slug?: string;
-  list_order?: number;
-  // Champs résultats directement sur la liste électorale (nouveau schéma)
+  list_order?: number;
   voix?: number;
   pourcentage?: number;
   sieges?: number;
@@ -47,8 +46,7 @@ export interface ElectoralList {
     title?: string;
     description?: string;
     content_markdown?: string;
-  };
-  // M2M via junction election_electoral_lists_election_candidates
+  };
   candidates: Array<{
     election_candidates_id: Candidate;
   }>;
@@ -71,15 +69,9 @@ export const useElectionCandidates = (options: CandidateOptions = {}) => {
     collection: 'election-candidates',
     filters,
     sort: 'list_order,name',
-  });
-
-  // Construit les tickets présidentiels depuis les listes électorales (M2M)
-  // L'ordre des candidats suit l'ordre d'attachement dans la junction table Directus,
-  // car un même candidat peut être rattaché à plusieurs listes avec des rôles différents.
-  // On ne se base PAS sur election_candidates.position qui est global et non per-list.
+  });
   const presidentialTickets = computed(() => {
-    return collection.items.value.map(list => {
-      // Ordre de la junction = ordre de rattachement dans Directus
+    return collection.items.value.map(list => {
       const listCandidates = (list.candidates ?? [])
         .map(j => j.election_candidates_id)
         .filter(c => c && (!c.status || c.status === 'published'));
@@ -96,8 +88,7 @@ export const useElectionCandidates = (options: CandidateOptions = {}) => {
   });
 
   return {
-    candidates: collection.items,
-    // Liste plate : chaque candidat est accompagné de sa liste électorale
+    candidates: collection.items,
     allCandidates: computed(() =>
       collection.items.value.flatMap(list =>
         (list.candidates ?? [])

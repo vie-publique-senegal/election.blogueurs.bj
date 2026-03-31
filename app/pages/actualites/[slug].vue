@@ -1,6 +1,5 @@
 <template>
   <div class="min-h-screen bg-gray-50 pb-20 dark:bg-background">
-    <!-- Breadcrumb -->
     <div class="hidden md:block max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
       <UBreadcrumb
         :links="[
@@ -11,8 +10,6 @@
         class="text-xs"
       />
     </div>
-
-    <!-- Sticky Header Mobile -->
     <header class="sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm dark:border-gray-700 dark:bg-background/95 md:relative md:border-0 md:bg-transparent md:backdrop-blur-none dark:md:bg-transparent">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center gap-3 py-3 md:hidden">
@@ -59,14 +56,10 @@
       </div>
 
       <div class="prose prose-lg dark:prose-invert max-w-none prose-primary mb-8" v-html="processedContent" />
-
-      <!-- Partage -->
       <div class="flex items-center gap-3 pt-6 border-t border-gray-200 dark:border-gray-700">
         <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Partager</span>
         <ShareButtons :title="article.title" />
       </div>
-
-      <!-- Articles similaires -->
       <section v-if="relatedArticles.length > 0" class="mt-16 pt-12 border-t border-gray-200 dark:border-gray-700">
         <h2 class="mb-8 text-2xl font-bold text-gray-900 dark:text-white">
           Articles similaires

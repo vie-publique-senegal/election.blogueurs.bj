@@ -10,7 +10,6 @@
       />
     </div>
 
-    <!-- Video lightbox YouTube -->
     <Teleport to="body">
       <div
         v-if="selectedVideo"
@@ -39,13 +38,10 @@
       </div>
     </Teleport>
 
-    <!-- Hero -->
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 text-center space-y-3">
       <h1 class="text-3xl sm:text-4xl font-black tracking-tighter text-gray-900 dark:text-white">Guide Électoral</h1>
       <p class="text-sm text-gray-500 font-medium max-w-xl mx-auto">Tout savoir sur le processus électoral au Bénin : inscription, vote, système de scrutin et institutions.</p>
     </div>
-
-    <!-- Filtres -->
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 space-y-3">
       <div v-if="availableTypeElections.length > 0" class="flex flex-wrap gap-2 items-center">
         <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400 shrink-0">Type :</span>
@@ -96,15 +92,11 @@
       </div>
     </div>
 
-    <!-- Content area -->
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Loading -->
       <div v-if="displayMode === 'loading'" class="py-6 space-y-3">
         <USkeleton v-for="i in 4" :key="i" class="h-14 w-full rounded-xl" />
       </div>
-
-      <!-- Les deux types → Tabs -->
       <div
         v-else-if="displayMode === 'tabs'"
         class="sticky top-0 z-30 bg-gray-50 dark:bg-background md:relative md:z-auto md:bg-transparent dark:md:bg-transparent"
@@ -229,8 +221,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Aucun contenu (après chargement) -->
       <div v-else class="flex flex-col items-center py-16 space-y-3">
         <UIcon name="i-heroicons-document-magnifying-glass" class="w-10 h-10 text-gray-300 dark:text-gray-600" />
         <p class="text-sm text-gray-500">Aucun contenu disponible pour le moment.</p>
@@ -317,3 +307,4 @@ defineOgImageComponent('ElectionBenin', {
   meta: 'election.blogueurs.bj',
 })
 </script>
+

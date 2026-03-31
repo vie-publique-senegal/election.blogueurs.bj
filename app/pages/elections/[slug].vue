@@ -1,6 +1,5 @@
 <template>
   <div class="pb-24">
-    <!-- Breadcrumb -->
     <div class="hidden md:block max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
       <UBreadcrumb
         :links="[
@@ -11,8 +10,6 @@
         class="text-xs"
       />
     </div>
-
-    <!-- Mobile back button -->
     <div class="md:hidden sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm dark:border-gray-700 dark:bg-background/95">
       <div class="max-w-5xl mx-auto px-4 flex items-center gap-3 py-3">
         <button
@@ -35,7 +32,6 @@
     </div>
 
     <template v-else-if="election">
-      <!-- En-tête -->
       <div class="space-y-3">
         <div class="flex items-center gap-3 flex-wrap">
           <span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest rounded-full">
@@ -55,8 +51,6 @@
           {{ election.description }}
         </p>
       </div>
-
-      <!-- Dates clés -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div v-if="election.election_date" class="flex items-start gap-4 p-5 bg-gray-50 dark:bg-background rounded-2xl border border-gray-100 dark:border-gray-700">
           <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -100,11 +94,7 @@
           </div>
         </div>
       </div>
-
-      <!-- Statistiques électorales -->
       <ElectionStatsKPI v-if="hasStats && election" :election="election" />
-
-      <!-- Résultats globaux -->
       <div v-if="hasResults" class="space-y-6">
         <div class="flex items-center justify-between">
           <h2 class="text-xs font-black uppercase tracking-[0.25em] text-gray-400">Résultats globaux</h2>
@@ -117,8 +107,6 @@
           Les résultats de cette élection ne sont pas encore disponibles
         </p>
       </div>
-
-      <!-- Tickets candidats liés -->
       <div class="space-y-6">
         <div class="flex items-center justify-between">
           <h2 class="text-xs font-black uppercase tracking-[0.25em] text-gray-400">Tickets candidats</h2>

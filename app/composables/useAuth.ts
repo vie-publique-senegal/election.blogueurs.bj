@@ -6,8 +6,7 @@ export interface AuthUser {
   role?: string;
 }
 
-export const useAuth = () => {
-  // useState doit être appelé dans le contexte Vue/Nuxt
+export const useAuth = () => {
   const currentUser = useState<AuthUser | null>("auth_user", () => null);
   const authChecked = useState<boolean>("auth_checked", () => false);
 

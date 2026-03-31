@@ -1,19 +1,15 @@
 import { useDebounceFn } from '@vueuse/core';
 
 export interface CollectionStateOptions {
-  /** Tri par défaut */
   defaultSort?: string;
 
-  /** Nombre d'items par page par défaut */
   defaultItemsPerPage?: number;
 
-  /** Valeur par défaut du filtre principal */
   defaultFilter?: string;
 
   /** Synchroniser l'état avec les query params de l'URL */
   syncUrl?: boolean;
 
-  /** Mapping personnalisé des paramètres URL */
   urlParamsMapping?: {
     search?: string;
     filter?: string;
@@ -21,7 +17,6 @@ export interface CollectionStateOptions {
     sort?: string;
   };
 
-  /** Filtres additionnels spécifiques */
   additionalFilters?: Record<string, any>;
 }
 

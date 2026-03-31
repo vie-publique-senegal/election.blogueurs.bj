@@ -8,7 +8,6 @@
     </h3>
 
     <div :class="gridClasses">
-      <!-- Inscrits -->
       <div
         v-if="election.registered_voters"
         class="group rounded-lg bg-emerald-800/30 p-3 sm:p-4 backdrop-blur-sm transition-all hover:bg-emerald-800/50"
@@ -24,8 +23,6 @@
           {{ formatNumber(election.registered_voters) }}
         </p>
       </div>
-
-      <!-- Votants -->
       <div
         v-if="election.voters_count"
         class="group rounded-lg bg-emerald-800/30 p-3 sm:p-4 backdrop-blur-sm transition-all hover:bg-emerald-800/50"
@@ -41,8 +38,6 @@
           {{ formatNumber(election.voters_count) }}
         </p>
       </div>
-
-      <!-- Bulletins nuls -->
       <div
         v-if="election.null_ballots"
         class="group rounded-lg bg-emerald-800/30 p-3 sm:p-4 backdrop-blur-sm transition-all hover:bg-emerald-800/50"
@@ -58,8 +53,6 @@
           {{ formatNumber(election.null_ballots) }}
         </p>
       </div>
-
-      <!-- Suffrages valables -->
       <div
         v-if="election.valid_votes"
         class="group rounded-lg bg-emerald-800/30 p-3 sm:p-4 backdrop-blur-sm transition-all hover:bg-emerald-800/50"
@@ -75,8 +68,6 @@
           {{ formatNumber(election.valid_votes) }}
         </p>
       </div>
-
-      <!-- Majorité absolue -->
       <div
         v-if="election.absolute_majority"
         class="group rounded-lg bg-emerald-800/30 p-3 sm:p-4 backdrop-blur-sm transition-all hover:bg-emerald-800/50"
@@ -92,8 +83,6 @@
           {{ formatNumber(election.absolute_majority) }}
         </p>
       </div>
-
-      <!-- Quotient national -->
       <div
         v-if="election.national_quotient"
         class="group rounded-lg bg-emerald-800/30 p-3 sm:p-4 backdrop-blur-sm transition-all hover:bg-emerald-800/50"
@@ -109,8 +98,6 @@
           {{ formatNumber(Math.round(election.national_quotient)) }}
         </p>
       </div>
-
-      <!-- Participation -->
       <div
         v-if="election.participation_rate"
         class="group rounded-lg bg-emerald-800/30 p-3 sm:p-4 backdrop-blur-sm transition-all hover:bg-emerald-800/50"

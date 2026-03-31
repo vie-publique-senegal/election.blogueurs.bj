@@ -42,7 +42,6 @@ export default defineEventHandler(async (event) => {
       return field?.data ? field.data.toString("utf-8").trim() : undefined;
     };
 
-    // Extraction des champs
     const typeRaw = getFieldString("type");
     const descriptionRaw = getFieldString("description");
     const scope_levelRaw = getFieldString("scope_level");
@@ -54,10 +53,8 @@ export default defineEventHandler(async (event) => {
     const reporter_phoneRaw = getFieldString("reporter_phone");
     const electionStr = getFieldString("election");
 
-    // Validation des champs requis
     if (!descriptionRaw) throw createError({ statusCode: 400, message: ERROR_MESSAGES.REQUIRED("description") });
 
-    // Validation type (optionnel)
     let type: string | undefined;
     if (typeRaw) {
       if (!isValidIncidentType(typeRaw)) {
@@ -69,7 +66,6 @@ export default defineEventHandler(async (event) => {
       type = typeRaw;
     }
 
-    // Validation scope_level (optionnel)
     let scope_level: string | undefined;
     if (scope_levelRaw) {
       if (!isValidScopeLevel(scope_levelRaw)) {
@@ -81,14 +77,12 @@ export default defineEventHandler(async (event) => {
       scope_level = scope_levelRaw;
     }
 
-    // Validation description
     const descResult = isValidDescription(descriptionRaw);
     if (!descResult.valid) {
       throw createError({ statusCode: 400, message: descResult.error });
     }
     const description = sanitizeString(descriptionRaw);
 
-    // Validation IDs
     let department: number | undefined;
     if (departmentStr) {
       department = parseInt(departmentStr);
@@ -113,7 +107,6 @@ export default defineEventHandler(async (event) => {
       }
     }
 
-    // Validation conditionnelle scope_level
     if (scope_level && scope_level !== SCOPE_LEVELS.DEPARTMENT && department && !municipality) {
       throw createError({ statusCode: 400, message: ERROR_MESSAGES.MUNICIPALITY_REQUIRED });
     }
@@ -129,7 +122,6 @@ export default defineEventHandler(async (event) => {
       bureau = sanitizeString(bureauRaw).toUpperCase();
     }
 
-    // Validation reporter_name (optionnel, format si fourni)
     let reporter_name: string | undefined;
     if (reporter_nameRaw) {
       const nameResult = isValidReporterName(reporter_nameRaw);
@@ -139,7 +131,6 @@ export default defineEventHandler(async (event) => {
       reporter_name = sanitizeString(reporter_nameRaw);
     }
 
-    // Validation email & téléphone
     let reporter_email: string | undefined;
     if (reporter_emailRaw) {
       if (!isValidEmail(reporter_emailRaw)) {
@@ -156,7 +147,6 @@ export default defineEventHandler(async (event) => {
       reporter_phone = sanitizePhone(reporter_phoneRaw);
     }
 
-    // Vérifier que les IDs existent dans Directus
     const adminDirectus = getCmsClient();
 
     try {
@@ -220,7 +210,6 @@ export default defineEventHandler(async (event) => {
       });
     }
 
-    // Traiter le fichier
     const fileField = getField("attachment");
     let attachmentId: string | null = null;
 
@@ -247,7 +236,6 @@ export default defineEventHandler(async (event) => {
       }
     }
 
-    // Créer l'incident
     const incidentData: IncidentReportPayload = {
       description,
       status: "new",

@@ -8,8 +8,6 @@
         <h2 class="text-lg font-black uppercase tracking-tight text-gray-900 dark:text-white">Connexion</h2>
         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Connectez-vous pour uploader des PVs</p>
       </div>
-
-      <!-- État bloqué -->
       <div v-if="lockedUntil" class="rounded-xl bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 p-4 text-center">
         <UIcon name="i-heroicons-shield-exclamation" class="mx-auto mb-2 h-8 w-8 text-orange-500" />
         <p class="text-sm font-bold text-orange-800 dark:text-orange-200">Accès temporairement bloqué</p>
@@ -19,7 +17,6 @@
         </p>
       </div>
 
-      <!-- Formulaire -->
       <form v-else class="space-y-4" @submit.prevent="handleLogin">
         <div>
           <label class="mb-1 block text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
@@ -50,8 +47,6 @@
             class="block w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/10 px-4 py-2.5 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 disabled:opacity-50"
           />
         </div>
-
-        <!-- Message d'erreur -->
         <div
           v-if="errorMsg"
           class="rounded-xl px-4 py-3 text-xs font-medium"
@@ -167,3 +162,4 @@ const handleLogin = async () => {
   }
 };
 </script>
+

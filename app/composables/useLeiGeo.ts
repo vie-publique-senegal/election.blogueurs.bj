@@ -73,9 +73,6 @@ export interface LeiCirconscription {
  * Composable pour récupérer les données LEI Bénin 2026
  */
 export const useLeiGeo = () => {
-  /**
-   * Récupère tous les départements
-   */
   const fetchDepartements = () => {
     return useAsyncData<{ data: LeiDepartement[] }>(
       "lei-departements",
@@ -87,9 +84,6 @@ export const useLeiGeo = () => {
     );
   };
 
-  /**
-   * Récupère toutes les communes (optionnellement filtrées par département)
-   */
   const fetchCommunes = (departementSlug?: string) => {
     const key = departementSlug
       ? `lei-communes-${departementSlug}`
@@ -104,9 +98,6 @@ export const useLeiGeo = () => {
     });
   };
 
-  /**
-   * Récupère toutes les circonscriptions LEI
-   */
   const fetchCirconscriptions = () => {
     return useAsyncData<{ data: LeiCirconscription[] }>(
       "lei-circonscriptions",
@@ -118,9 +109,6 @@ export const useLeiGeo = () => {
     );
   };
 
-  /**
-   * Récupère les détails d'une commune par slug
-   */
   const fetchCommuneBySlug = (slug: string | Ref<string>) => {
     const resolvedSlug = computed(() => unref(slug));
     return useAsyncData<{ data: LeiCommune }>(
@@ -130,9 +118,6 @@ export const useLeiGeo = () => {
     );
   };
 
-  /**
-   * Récupère les détails d'un département par slug
-   */
   const fetchDepartementBySlug = (slug: string | Ref<string>) => {
     const resolvedSlug = computed(() => unref(slug));
     return useAsyncData<{ data: LeiDepartement }>(
@@ -142,9 +127,6 @@ export const useLeiGeo = () => {
     );
   };
 
-  /**
-   * Récupère les arrondissements d'une commune
-   */
   const fetchArrondissements = (communeSlug: string) => {
     return useAsyncData<{ data: LeiArrondissement[] }>(
       `lei-arrondissements-${communeSlug}`,
@@ -153,9 +135,6 @@ export const useLeiGeo = () => {
     );
   };
 
-  /**
-   * Récupère les villages/quartiers d'un arrondissement (lazy load)
-   */
   const fetchVillages = async (
     communeSlug: string,
     arrondissementSlug: string
@@ -166,9 +145,6 @@ export const useLeiGeo = () => {
     return response.data;
   };
 
-  /**
-   * Calcule le pourcentage de femmes
-   */
   const percentFemmes = (item: { hommes?: number; femmes?: number } | undefined): number => {
     if (!item) return 0;
     const hommes = item.hommes ?? 0;
@@ -178,9 +154,6 @@ export const useLeiGeo = () => {
     return Math.round((femmes / total) * 1000) / 10;
   };
 
-  /**
-   * Formate un nombre avec séparateur de milliers (format français)
-   */
   const formatNumber = (n: number | undefined | null): string => {
     if (n === null || n === undefined) return '0';
     return Number(n).toLocaleString("fr-FR");

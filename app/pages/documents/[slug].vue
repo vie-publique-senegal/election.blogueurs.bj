@@ -1,6 +1,5 @@
 <template>
   <div class="min-h-screen bg-gray-50 pb-20 dark:bg-background">
-    <!-- Breadcrumb (hidden on mobile) -->
     <div class="hidden md:block max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
       <UBreadcrumb
         :links="[
@@ -11,8 +10,6 @@
         class="text-xs"
       />
     </div>
-
-    <!-- Sticky Header Mobile -->
     <header class="sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm dark:border-gray-700 dark:bg-background/95 md:relative md:border-0 md:bg-transparent md:backdrop-blur-none dark:md:bg-transparent">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center gap-3 py-3 md:hidden">
@@ -41,8 +38,6 @@
         </div>
       </div>
     </header>
-
-    <!-- Page-level error fallback -->
     <div v-if="pageError" class="max-w-4xl mx-auto px-4 py-16 text-center">
       <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-50 dark:bg-red-900/20">
         <UIcon name="i-heroicons-exclamation-triangle" class="h-8 w-8 text-red-400" />
@@ -53,18 +48,13 @@
         Voir tous les documents
       </NuxtLink>
     </div>
-
-    <!-- Loading state -->
     <div v-else-if="loading" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
       <div class="h-6 w-24 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-full" />
       <div class="h-8 w-3/4 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" />
       <div class="h-4 w-1/3 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded" />
       <div class="mt-6 h-64 w-full bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-xl" />
     </div>
-
-    <!-- Content -->
     <article v-else-if="!pageError && document" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <!-- Desktop Header -->
       <header class="hidden md:block mb-6">
         <div class="space-y-3">
           <div class="flex items-center gap-2">
@@ -76,9 +66,7 @@
       </header>
 
       <div class="grid gap-8 lg:grid-cols-3">
-        <!-- Main Column -->
         <div class="lg:col-span-2">
-          <!-- Cover Image -->
           <div v-if="document.cover_image" class="mb-6">
             <div class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-100 dark:bg-gray-800/10 dark:ring-gray-700">
               <CmsImage
@@ -89,16 +77,10 @@
               />
             </div>
           </div>
-
-          <!-- Description (mobile only since desktop shows in header) -->
           <div v-if="document.description" class="mb-6 md:hidden">
             <p class="text-sm text-gray-500 leading-relaxed italic border-l-4 border-accent pl-4">{{ document.description }}</p>
           </div>
-
-          <!-- Content HTML -->
           <div v-if="renderedContent" class="prose-document rounded-xl bg-white p-4 shadow-sm ring-1 ring-gray-100 dark:bg-gray-800/10 dark:ring-gray-700 sm:p-6" v-html="renderedContent" />
-
-          <!-- Inline PDF Viewer -->
           <ClientOnly>
             <div v-if="fileUrl" class="mt-8">
               <PdfViewerInline
@@ -109,11 +91,8 @@
             </div>
           </ClientOnly>
         </div>
-
-        <!-- Sidebar Desktop -->
         <aside class="hidden lg:col-span-1 lg:block">
           <div class="sticky top-32 space-y-4">
-            <!-- File Actions -->
             <div v-if="document.file" class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-background">
               <div class="mb-4 flex items-center gap-3">
                 <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800/10">
@@ -146,8 +125,6 @@
                 <p class="text-sm">Aucun fichier disponible</p>
               </div>
             </div>
-
-            <!-- Partage -->
             <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-background">
               <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-3">Partager</p>
               <ShareButtons :title="document.title" />
@@ -155,8 +132,6 @@
           </div>
         </aside>
       </div>
-
-      <!-- Documents similaires -->
       <section v-if="relatedDocuments.length > 0" class="mt-16 border-t border-gray-200 pt-12 dark:border-gray-700">
         <h2 class="mb-6 text-2xl font-bold text-gray-900 dark:text-white">
           Documents similaires
@@ -192,8 +167,6 @@
         </div>
       </section>
     </article>
-
-    <!-- Not found -->
     <div v-else-if="!pageError" class="max-w-4xl mx-auto px-4 py-16 text-center">
       <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800/10">
         <UIcon name="i-heroicons-document-magnifying-glass" class="h-8 w-8 text-gray-400" />
@@ -204,8 +177,6 @@
         Voir tous les documents
       </NuxtLink>
     </div>
-
-    <!-- PDF Viewer Modal (Fullscreen) -->
     <ClientOnly>
       <PdfViewerModal
         v-if="showPdfViewer && fileUrl"

@@ -1,10 +1,7 @@
 <template>
   <div class="min-h-screen bg-background font-body text-foreground selection:bg-primary/30 selection:text-primary transition-colors duration-500 [overflow-x:clip]">
     <NuxtLoadingIndicator :height="3" color="var(--primary)" />
-    <!-- Skip navigation links for accessibility -->
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-white focus:text-primary focus:rounded-lg focus:shadow-xl focus:outline-none">Passer au contenu</a>
-
-    <!-- Top Navigation -->
     <header class="sticky top-0 z-50 transition-all duration-300 backdrop-blur-3xl bg-background/70 border-b border-border shadow-sm">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex h-20 items-center justify-between">
@@ -40,11 +37,9 @@
       <slot />
     </main>
 
-    <!-- Footer Inspired by premium designs -->
     <footer class="bg-gray-50 dark:bg-background/70 backdrop-blur-3xl border-t border-border mt-8 z-40 relative">
       <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          <!-- Mission -->
           <div class="space-y-6 lg:col-span-1">
             <div class="flex items-center gap-3 group">
               <NuxtLink to="/" class="flex transition-transform group-hover:scale-110">
@@ -69,8 +64,6 @@
               </a>
             </div>
           </div>
-          
-          <!-- Column Links -->
           <div v-for="col in footerLinks" :key="col.title" class="space-y-6">
             <h4 class="text-[10px] font-black text-gray-900 dark:text-white uppercase tracking-[0.25em] relative">
               {{ col.title }}
@@ -100,11 +93,7 @@
         </div>
       </div>
     </footer>
-    
-    <!-- Toast notifications -->
     <UNotifications />
-
-    <!-- Mobile bottom navbar -->
     <BottomNav />
   </div>
 </template>

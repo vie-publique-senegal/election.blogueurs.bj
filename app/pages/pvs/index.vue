@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-gray-50 dark:bg-background pb-20">
-    <!-- Breadcrumb -->
+
     <div class="hidden sm:block mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
       <UBreadcrumb
         :links="[
@@ -11,11 +11,9 @@
       />
     </div>
 
-    <!-- Sticky Header -->
     <header class="sticky top-20 z-40 border-b border-gray-200 bg-white/90 backdrop-blur-xl shadow-sm dark:border-gray-700 dark:bg-background/90">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4">
         <div class="flex items-center justify-between gap-3">
-          <!-- Titre -->
           <div class="flex items-center gap-2.5 min-w-0">
             <UIcon name="i-heroicons-document-check" class="h-5 w-5 shrink-0 text-primary" />
             <h1 class="text-lg font-black text-gray-900 dark:text-white uppercase tracking-tight">Procès-Verbaux</h1>
@@ -23,8 +21,6 @@
               {{ total }}
             </span>
           </div>
-
-          <!-- Actions -->
           <div class="flex items-center gap-2 shrink-0">
             <template v-if="isAuthenticated">
               <UButton
@@ -71,10 +67,7 @@
             </template>
           </div>
         </div>
-
-        <!-- Filtres -->
         <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:flex-wrap">
-          <!-- Département -->
           <div class="relative">
             <select
               :value="department"
@@ -86,8 +79,6 @@
             </select>
             <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
           </div>
-
-          <!-- Commune (cascade) -->
           <div class="relative">
             <select
               :value="municipality"
@@ -100,8 +91,6 @@
             </select>
             <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
           </div>
-
-          <!-- Tour -->
           <div class="relative">
             <select
               :value="tour"
@@ -113,8 +102,6 @@
             </select>
             <UIcon name="i-heroicons-chevron-down" class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
           </div>
-
-          <!-- Reset -->
           <UButton
             v-if="hasActiveFilters"
             size="xs"
@@ -131,7 +118,6 @@
 
     <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6">
 
-      <!-- Loading -->
       <template v-if="loading">
         <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
           <div v-for="n in 8" :key="n" class="overflow-hidden rounded-xl bg-white dark:bg-gray-900 shadow-sm">
@@ -144,8 +130,6 @@
           </div>
         </div>
       </template>
-
-      <!-- Erreur -->
       <div v-else-if="error" class="py-16 text-center">
         <div class="mx-auto max-w-sm rounded-2xl border border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-900/20 p-6">
           <UIcon name="i-heroicons-exclamation-triangle" class="mx-auto mb-3 h-10 w-10 text-red-500" />
@@ -153,8 +137,6 @@
           <UButton color="red" variant="soft" size="xs" class="mt-4" icon="i-heroicons-arrow-path" @click="refresh()">Réessayer</UButton>
         </div>
       </div>
-
-      <!-- Vide -->
       <div v-else-if="!pvs.length" class="py-20 text-center">
         <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800/10">
           <UIcon name="i-heroicons-document-magnifying-glass" class="h-8 w-8 text-gray-400" />
@@ -167,8 +149,6 @@
           Réinitialiser les filtres
         </UButton>
       </div>
-
-      <!-- Grille -->
       <template v-else>
         <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
           <div
@@ -177,7 +157,6 @@
             class="group cursor-pointer overflow-hidden rounded-xl bg-white dark:bg-gray-800/10 shadow-sm border border-gray-200 dark:border-gray-700 transition-all hover:shadow-md active:scale-[0.98]"
             @click="openPv(pv)"
           >
-            <!-- Thumbnail -->
             <div class="aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-800/10">
               <img
                 v-if="pv.image?.id"
@@ -191,7 +170,6 @@
               </div>
             </div>
 
-            <!-- Infos -->
             <div class="p-2.5">
               <div class="mb-1 flex items-center gap-1.5">
                 <span
@@ -212,7 +190,6 @@
           </div>
         </div>
 
-        <!-- Pagination -->
         <div v-if="totalPages > 1" class="mt-8 flex justify-center">
           <UPagination
             :model-value="currentPage"
@@ -224,8 +201,6 @@
         </div>
       </template>
     </main>
-
-    <!-- Lightbox image -->
     <Teleport to="body">
       <div
         v-if="selectedPv"
@@ -252,7 +227,6 @@
       </div>
     </Teleport>
 
-    <!-- Modals -->
     <PvLoginModal v-model="showLoginModal" @success="showLoginModal = false" />
     <PvUploadModal v-model="showUploadModal" @success="refresh(); refreshFilters()" />
   </div>
@@ -323,3 +297,4 @@ useSeoMeta({
   robots: 'noindex, follow',
 });
 </script>
+

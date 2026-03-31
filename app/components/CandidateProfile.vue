@@ -1,6 +1,6 @@
 <template>
   <div v-if="candidate" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-    <!-- Photo -->
+
     <div class="lg:col-span-1">
       <div class="relative aspect-[3/4] w-full max-w-xs mx-auto overflow-hidden rounded-3xl shadow-2xl bg-gray-100 border border-gray-200 dark:border-gray-700 dark:bg-gray-800/10">
         <CmsImage
@@ -17,9 +17,8 @@
       </div>
     </div>
 
-    <!-- Infos -->
     <div class="lg:col-span-2 space-y-6">
-      <!-- Identité -->
+
       <div class="space-y-2">
         <p class="text-[10px] font-black uppercase tracking-[0.3em] text-primary">{{ role }}</p>
         <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-gray-900 dark:text-white leading-none">
@@ -27,8 +26,6 @@
         </h2>
         <p v-if="candidate.profession" class="text-sm text-gray-500 font-medium">{{ candidate.profession }}</p>
       </div>
-
-      <!-- Métadonnées -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div v-if="candidate.birthdate" class="flex items-start gap-3 p-4 bg-gray-50 dark:bg-background rounded-2xl border border-gray-100 dark:border-gray-700">
           <UIcon name="i-heroicons-calendar-days" class="h-5 w-5 text-primary shrink-0 mt-0.5" />
@@ -46,7 +43,6 @@
         </div>
       </div>
 
-      <!-- Réseaux sociaux -->
       <div v-if="hasSocial" class="flex items-center gap-3">
         <a
           v-if="candidate.twitter"
@@ -86,7 +82,6 @@
         </a>
       </div>
 
-      <!-- Biographie -->
       <div v-if="candidate.short_bio" class="space-y-2">
         <h3 class="text-[10px] font-black uppercase tracking-[0.25em] text-gray-900 dark:text-white">Biographie</h3>
         <div class="h-0.5 w-8 bg-primary rounded-full" />
@@ -144,3 +139,4 @@ const formatDate = (dateStr: string) => {
   });
 };
 </script>
+

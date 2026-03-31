@@ -39,32 +39,25 @@ const normalizeSlug = (value: unknown): string | undefined => {
   return normalized;
 };
 
-export const useActiveElection = () => {
-  // Partagé entre tous les composants du même rendu SSR / session SPA
+export const useActiveElection = () => {
   const cachedSlug = useState<string | undefined>('election:active-slug', () => undefined);
 
   const route = useRoute();
-  const { elections } = useElections();
-
-  // Slug par défaut issu de l'API (premier statut prioritaire)
+  const { elections } = useElections();
   const defaultSlug = computed((): string | undefined => {
     const list = elections.value ?? [];
     const preferred = ELECTION_STATUS_PRIORITY
       .map((status) => list.find((e) => e.status === status))
       .find(Boolean);
     return normalizeSlug(preferred?.slug) ?? normalizeSlug(list[0]?.slug);
-  });
-
-  // Mise à jour du cache dès qu'on visite une page [slugElection]
+  });
   watch(
     () => normalizeSlug(route.params.slugElection),
     (slug) => {
       if (slug) cachedSlug.value = slug;
     },
     { immediate: true },
-  );
-
-  // Slug résolu : param courant > cache session > défaut API
+  );
   const activeElectionSlug = computed((): string | undefined =>
     normalizeSlug(route.params.slugElection) ?? cachedSlug.value ?? defaultSlug.value,
   );

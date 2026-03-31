@@ -1,11 +1,8 @@
 <template>
   <div v-if="ticketsWithResults.length > 0" class="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-1000">
     <div class="flex flex-col md:flex-row gap-8 items-center bg-white dark:bg-gray-800/10 p-6 sm:p-8 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden relative">
-      <!-- Decorative background -->
       <div class="absolute -top-24 -right-24 w-48 h-48 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
       <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
-
-      <!-- Left: Pie Chart Section -->
       <div class="w-full md:w-2/5 flex flex-col items-center">
         <h3 class="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-6 w-full text-center md:text-left">
           Répartition des voix
@@ -30,7 +27,6 @@
           </div>
         </div>
       </div>
-      <!-- Right: Main Table Section -->
       <div class="w-full md:w-3/5 space-y-4">
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-xs font-black uppercase tracking-[0.2em] text-gray-400">
@@ -62,13 +58,12 @@
             :key="ticket.list.id"
             class="group relative flex items-center gap-4 p-3 sm:p-4 bg-gray-50/50 dark:bg-gray-800/10 rounded-2xl border border-gray-100 dark:border-gray-700/50 hover:border-primary/30 dark:hover:border-primary/30 transition-all duration-300 hover:shadow-md"
           >
-            <!-- Coalition Indicator -->
+
             <div
               class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r-full transition-all duration-300 group-hover:h-12"
               :style="{ backgroundColor: ticket.list.coalition?.color || '#CBD5E1' }"
             />
 
-            <!-- Photos/Avatars -->
             <div class="flex -space-x-4 shrink-0 grow-0">
                <div
                  class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-white dark:border-gray-800 overflow-hidden bg-gray-200 dark:bg-gray-700 z-20 group/img"
@@ -83,8 +78,6 @@
                  </div>
                </div>
             </div>
-
-            <!-- Candidate Info -->
             <div class="flex-1 min-w-0">
               <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
                 <h4 class="text-sm sm:text-base font-black text-gray-900 dark:text-white">
@@ -99,8 +92,6 @@
                 {{ ticket.list.coalition?.acronym || ticket.list.coalition?.name || 'Indépendant' }}
               </p>
             </div>
-
-            <!-- Results Data -->
             <div class="text-right shrink-0">
               <p class="text-sm font-black text-gray-900 dark:text-white">
                 {{ ticket.list.pourcentage ? formatPercent(ticket.list.pourcentage) + ' %' : '-' }}
@@ -235,3 +226,4 @@ const chartOptions = computed<any>(() => ({
   white-space: nowrap;
 }
 </style>
+

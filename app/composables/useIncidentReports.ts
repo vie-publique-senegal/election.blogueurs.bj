@@ -50,9 +50,7 @@ export const useIncidentReports = () => {
 
   const loading = ref(false);
   const errors = ref<IncidentReportError[]>([]);
-  const successMessage = ref("");
-
-  // Valider un champ spécifique
+  const successMessage = ref("");
   const validateField = (fieldName: keyof IncidentReportForm): IncidentReportError | null => {
     const value = form[fieldName];
 
@@ -89,12 +87,10 @@ export const useIncidentReports = () => {
         }
         break;
 
-      case "department":
-        // Optionnel
+      case "department":
         break;
 
-      case "municipality":
-        // Optionnel
+      case "municipality":
         break;
 
       case "bureau":
@@ -144,9 +140,7 @@ export const useIncidentReports = () => {
     }
 
     return null;
-  };
-
-  // Valider tous les champs
+  };
   const validateForm = (): boolean => {
     errors.value = [];
 
@@ -171,26 +165,17 @@ export const useIncidentReports = () => {
     }
 
     return errors.value.length === 0;
-  };
-
-  // Récupérer une erreur pour un champ
+  };
   const getFieldError = (fieldName: string): string | undefined => {
     return errors.value.find((e) => e.field === fieldName)?.message;
-  };
-
-  // Valider un champ en temps réel (pour UX)
-  const validateFieldRealtime = (fieldName: keyof IncidentReportForm) => {
-    // Supprimer l'erreur existante pour ce champ
-    errors.value = errors.value.filter((e) => e.field !== fieldName);
-
-    // Valider et ajouter l'erreur si présente
+  };
+  const validateFieldRealtime = (fieldName: keyof IncidentReportForm) => {
+    errors.value = errors.value.filter((e) => e.field !== fieldName);
     const error = validateField(fieldName);
     if (error) {
       errors.value.push(error);
     }
-  };
-
-  // Réinitialiser le formulaire
+  };
   const resetForm = () => {
     form.type = "";
     form.description = "";
@@ -205,9 +190,7 @@ export const useIncidentReports = () => {
     form.attachment = null;
     errors.value = [];
     successMessage.value = "";
-  };
-
-  // Soumettre le signalement
+  };
   const submitReport = async (): Promise<boolean> => {
     if (!validateForm()) {
       return false;
@@ -218,9 +201,7 @@ export const useIncidentReports = () => {
     successMessage.value = "";
 
     try {
-      const formData = new FormData();
-
-      // Ajouter tous les champs de texte
+      const formData = new FormData();
       if (form.type) formData.append("type", form.type);
       formData.append("description", form.description.trim());
       if (form.scope_level) formData.append("scope_level", form.scope_level);
@@ -248,9 +229,7 @@ export const useIncidentReports = () => {
 
       if (form.election) {
         formData.append("election", form.election.toString());
-      }
-
-      // Ajouter le fichier (un seul)
+      }
       if (form.attachment) {
         formData.append("attachment", form.attachment);
       }
@@ -293,8 +272,7 @@ export const useIncidentReports = () => {
     validateForm,
     getFieldError,
     resetForm,
-    submitReport,
-    // Export des constantes pour les options de formulaire
+    submitReport,
     INCIDENT_TYPES,
     SCOPE_LEVELS,
   };

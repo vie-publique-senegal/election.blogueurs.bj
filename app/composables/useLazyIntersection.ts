@@ -9,8 +9,7 @@ export function useLazyIntersection(rootMargin = '200px 0px') {
   const isVisible = ref(false)
 
   onMounted(() => {
-    if (!target.value || !window.IntersectionObserver) {
-      // Fallback: afficher directement si IntersectionObserver non disponible
+    if (!target.value || !window.IntersectionObserver) {
       isVisible.value = true
       return
     }

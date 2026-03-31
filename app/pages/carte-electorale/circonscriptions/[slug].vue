@@ -27,15 +27,12 @@
     </div>
 
     <template v-else>
-      <!-- Breadcrumbs Desktop -->
       <div class="hidden sm:block mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
         <UBreadcrumb
           :links="breadcrumbLinks"
           class="text-xs"
         />
       </div>
-
-      <!-- Mobile back button -->
       <div class="sm:hidden sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm dark:border-gray-700 dark:bg-background/95">
         <div class="max-w-7xl mx-auto px-4 flex items-center gap-3 py-3">
           <button

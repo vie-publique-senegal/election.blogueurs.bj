@@ -22,8 +22,6 @@
         </p>
       </div>
     </div>
-
-    <!-- Stats Cards -->
     <div class="max-w-7xl mx-auto px-4 -mt-4">
       <div
         v-if="pendingDepartements || pendingCommunes || pendingCirconscriptions"
@@ -176,8 +174,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Départements List -->
     <div class="max-w-7xl mx-auto px-4 pb-16">
       <h2 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider mb-4">
         Les {{ departements.length }} départements
@@ -239,7 +235,6 @@
       </div>
     </div>
 
-    <!-- Footer source -->
     <div class="text-center pb-8 text-xs text-gray-400">
       Source : Liste Électorale Informatisée (LEI) — CENA Bénin 2026
     </div>
@@ -327,3 +322,4 @@ const percentFemmesTotal = computed(() => {
   return total > 0 ? (totalFemmes / total) * 100 : 0;
 });
 </script>
+

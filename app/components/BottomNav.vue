@@ -1,6 +1,5 @@
 <template>
   <div>
-    <!-- Backdrop -->
     <Transition name="fade">
       <div
         v-if="menuOpen"
@@ -9,13 +8,11 @@
       />
     </Transition>
 
-    <!-- Menu panel -->
     <Transition name="slide-up">
       <div
         v-if="menuOpen"
         class="fixed bottom-16 left-0 right-0 z-40 lg:hidden bg-background border-t border-border rounded-t-3xl shadow-2xl max-h-[70vh] overflow-y-auto"
       >
-        <!-- Drag handle -->
         <div class="w-12 h-1.5 bg-gray-300 dark:bg-gray-700/50 rounded-full mx-auto mt-2 mb-4" />
 
         <div class="p-4 pt-0 space-y-1">
@@ -57,7 +54,6 @@
       </div>
     </Transition>
 
-    <!-- Nav bar -->
     <nav
       class="fixed bottom-0 left-0 right-0 z-50 lg:hidden bg-background/95 backdrop-blur-xl border-t border-border shadow-2xl safe-area-inset-bottom"
     >
@@ -78,8 +74,6 @@
             >{{ link.text }}</span
           >
         </NuxtLink>
-
-        <!-- Bouton Menu (toujours en dernier) -->
         <button
           class="flex flex-1 flex-col items-center justify-center gap-0.5 transition-all duration-200 active:scale-95"
           :class="
@@ -282,3 +276,4 @@ watch(
   opacity: 0;
 }
 </style>
+

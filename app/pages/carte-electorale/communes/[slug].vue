@@ -23,8 +23,6 @@
           class="text-xs"
         />
       </div>
-
-      <!-- Mobile back button -->
       <div class="sm:hidden sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm dark:border-gray-700 dark:bg-background/95">
         <div class="max-w-7xl mx-auto px-4 flex items-center gap-3 py-3">
           <button
@@ -122,7 +120,6 @@
           </div>
           <div v-else>
             <template v-for="arr in filteredArrondissements" :key="arr.id">
-              <!-- Ligne arrondissement -->
               <div
                 class="grid grid-cols-12 gap-2 px-4 py-3 border-b border-gray-100 dark:border-gray-700 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors select-none"
                 @click="toggleArrondissement(arr)"
@@ -139,8 +136,6 @@
                 <div class="col-span-1 text-right text-sm text-gray-700 dark:text-gray-300">{{ formatNumber((arr?.nb_pv ?? 0)) }}</div>
                 <div class="col-span-2 text-right text-sm text-gray-700 dark:text-gray-300">{{ arr?.nb_villages_quartiers ?? 0 }}</div>
               </div>
-
-              <!-- Accordion : villages / quartiers -->
               <div
                 v-if="expandedSlug === arr.slug"
                 class="bg-gray-50 dark:bg-background/50 border-b border-gray-200 dark:border-gray-700"

@@ -1,6 +1,5 @@
 <template>
   <div class="pb-24">
-    <!-- Breadcrumb (hidden on mobile) -->
     <div class="hidden md:block max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
       <UBreadcrumb
         :links="[
@@ -12,8 +11,6 @@
         class="text-xs"
       />
     </div>
-
-    <!-- Mobile back button -->
     <div class="md:hidden sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm dark:border-gray-700 dark:bg-background/95">
       <div class="max-w-5xl mx-auto px-4 flex items-center gap-3 py-3">
         <button
@@ -28,22 +25,15 @@
     </div>
 
     <div class="px-4 sm:px-6 lg:px-8 mx-auto max-w-5xl mt-6 sm:mt-8">
-      <!-- Loading -->
       <div v-if="loading" class="space-y-6">
         <div class="h-8 w-48 bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-xl" />
         <div class="h-[500px] w-full bg-gray-200 dark:bg-gray-800/10 animate-pulse rounded-3xl" />
       </div>
-
-      <!-- Not found -->
       <div v-else-if="!candidate" class="text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-50 dark:bg-background rounded-3xl">
         Candidat introuvable
       </div>
-
-      <!-- Content -->
       <div v-else class="space-y-10">
-        <!-- Header candidat -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-          <!-- Photo -->
           <div class="lg:col-span-1">
             <div class="relative aspect-[3/4] w-full max-w-xs mx-auto overflow-hidden rounded-3xl shadow-2xl bg-gray-100 border border-gray-200 dark:border-gray-700 dark:bg-gray-800/10">
               <CmsImage
@@ -59,10 +49,7 @@
               </div>
             </div>
           </div>
-
-          <!-- Infos -->
           <div class="lg:col-span-2 space-y-6">
-            <!-- Coalition badge -->
             <div class="flex items-center gap-2">
               <div
                 class="h-1.5 w-1.5 rounded-full"
@@ -72,8 +59,6 @@
                 {{ candidate.list?.coalition?.acronym || candidate.list?.coalition?.name }}
               </span>
             </div>
-
-            <!-- Identité -->
             <div class="space-y-1">
               <p class="text-[10px] font-black uppercase tracking-[0.3em] text-primary">{{ candidateRole }}</p>
               <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-gray-900 dark:text-white leading-none">
@@ -81,8 +66,6 @@
               </h1>
               <p v-if="candidate.profession" class="text-sm text-gray-500 font-medium mt-1">{{ candidate.profession }}</p>
             </div>
-
-            <!-- Métadonnées -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div v-if="candidate.birthdate" class="flex items-start gap-3 p-4 bg-gray-50 dark:bg-background rounded-2xl border border-gray-100 dark:border-gray-700">
                 <UIcon name="i-heroicons-calendar-days" class="h-5 w-5 text-primary shrink-0 mt-0.5" />
@@ -99,8 +82,6 @@
                 </div>
               </div>
             </div>
-
-            <!-- Réseaux sociaux -->
             <div v-if="hasSocial" class="flex items-center gap-3">
               <a
                 v-if="candidate.twitter"
@@ -141,8 +122,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Biographie complète -->
         <section v-if="candidate.long_bio" class="space-y-3">
           <div class="flex items-center gap-3">
             <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-gray-900 dark:text-white">Biographie</h2>
@@ -150,8 +129,6 @@
           </div>
           <div class="prose prose-sm dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 leading-relaxed" v-html="candidate.long_bio" />
         </section>
-
-        <!-- Partage -->
         <div class="flex items-center gap-3 pt-2 border-t border-gray-200 dark:border-gray-700">
           <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Partager</span>
           <ShareButtons :title="candidateName" />

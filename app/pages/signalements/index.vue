@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-gray-50 dark:bg-background pb-20">
-    <!-- Breadcrumb -->
+
     <div class="hidden sm:block mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-4">
       <UBreadcrumb
         :links="[
@@ -11,7 +11,6 @@
       />
     </div>
 
-    <!-- Sticky Header -->
     <header class="sticky top-20 z-40 border-b border-gray-200 bg-white/90 backdrop-blur-xl shadow-sm dark:border-gray-700 dark:bg-background/90">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-4">
         <div class="flex items-center gap-3">
@@ -29,11 +28,7 @@
         </div>
       </div>
     </header>
-
-    <!-- Contenu -->
     <main class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12">
-
-      <!-- CTA top -->
       <section class="mb-10 rounded-xl border border-primary/20 bg-primary/5 dark:bg-primary/10 p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p class="text-sm text-gray-700 dark:text-gray-300 font-medium text-center sm:text-left">
           Vous avez observé un incident électoral ? Signalez-le maintenant.
@@ -48,7 +43,6 @@
           Signaler un incident
         </UButton>
       </section>
-      <!-- Introduction -->
       <section class="mb-12">
         <h2 class="mb-4 text-2xl font-black text-gray-900 dark:text-white uppercase tracking-tight">
           Pourquoi signaler ?
@@ -99,8 +93,6 @@
           </ol>
         </div>
       </section>
-
-      <!-- Types d'incidents -->
       <section class="mb-12">
         <h2 class="mb-4 text-2xl font-black text-gray-900 dark:text-white uppercase tracking-tight">
           Types d'incidents
@@ -150,10 +142,7 @@
           </div>
         </div>
       </section>
-
-      <!-- Consignes et Confidentialité -->
       <div class="grid gap-6 md:grid-cols-5 mb-12 items-start">
-        <!-- Consignes -->
         <section class="md:col-span-3">
           <h2 class="mb-4 text-2xl font-black text-gray-900 dark:text-white uppercase tracking-tight">
             Comment signaler ?
@@ -208,8 +197,6 @@
             </ol>
           </div>
         </section>
-
-        <!-- Confidentialité -->
         <section class="md:col-span-2 flex flex-col">
           <h2 class="mb-4 text-2xl font-black text-transparent md:text-gray-900 md:dark:text-white uppercase tracking-tight select-none md:select-auto">
             &nbsp;
@@ -230,8 +217,6 @@
           </div>
         </section>
       </div>
-
-      <!-- Bouton d'appel à l'action -->
       <section class="rounded-xl border border-primary/20 bg-primary/5 dark:bg-primary/10 p-4 sm:p-8">
         <div class="flex flex-col items-center justify-center text-center">
           <p class="mb-3 sm:mb-4 text-sm sm:text-base text-gray-700 dark:text-gray-300 font-medium">
@@ -250,7 +235,6 @@
       </section>
     </main>
 
-    <!-- Modal -->
     <IncidentReportModal v-model="showModal" @success="handleSuccess" />
   </div>
 </template>
@@ -272,3 +256,4 @@ useSeoMeta({
   robots: 'noindex, follow',
 });
 </script>
+

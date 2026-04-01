@@ -38,9 +38,9 @@
     </main>
 
     <footer class="bg-gray-50 dark:bg-background/70 backdrop-blur-3xl border-t border-border mt-8 z-40 relative">
-      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          <div class="space-y-6 lg:col-span-1">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:justify-between gap-20 lg:gap-8">
+          <div class="space-y-4 max-w-sm">
             <div class="flex items-center gap-3 group">
               <NuxtLink to="/" class="flex transition-transform group-hover:scale-110">
                 <NuxtImg src="/images/logo-abb.png" alt="Logo ABB" width="120" height="48" class="h-12 w-auto object-contain dark:bg-white/95 dark:p-1 dark:rounded-lg" />
@@ -50,10 +50,10 @@
                 <span class="text-[9px] font-bold tracking-[0.2em] text-primary uppercase leading-none mt-1.5">Guide Officiel</span>
               </div>
             </div>
-            <p class="text-[10px] sm:text-xs font-medium leading-relaxed text-gray-500 dark:text-gray-400 max-w-xs uppercase tracking-wider">
+            <p class="text-[10px] sm:text-xs font-medium leading-relaxed text-gray-500 dark:text-gray-400 uppercase tracking-wider">
               Une plateforme citoyenne dédiée à l'information éclairée pour le renforcement de la démocratie au Bénin.
             </p>
-            <div class="flex gap-4 justify-center sm:justify-start">
+            <div class="flex gap-4">
               <a v-for="social in socialLinks" :key="social.icon" :href="social.href" :aria-label="social.name" target="_blank" rel="noopener noreferrer" :class="[
                 'transition-colors duration-300',
                 social.icon === 'i-simple-icons-x' && 'text-gray-900 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300',
@@ -64,23 +64,26 @@
               </a>
             </div>
           </div>
-          <div v-for="col in footerLinks" :key="col.title" class="space-y-6">
-            <h4 class="text-[10px] font-black text-gray-900 dark:text-white uppercase tracking-[0.25em] relative">
-              {{ col.title }}
-              <span class="absolute -bottom-1 left-0 h-0.5 w-4 bg-primary rounded-full" />
-            </h4>
-            <ul class="space-y-3">
-              <li v-for="link in col.links" :key="link.text">
-                <NuxtLink :to="link.to" class="text-[11px] font-bold text-gray-500 hover:text-primary dark:text-gray-400 transition-all duration-300 uppercase tracking-widest hover:pl-1 flex items-center gap-2">
-                  <div class="h-1 w-1 rounded-full bg-gray-300 dark:bg-gray-800/10" />
-                  {{ link.text }}
-                </NuxtLink>
-              </li>
-            </ul>
+
+          <div class="grid grid-cols-2 gap-10 lg:gap-16">
+            <div v-for="col in footerLinks" :key="col.title" class="space-y-4">
+              <h4 class="text-[10px] font-black text-gray-900 dark:text-white uppercase tracking-[0.25em] relative">
+                {{ col.title }}
+                <span class="absolute -bottom-1 left-0 h-0.5 w-4 bg-primary rounded-full" />
+              </h4>
+              <ul class="space-y-2">
+                <li v-for="link in col.links" :key="link.text">
+                  <NuxtLink :to="link.to" class="text-[11px] font-bold text-gray-500 hover:text-primary dark:text-gray-400 transition-all duration-300 uppercase tracking-widest hover:pl-1 flex items-center gap-2">
+                    <div class="h-1 w-1 rounded-full bg-gray-300 dark:bg-gray-800/10" />
+                    {{ link.text }}
+                  </NuxtLink>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
         
-        <div class="mt-16 pt-8 mb-4 border-t border-gray-100 dark:border-gray-700 flex flex-col md:flex-row md:justify-between md:items-center gap-6 md:gap-4">
+        <div class="mt-8 pt-8 mb-8 border-t border-gray-100 dark:border-gray-700 flex flex-col md:flex-row md:justify-between md:items-center gap-6 md:gap-4">
           <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
             © {{ new Date().getFullYear() }} <span class="text-primary">Elections Bénin</span>. Tous droits réservés.
           </p>

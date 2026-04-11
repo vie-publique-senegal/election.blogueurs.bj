@@ -8,9 +8,9 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Guide Électoral Bénin',
+      title: 'Portail Citoyen des Élections — Bénin',
       meta: [
-        { name: 'description', content: 'Votre guide complet pour les élections au Bénin.' },
+        { name: 'description', content: 'Portail citoyen sur les élections au Bénin : candidats, programme, actualités, documents officiels et carte électorale.' },
       ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/images/logo-abb.png' },
@@ -51,7 +51,7 @@ export default defineNuxtConfig({
   // SEO — source de vérité pour l'URL, le nom et la locale
   site: {
     url: process.env.NUXT_PUBLIC_SITE_URL || 'https://election.blogueurs.bj',
-    name: 'Guide Électoral Bénin',
+    name: 'Portail Citoyen des Élections — Bénin',
     defaultLocale: 'fr',
     indexable: true,
   },

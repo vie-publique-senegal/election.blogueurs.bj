@@ -51,6 +51,26 @@
       </div>
     </section>
 
+    <section v-if="isEnabled('incidents')" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col items-center text-center space-y-2 max-w-3xl mx-auto">
+        <h2 class="text-xs font-black uppercase tracking-[0.3em] text-primary">
+          Vigilance Citoyenne
+        </h2>
+        <h3 class="text-xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tighter text-balance">
+          Signaler un
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">incident</span>
+        </h3>
+        <p class="text-sm text-gray-500 font-medium leading-relaxed">
+          Contribuez à l'intégrité du processus électoral en signalant les irrégularités.
+        </p>
+      </div>
+      <div class="flex justify-center">
+        <UButton size="xl" color="primary" icon="i-heroicons-exclamation-triangle" class="rounded-full px-10 py-4 font-black text-xs uppercase tracking-[0.2em] text-white dark:text-white" @click="showIncidentModal = true">
+          Signaler un incident
+        </UButton>
+      </div>
+    </section>
+
     <section ref="mapSectionRef" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div
         class="flex flex-col items-center text-center space-y-2 max-w-3xl mx-auto mb-6"
@@ -238,20 +258,48 @@
       </div>
     </section>
 
-    <section v-if="isEnabled('incidents')" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-2xl border border-yellow-200 dark:border-yellow-800 bg-yellow-50 dark:bg-yellow-900/10 p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:justify-between">
-        <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-yellow-100 dark:bg-yellow-900/30">
-            <UIcon name="i-heroicons-exclamation-triangle" class="h-5 w-5 text-yellow-600 dark:text-yellow-400" />
-          </div>
-          <div>
-            <h3 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-tight">Signaler un incident</h3>
-            <p class="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Contribuez à l'intégrité du processus électoral en signalant les irrégularités.</p>
-          </div>
-        </div>
-        <UButton size="md" color="primary" icon="i-heroicons-exclamation-triangle" class="w-full sm:w-auto shrink-0 font-black uppercase tracking-widest text-white dark:text-white text-xs justify-center" @click="showIncidentModal = true">
-          Signaler
-        </UButton>
+    <section v-if="sitePartners.length" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col items-center text-center space-y-2 max-w-3xl mx-auto">
+        <h2 class="text-xs font-black uppercase tracking-[0.3em] text-primary">
+          Nos Partenaires
+        </h2>
+        <h3 class="text-xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tighter text-balance">
+          Ils nous
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">soutiennent</span>
+        </h3>
+      </div>
+
+      <div class="flex flex-wrap justify-center items-center gap-8 sm:gap-10">
+        <a
+          v-for="partner in sitePartners"
+          :key="partner.id"
+          :href="partner.website"
+          target="_blank"
+          rel="noopener noreferrer"
+          :title="partner.name"
+          class="group flex items-center justify-center opacity-80 hover:opacity-100 transition-all duration-300"
+        >
+          <CmsImage
+            v-if="partner.logo_light"
+            :src="partner.logo_light"
+            :alt="partner.name"
+            class="h-12 sm:h-16 w-auto max-w-[140px] object-contain"
+            :class="partner.logo_dark ? 'dark:hidden' : ''"
+            loading="lazy"
+            sizes="140px"
+          />
+          <CmsImage
+            v-if="partner.logo_dark"
+            :src="partner.logo_dark"
+            :alt="partner.name"
+            class="h-12 sm:h-16 w-auto max-w-[140px] object-contain hidden dark:block"
+            loading="lazy"
+            sizes="140px"
+          />
+          <span v-if="!partner.logo_light && !partner.logo_dark" class="text-sm font-bold text-gray-500 dark:text-gray-400 group-hover:text-primary transition-colors">
+            {{ partner.name }}
+          </span>
+        </a>
       </div>
     </section>
 
@@ -265,12 +313,14 @@ import { useElectionCandidates } from "~/composables/useElectionCandidates";
 import { useElections } from "~/composables/useElections";
 import { useFeatureFlags } from "~/composables/useFeatureFlags";
 import { useNews } from "~/composables/useNews";
+import { useSitePartners } from "~/composables/useSitePartners";
 
 const { isEnabled } = useFeatureFlags();
 const showIncidentModal = ref(false);
 const { elections, refresh: refreshElections } = useElections();
 const newsStore = useNews({ limit: 3, featured: true });
 const docsStore = useDocuments({ limit: 3, featured: true });
+const { partners: sitePartners } = useSitePartners();
 const { fetchDepartements, fetchCommunes } = useLeiGeo();
 
 const { target: mapSectionRef, isVisible: mapVisible } = useLazyIntersection('300px 0px');
@@ -334,17 +384,17 @@ definePageMeta({
 });
 
 useSeoMeta({
-  title: "Guide Électoral Bénin 2026 — Tout savoir sur la présidentielle",
+  title: "Portail Citoyen des Élections — Bénin 2026",
   description:
-    "Plateforme citoyenne sur l'élection présidentielle du Bénin 2026 : candidats, programme, actualités, documents officiels et carte électorale.",
-  ogTitle: "Élections Bénin 2026 — Guide Citoyen",
+    "Portail citoyen sur l'élection présidentielle du Bénin 2026 : candidats, programme, actualités, documents officiels et carte électorale.",
+  ogTitle: "Portail Citoyen des Élections — Bénin 2026",
   ogDescription:
-    "Suivez la présidentielle béninoise 2026 : candidats, résultats, actualités et documents officiels.",
+    "Portail citoyen sur l'élection présidentielle du Bénin 2026 : candidats, programme, actualités, documents officiels et carte électorale.",
   ogType: 'website',
 });
 
 defineOgImageComponent('ElectionBenin', {
-  title: 'Guide Électoral Bénin 2026',
+  title: 'Portail Citoyen des Élections — Bénin 2026',
   label: 'Élection Présidentielle',
   meta: 'election.blogueurs.bj',
 })

@@ -83,7 +83,13 @@
           </div>
         </div>
         
-        <div class="mt-8 pt-8 mb-8 border-t border-gray-100 dark:border-gray-700 flex flex-col md:flex-row md:justify-between md:items-center gap-6 md:gap-4">
+        <div class="mt-8 pt-6 border-t border-gray-100 dark:border-gray-700">
+          <p class="text-[10px] sm:text-[11px] leading-relaxed text-gray-400 dark:text-gray-500 max-w-4xl">
+            Ce site web a été conçu avec le soutien financier du Election Civic Tech Fund de AfricTivistes. Son contenu relève de la seule responsabilité de l'Association des Blogueurs du Bénin et ne reflète pas nécessairement les opinions de AfricTivistes. Ce fonds est mené dans le cadre des projets AHEAD Africa et Digitalise Youth.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-6 mb-8 border-t border-gray-100 dark:border-gray-700 flex flex-col md:flex-row md:justify-between md:items-center gap-6 md:gap-4">
           <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
             © {{ new Date().getFullYear() }} <span class="text-primary">Elections Bénin</span>. Tous droits réservés.
           </p>

@@ -13,17 +13,17 @@ useSeoMeta({
   twitterSite: "@ab_benin",
 });
 useSchemaOrg([
-  defineWebSite({ name: "Guide Électoral Bénin", inLanguage: "fr" }),
+  defineWebSite({ name: "Portail Citoyen des Élections — Bénin", inLanguage: "fr" }),
   // Étend le nœud #identity auto-généré par @nuxtjs/seo.
   // Même @id => fusion dans le graph JSON-LD (spec JSON-LD §8.2).
   {
     "@id": "#identity",
     "@type": "Organization",
-    name: "Guide Électoral Bénin",
+    name: "Portail Citoyen des Élections — Bénin",
     url: site.url,
     logo: `${site.url}/images/logo-abb.png`,
     description:
-      "Plateforme citoyenne sur les élections au Bénin : candidats, résultats, actualités et documents officiels.",
+      "Portail citoyen sur les élections au Bénin : candidats, programme, actualités, documents officiels et carte électorale.",
     email: "blogueursdubenin@gmail.com",
     address: {
       "@type": "PostalAddress",

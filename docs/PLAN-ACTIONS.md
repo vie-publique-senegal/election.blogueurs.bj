@@ -48,13 +48,16 @@ Cochez chaque case dans la PR qui traite le point.
   - Problème : `https://blogueurs.bj/contact` renvoie une 404 et `https://blogueurs.bj` une 500 (vérifié le 16/12/2026).
   - À faire : voir avec l'association quelle adresse utiliser (page de contact fonctionnelle, `mailto:`…).
 
-- [ ] **8. Ajouter un lien vers le code et la licence sur le site**
-  - Suggestion du Fonds (issue AfricTivistes #65) : afficher sur election.blogueurs.bj un lien vers ce dépôt et vers la licence GPL v3, par exemple dans le pied de page à côté de la mention ECTF.
+- [ ] **8. Ajouter un lien vers le code source et la licence sur le site** (à faire en priorité depuis le passage à l'AGPL)
+  - L'AGPL-3.0 (article 13) demande qu'une version modifiée utilisée en ligne offre à ses utilisateurs l'accès à son code source. Le Fonds le suggérait déjà (issue AfricTivistes #65).
+  - À faire : dans le pied de page (`app/layouts/default.vue`), à côté de la mention ECTF, ajouter « Code source » → <https://github.com/vie-publique-senegal/election.blogueurs.bj> et « Licence AGPL-3.0 » → `LICENSE` du dépôt.
 
 ## Hors code (coordination)
 
-- [ ] **9. Informer le Fonds de la licence retenue**
-  - L'issue [AfricTivistes/election-civic-tech-fund#65](https://github.com/AfricTivistes/election-civic-tech-fund/issues/65) mentionne une « AGPL-3.0 proposée », alors que le dépôt est sous **GPL-3.0**, comme le dépôt d'origine. Il faut le leur confirmer, en même temps que l'annonce de la mise en public et de la documentation.
+- [ ] **9. Basculer le dépôt d'origine en AGPL-3.0 et informer le Fonds**
+  - Décision de décembre 2026 : les deux plateformes (Sénégal et Bénin) passent de la GPL-3.0 à l'**AGPL-3.0**. C'est fait dans ce dépôt ; reste à faire dans `vie-publique-senegal/vie-publique.sn`.
+  - Recueillir l'accord écrit des contributeurs des deux dépôts sur le changement de licence (une validation dans la PR suffit).
+  - Confirmer au Fonds, sur l'issue [AfricTivistes/election-civic-tech-fund#65](https://github.com/AfricTivistes/election-civic-tech-fund/issues/65), que l'AGPL-3.0 annoncée est bien en place, en même temps que l'annonce de la mise en public et de la documentation.
 
 - [ ] **10. Publier le guide de réplication central et le référencer**
   - Le brouillon `docs/modules/elections/replication-guide.md` existe dans le dépôt `vie-publique-senegal/vie-publique.sn`, mais il n'est pas encore poussé.

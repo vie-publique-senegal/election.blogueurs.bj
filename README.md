@@ -6,7 +6,7 @@ La plateforme permet de suivre les élections, de découvrir les candidats, d'ex
 
 - Site public : <https://election.blogueurs.bj>
 - Dépôt : <https://github.com/vie-publique-senegal/election.blogueurs.bj>
-- Licence : [GNU GPL v3](LICENSE)
+- Licence : [GNU AGPL v3](LICENSE)
 
 ## Origine et partenariat
 
@@ -111,7 +111,7 @@ Les statistiques de la **Liste Électorale Informatisée 2026** (12 département
 
 Chaîne de traitement : fichier Excel source (non versionné) → `scripts/generate_seed.py` → `seed/*.json` → `scripts/import_to_directus.mjs` → Directus. Voir [docs/CARTE_LEI_IMPLEMENTATION.md](docs/CARTE_LEI_IMPLEMENTATION.md) et les [points connus des scripts](docs/REPLICATION.md#7-scripts-dimportation).
 
-Les contours des départements et des communes sont dans [`public/geojson/`](public/geojson/). Ils proviennent d'une source tierce et ne relèvent pas de la GPL : voir [docs/REPLICATION.md](docs/REPLICATION.md#5-découpage-administratif-et-données-géographiques).
+Les contours des départements et des communes sont dans [`public/geojson/`](public/geojson/). Ils proviennent d'une source tierce et ne relèvent pas de l'AGPL : voir [docs/REPLICATION.md](docs/REPLICATION.md#5-découpage-administratif-et-données-géographiques).
 
 ## Déploiement
 
@@ -170,7 +170,11 @@ Consultez le [guide de contribution](CONTRIBUTING.md). Les branches de travail p
 
 ## Licence
 
-Le code est distribué sous **GNU General Public License v3.0** : voir [LICENSE](LICENSE). Toute version modifiée et distribuée doit rester sous GPL v3 et publier son code source.
+Le code est distribué sous **GNU Affero General Public License v3.0** (AGPL-3.0) : voir [LICENSE](LICENSE). C'est la licence retenue pour les deux plateformes, celle du Bénin et celle de Vie Publique Sénégal.
+
+Toute version modifiée doit rester sous AGPL-3.0 et publier son code source, qu'elle soit distribuée ou seulement **mise en ligne** : une version modifiée hébergée comme site web doit offrir à ses visiteurs l'accès à son code source.
+
+Les versions publiées avant le passage à l'AGPL-3.0 (décembre 2026) restent disponibles sous GPL-3.0.
 
 Ne relèvent pas de cette licence :
 

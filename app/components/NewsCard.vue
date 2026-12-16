@@ -3,15 +3,19 @@
     :to="`/actualites/${article.slug || article.id}`"
     class="group overflow-hidden rounded-2xl bg-white dark:bg-gray-800/10 shadow-sm border border-gray-100 dark:border-gray-700 transition-all hover:shadow-md active:scale-[0.98] flex flex-col h-full"
   >
-    <div class="aspect-video overflow-hidden bg-gray-100 dark:bg-gray-800/10 shrink-0">
+    <div class="relative w-full pb-[56.25%] shrink-0 overflow-hidden bg-gray-100 dark:bg-gray-800/10">
       <CmsImage
+        v-if="article.cover_image"
         :src="article.cover_image"
         :quality="60"
         :alt="article.title"
-        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         loading="lazy"
         sizes="(min-width: 1024px) 430px, (min-width: 640px) 50vw, 280px"
       />
+      <div v-else class="absolute inset-0 flex items-center justify-center">
+        <UIcon name="i-heroicons-newspaper" class="h-8 w-8 text-gray-300 dark:text-gray-600" />
+      </div>
     </div>
     <div class="p-4 flex flex-col flex-1">
       <div class="mb-2 flex items-center gap-2">

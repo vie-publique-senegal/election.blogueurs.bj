@@ -12,13 +12,13 @@
       :zoom="currentZoom"
       :center="currentCenter"
       :use-global-leaflet="false"
-      :options="{ zoomControl: false, attributionControl: false, minZoom: 6, maxZoom: 10 }"
+      :options="{ zoomControl: false, attributionControl: true, minZoom: 6, maxZoom: 10 }"
       class="w-full h-full z-10"
       @ready="onMapReady"
     >
       <LTileLayer
         :url="tileUrl"
-        attribution="&copy; CARTO | LEI Bénin 2026"
+        attribution="&copy; <a href=&quot;https://www.openstreetmap.org/copyright&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>OpenStreetMap</a> &copy; <a href=&quot;https://carto.com/attributions&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>CARTO</a> | LEI Bénin 2026"
         :options="{ maxZoom: 19 }"
       />
       <LControlZoom position="topright" />
@@ -382,11 +382,14 @@ const COMMUNE_COLORS = [
 const colorMode = useColorMode();
 const isDark = computed(() => colorMode.value === 'dark');
 
-const tileUrl = computed(() =>
-  isDark.value
-    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-    : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
-);
+// Clé CARTO (publique par nature : elle figure dans chaque URL de tuile).
+// Protégée par restriction de domaine dans le tableau de bord CARTO.
+const cartoKey = useRuntimeConfig().public.cartoKey;
+const tileUrl = computed(() => {
+  const style = isDark.value ? 'dark_all' : 'light_all';
+  const key = cartoKey ? `?key=${encodeURIComponent(cartoKey)}` : '';
+  return `https://{s}.basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png${key}`;
+});
 
 // Mobile detection
 const isMobile = ref(false);

@@ -54,13 +54,20 @@ npx nuxi prepare
 
 ---
 
-## Surcharger via variable d'environnement (sans redéploiement)
+## Surcharger via variable d'environnement (sans rebuild)
 
 ```bash
 NUXT_PUBLIC_FEATURES_PVS=false
 NUXT_PUBLIC_FEATURES_INCIDENTS=false
 NUXT_PUBLIC_FEATURES_RESULTATS=true
 ```
+
+Les variables sont lues au démarrage du serveur : après modification, redémarrer le conteneur (pas besoin de rebuild).
+
+## Limites
+
+- Les flags **masquent les liens et blocs d'interface** ; ils ne bloquent pas l'accès direct aux routes (`/pvs`, `/signalements`) ni aux endpoints API (`POST /api/incidents/create`, `POST /api/pvs/upload`). Le dépôt de PV reste en plus contrôlé côté serveur par `pv_upload_active` sur l'élection.
+- `resultats` n'est branché sur aucun composant : aucune page de résultats n'existe à ce jour.
 
 ---
 
@@ -96,4 +103,5 @@ La variable d'env correspondante sera automatiquement `NUXT_PUBLIC_FEATURES_MONF
 |---|---|
 | `app/components/BottomNav.vue` | `pvs`, `incidents` |
 | `app/layouts/default.vue` | `pvs`, `incidents` |
+| `app/pages/index.vue` | `incidents` |
 

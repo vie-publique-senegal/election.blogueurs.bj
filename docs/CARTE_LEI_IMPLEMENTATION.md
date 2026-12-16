@@ -352,9 +352,14 @@ CMS_API_URL=https://votre-directus.com CMS_API_KEY=xxx node scripts/import_to_di
 node -e "console.log(require('./seed/lei_departements.json').reduce((s,d) => s + d.inscrits, 0))"
 # → 7834608
 
-# Inspecter un fichier GeoJSON
-node scripts/inspect_geojson.js
+# Inspecter un fichier GeoJSON (chemin du fichier obligatoire)
+node scripts/inspect_geojson.js public/geojson/departements.geojson
 
 # Lancer le serveur de développement
 npm run dev
 ```
+
+> **Points connus** : en l'état, `import_to_directus.mjs` échoue (`URL is not a constructor`) et
+> `inspect_geojson.js` échoue (`require is not defined`, le projet étant en ES modules). Les
+> identifiants des collections `lei_*` sont des **entiers** fournis par les fichiers seed (et non
+> des UUID). Détails et corrections proposées : [REPLICATION.md § 7](REPLICATION.md#7-scripts-dimportation).

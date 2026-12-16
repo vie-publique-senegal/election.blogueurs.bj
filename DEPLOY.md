@@ -20,8 +20,13 @@ Dans Coolify → votre application → **Environment Variables**, ajouter :
 | `CMS_API_URL_ASSETS` | `https://cms.example.com/assets` | URL des assets Directus |
 | `NUXT_PUBLIC_SITE_URL` | `https://elections.example.com` | URL publique du site |
 | `NODE_ENV` | `production` | Toujours `production` |
+| `NUXT_PUBLIC_GTAG_ID` | `G-XXXXXXXXXX` | Google Analytics 4 (optionnel) |
+| `NUXT_PUBLIC_MAINTENANCE_MODE` | `false` | `true` redirige le site vers `/maintenance` |
+| `NUXT_PUBLIC_FEATURES_PVS` | `true` | Section PV ([feature flags](docs/feature-flags.md)) |
+| `NUXT_PUBLIC_FEATURES_INCIDENTS` | `true` | Section signalements |
+| `NUXT_PUBLIC_FEATURES_RESULTATS` | `false` | Section résultats (non implémentée) |
 
-> **Token Directus** : Directus → Paramètres → Tokens d'accès → Créer un token de service avec les permissions en lecture sur toutes les collections.
+> **Token Directus** : Directus → Paramètres → Tokens d'accès → créer un token de service avec la lecture sur les collections utilisées par le site, la création sur `incident_reports` et `directus_files` (signalements), et **aucune lecture** sur `incident_reports`. Détail : [docs/REPLICATION.md § 9](docs/REPLICATION.md#9-initialiser-un-environnement-indépendant).
 
 ---
 

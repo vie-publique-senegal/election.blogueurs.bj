@@ -23,5 +23,6 @@ logs
 .env.*
 !.env.example
 
-.xls*
-.xlsx
+# Fichiers sources de la LEI (Excel) : ne pas versionner
+*.xls
+*.xlsx

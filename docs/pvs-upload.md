@@ -10,9 +10,11 @@ Les observateurs électoraux authentifiés peuvent soumettre des photos de Proc�
 
 ### 1. Appliquer le schéma
 
-Utiliser `docs/election_pvs-schema.json` pour créer la collection `election_pvs` via `PATCH /schema/apply`.
+Créer la collection `election_pvs` avec les champs `election`, `tour`, `department`, `municipality`, `bureau`, `image` et `status` (voir aussi le [guide de saisie AB Bénin](https://docs.google.com/document/d/1EIxvrhtQaRh96IpUUSz4QJu_v8BCrUP4/edit), étape 6, et [pvs-upload-system.md](https://github.com/vie-publique-senegal/vie-publique.sn/blob/develop/docs/modules/elections/pvs-upload-system.md) du dépôt d'origine).
 
-Ajouter également le champ `pv_upload_active` (boolean, défaut `false`) à la collection `elections` (décrit dans `_comment_elections_patch` du même fichier).
+> Le fichier `docs/election_pvs-schema.json` utilisé à l'origine pour `PATCH /schema/apply` n'est pas versionné dans ce dépôt.
+
+Ajouter également le champ `pv_upload_active` (boolean, défaut `false`) à la collection `elections`.
 
 ### 2. Créer le rôle
 
@@ -49,7 +51,7 @@ Dans l'élection concernée : cocher **"Upload de PVs activé"** (`pv_upload_act
 3. Le token est stocké dans un cookie httpOnly (session ~15 min à 1h)
 4. Clique "Uploader un PV" (visible uniquement si pv_upload_active = true) → remplit le formulaire :
    - Tour (1er ou 2ème tour)
-   - Département (dropdown depuis election_map_national)
+   - Département (dropdown depuis lei_departements)
    - Commune (cascade filtrée par département)
    - Bureau de vote (texte libre, ex: "Bureau 003")
    - Photo du PV (JPG, PNG, WEBP — max 20 Mo)

@@ -72,7 +72,7 @@ d'auth, d'upload et de mutations sont bloquées.
 
 ```ts
 sitemap: {
-  exclude: ['/maintenance', '/candidats', '/candidats/**', '/carte-electorale', '/carte-electorale/**'],
+  exclude: ['/maintenance', '/candidats', '/candidats/**'],
   sources: [
     '/api/sitemap/elections',
     '/api/sitemap/candidates',
@@ -84,8 +84,9 @@ sitemap: {
 
 `/sitemap.xml` → [election.blogueurs.bj/sitemap.xml](https://election.blogueurs.bj/sitemap.xml)
 
-Les pages `/candidats/**` et `/carte-electorale/**` (sans préfixe `[slugElection]`) sont
-**exclues** car ce sont des redirects legacy (voir `docs/active-election-system.md`).
+Les pages `/candidats/**` (sans préfixe `[slugElection]`) sont **exclues** car ce sont des
+redirects legacy vers `/[slugElection]/candidats/**`. Les pages `/carte-electorale/**` sont
+incluses (voir `nuxt.config.ts` → `sitemap.exclude`).
 
 → Doc : [nuxtseo.com/docs/sitemap/getting-started/introduction](https://nuxtseo.com/docs/sitemap/getting-started/introduction)
 

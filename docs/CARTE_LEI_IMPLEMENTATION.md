@@ -320,6 +320,45 @@ Ces mappings sont gérés dans le composant `LeiCarteBeninInteractive.vue` via l
 
 ---
 
+## Fond de carte CARTO et clé API
+
+Le fond de carte (tuiles `light_all` / `dark_all` de `basemaps.cartocdn.com`) est fourni par CARTO. **Depuis le 25 septembre 2026, CARTO ne sert plus ces tuiles sans clé API** : sans clé, chaque tuile est remplacée par une image « API KEY REQUIRED ». Les contours des départements et communes (GeoJSON) restent visibles, seul le fond disparaît.
+
+### Fonctionnement
+
+- La clé est lue depuis `NUXT_PUBLIC_CARTO_KEY` (`runtimeConfig.public.cartoKey` dans `nuxt.config.ts`).
+- `LeiCarteBeninInteractive.vue` l'ajoute à chaque URL de tuile : `…/{z}/{x}/{y}{r}.png?key=…`.
+- Si la variable est vide, les tuiles sont demandées sans clé (et CARTO renvoie le message ci-dessus).
+
+### Clé publique, protégée par domaine
+
+La clé figure dans chaque URL de tuile : elle est **visible par tout visiteur** et ne peut pas être cachée. Elle est protégée par une **restriction de domaine (Referer)** configurée dans le tableau de bord CARTO (dashboard.basemaps.carto.com). Une requête depuis un domaine non autorisé reçoit une erreur 403.
+
+| Environnement | Clé | Domaines autorisés |
+|---------------|-----|--------------------|
+| Production et staging | clé du site | `election.blogueurs.bj`, `benin.vpsn.cloud` |
+| Développement local | clé séparée | `localhost` (CARTO impose une clé dédiée pour localhost / 127.0.0.1) |
+
+Pour un nouveau domaine (réplication, nouvel environnement), l'ajouter à la clé dans le tableau de bord CARTO, ou créer une nouvelle clé.
+
+### Obtenir une clé
+
+Sur carto.com/basemaps/apikey : e-mail, organisation, type de projet (non commercial : gratuit jusqu'à 5 millions de requêtes par mois), description du projet et domaines autorisés. La clé est envoyée par e-mail.
+
+### Attribution obligatoire
+
+Les conditions de CARTO imposent de garder visible « © OpenStreetMap contributors, © CARTO ». La carte affiche donc le contrôle d'attribution Leaflet (`attributionControl: true`) en bas à droite.
+
+### Diagnostic
+
+| Symptôme | Cause |
+|----------|-------|
+| Tuiles « API KEY REQUIRED » | Variable `NUXT_PUBLIC_CARTO_KEY` absente ou vide |
+| Fond gris uni, tuiles en erreur 403 | Clé non autorisée pour ce domaine (ex. clé de production utilisée sur localhost) |
+| Changement de clé sans effet | Le serveur n'a pas été redémarré après modification de la variable |
+
+---
+
 ## Performance
 
 - **GeoJSON** : chargé via routes serveur avec cache static

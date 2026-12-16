@@ -21,6 +21,7 @@ Dans Coolify → votre application → **Environment Variables**, ajouter :
 | `NUXT_PUBLIC_SITE_URL` | `https://elections.example.com` | URL publique du site |
 | `NODE_ENV` | `production` | Toujours `production` |
 | `NUXT_PUBLIC_GTAG_ID` | `G-XXXXXXXXXX` | Google Analytics 4 (optionnel) |
+| `NUXT_PUBLIC_CARTO_KEY` | `cb1_…` | Clé CARTO Basemaps du fond de carte, autorisée pour le domaine du site ([détails](docs/CARTE_LEI_IMPLEMENTATION.md#fond-de-carte-carto-et-clé-api)) |
 | `NUXT_PUBLIC_MAINTENANCE_MODE` | `false` | `true` redirige le site vers `/maintenance` |
 | `NUXT_PUBLIC_FEATURES_PVS` | `true` | Section PV ([feature flags](docs/feature-flags.md)) |
 | `NUXT_PUBLIC_FEATURES_INCIDENTS` | `true` | Section signalements |
@@ -111,3 +112,4 @@ Les réponses API doivent retourner du JSON avec des données valides (non vides
 | Erreur 500 sur `/api/*` | Token Directus invalide ou expiré | Régénérer le token dans Directus |
 | Build échoue | Version Node incompatible | `nixpacks.toml` force Node 22 — vérifier les logs |
 | Page blanche après déploiement | Variable `CMS_API_URL` manquante | Vérifier les env vars dans Coolify |
+| Carte avec « API KEY REQUIRED » ou fond gris vide | `NUXT_PUBLIC_CARTO_KEY` absente, ou domaine non autorisé pour la clé | Ajouter la variable et redémarrer ; vérifier les domaines autorisés dans le tableau de bord CARTO |

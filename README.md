@@ -87,6 +87,7 @@ Toutes les variables sont listées dans [.env.example](.env.example) avec des va
 | `CMS_API_URL_ASSETS` | Recommandé | URL des assets Directus (`CMS_API_URL` + `/assets`) |
 | `NUXT_PUBLIC_SITE_URL` | Recommandé | URL publique du site (canonical, sitemap, Open Graph) |
 | `NUXT_PUBLIC_GTAG_ID` | Non | Identifiant Google Analytics 4, chargé seulement en production ([docs/google-analytics.md](docs/google-analytics.md)) |
+| `NUXT_PUBLIC_CARTO_KEY` | Oui (carte) | Clé CARTO Basemaps pour le fond de la carte électorale. Sans elle, la carte affiche « API KEY REQUIRED » ([docs/CARTE_LEI_IMPLEMENTATION.md](docs/CARTE_LEI_IMPLEMENTATION.md#fond-de-carte-carto-et-clé-api)) |
 | `NUXT_PUBLIC_MAINTENANCE_MODE` | Non | `true` redirige tout le site vers `/maintenance` |
 | `NUXT_PUBLIC_FEATURES_PVS` | Non | Section PV (défaut `true`) |
 | `NUXT_PUBLIC_FEATURES_INCIDENTS` | Non | Section signalements (défaut `true`) |

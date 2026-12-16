@@ -54,9 +54,9 @@ Cochez chaque case dans la PR qui traite le point.
 
 ## Hors code (coordination)
 
-- [ ] **9. Basculer le dépôt d'origine en AGPL-3.0 et informer le Fonds**
-  - Décision de décembre 2026 : les deux plateformes (Sénégal et Bénin) passent de la GPL-3.0 à l'**AGPL-3.0**. C'est fait dans ce dépôt ; reste à faire dans `vie-publique-senegal/vie-publique.sn`.
-  - Confirmer au Fonds, sur l'issue [AfricTivistes/election-civic-tech-fund#65](https://github.com/AfricTivistes/election-civic-tech-fund/issues/65), que l'AGPL-3.0 annoncée est bien en place, en même temps que l'annonce de la mise en public et de la documentation.
+- [x] **9. Basculer le dépôt d'origine en AGPL-3.0 et informer le Fonds** (fait le 16/12/2026)
+  - Les deux plateformes, Sénégal et Bénin, sont passées de la GPL-3.0 à l'**AGPL-3.0** : ce dépôt et `vie-publique-senegal/vie-publique.sn`.
+  - Le Fonds a été informé (issue [AfricTivistes/election-civic-tech-fund#65](https://github.com/AfricTivistes/election-civic-tech-fund/issues/65)) de la licence, de la mise en public et de la documentation.
 
 - [ ] **10. Publier le guide de réplication central et le référencer**
   - Le brouillon `docs/modules/elections/replication-guide.md` existe dans le dépôt `vie-publique-senegal/vie-publique.sn`, mais il n'est pas encore poussé.

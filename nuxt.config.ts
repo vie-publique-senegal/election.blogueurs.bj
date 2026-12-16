@@ -159,6 +159,9 @@ export default defineNuxtConfig({
     public: {
       maintenanceMode: process.env.NUXT_PUBLIC_MAINTENANCE_MODE === 'true',
 
+      // Clé CARTO Basemaps (fond de carte Leaflet) → NUXT_PUBLIC_CARTO_KEY
+      cartoKey: '',
+
       // ─── Feature Flags ───────────────────────────────────────────────────────
       // Les valeurs ci-dessous sont les DÉFAUTS pour ce déploiement Bénin.
       // Chaque flag peut être surchargé au runtime via une variable d'env.

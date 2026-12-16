@@ -56,7 +56,6 @@ Cochez chaque case dans la PR qui traite le point.
 
 - [ ] **9. Basculer le dépôt d'origine en AGPL-3.0 et informer le Fonds**
   - Décision de décembre 2026 : les deux plateformes (Sénégal et Bénin) passent de la GPL-3.0 à l'**AGPL-3.0**. C'est fait dans ce dépôt ; reste à faire dans `vie-publique-senegal/vie-publique.sn`.
-  - Recueillir l'accord écrit des contributeurs des deux dépôts sur le changement de licence (une validation dans la PR suffit).
   - Confirmer au Fonds, sur l'issue [AfricTivistes/election-civic-tech-fund#65](https://github.com/AfricTivistes/election-civic-tech-fund/issues/65), que l'AGPL-3.0 annoncée est bien en place, en même temps que l'annonce de la mise en public et de la documentation.
 
 - [ ] **10. Publier le guide de réplication central et le référencer**

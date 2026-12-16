@@ -156,6 +156,7 @@ Dans ce dépôt :
 | [docs/google-analytics.md](docs/google-analytics.md) | Mesure d'audience |
 | [DEPLOY.md](DEPLOY.md) | Déploiement sur Coolify avec Nixpacks |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Processus de contribution et conventions de commit |
+| [docs/PLAN-ACTIONS.md](docs/PLAN-ACTIONS.md) | Corrections et améliorations restant à faire après l'audit open source |
 
 Documentation externe :
 

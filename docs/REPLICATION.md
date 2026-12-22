@@ -4,7 +4,7 @@ Ce document explique comment la plateforme électorale de Vie Publique Sénégal
 
 Il complète, sans le remplacer :
 
-- le **guide de réplication générique** du dépôt d'origine, `docs/modules/elections/replication-guide.md` dans [vie-publique-senegal/vie-publique.sn](https://github.com/vie-publique-senegal/vie-publique.sn), en cours de publication ;
+- le [guide de réplication générique](https://github.com/vie-publique-senegal/vie-publique.sn/blob/develop/docs/modules/elections/replication-guide.md) du dépôt d'origine ;
 - le [guide de saisie des données électorales AB Bénin](https://docs.google.com/document/d/1EIxvrhtQaRh96IpUUSz4QJu_v8BCrUP4/edit), destiné aux personnes qui saisissent le contenu dans Directus ;
 - la documentation technique de ce dépôt (`docs/`), vers laquelle chaque section renvoie.
 
@@ -182,7 +182,7 @@ Champs : [docs/CARTE_LEI_IMPLEMENTATION.md](CARTE_LEI_IMPLEMENTATION.md#collecti
    npm run dev
    ```
 7. **Contenu** : saisir l'élection, les listes, les candidats, les documents et les pages `site_pages` (`a-propos`, `confidentialite`, `mentions-legales`) en suivant le guide de saisie.
-8. **Identité** : remplacer le logo (`public/images/logo-abb.png`), les textes du pied de page et de l'en-tête (`app/layouts/default.vue`), le nom du site (`nuxt.config.ts` → `site`, `app.head`), les informations d'organisation (`app/app.vue`), le gabarit d'image Open Graph (`app/components/OgImage/ElectionBenin.vue`) et le fichier de vérification Google Search Console (`public/google*.html`).
+8. **Identité** : remplacer le logo (`public/images/logo-abb.png`), les textes du pied de page et de l'en-tête (`app/layouts/default.vue`), dont `repoUrl`, qui doit pointer vers le code source de votre version (AGPL-3.0, article 13), le nom du site (`nuxt.config.ts` → `site`, `app.head`), les informations d'organisation (`app/app.vue`), le gabarit d'image Open Graph (`app/components/OgImage/ElectionBenin.vue`) et le fichier de vérification Google Search Console (`public/google*.html`).
 
 ---
 
@@ -218,7 +218,7 @@ Le build embarque les binaires `sharp` (traitement d'images) de la machine qui c
 
 - **Secrets** : aucun secret n'est versionné. `.env` est ignoré, `.env.example` ne contient que des valeurs fictives.
 - **Signalements** : le formulaire accepte en option le nom, l'e-mail et le téléphone du signalant, ainsi qu'une pièce jointe. Ces données sont stockées dans Directus, jamais dans le dépôt. Elles ne doivent pas être lisibles par le rôle du site ni par le rôle public. La politique de confidentialité (`site_pages`, slug `confidentialite`) doit décrire ce traitement.
-- **Signalements et abus** : la route de création n'a pas de limitation de débit (la connexion des observateurs en a une). Un plafond au niveau du proxy ou de l'application est recommandé pendant les périodes électorales.
+- **Signalements et abus** : la route de création accepte 10 envois par IP toutes les 10 minutes, puis répond 429 (`server/utils/rate-limit.ts`). Les compteurs sont en mémoire : ils repartent de zéro au redémarrage et ne sont pas partagés entre plusieurs instances. L'IP vient de `X-Forwarded-For` : le proxy doit écraser la valeur envoyée par le client, sinon la limite est contournable.
 - **PV** : seuls des observateurs authentifiés peuvent déposer, et chaque dépôt arrive en `draft`.
 - **Données LEI** : agrégats uniquement (§ 6).
 

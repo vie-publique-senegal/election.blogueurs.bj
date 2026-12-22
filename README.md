@@ -162,7 +162,7 @@ Dans ce dépôt :
 Documentation externe :
 
 - [Guide de saisie des données électorales AB Bénin](https://docs.google.com/document/d/1EIxvrhtQaRh96IpUUSz4QJu_v8BCrUP4/edit) : saisie dans Directus, collection par collection, pour les personnes chargées du contenu
-- Guide de réplication de la plateforme électorale Vie Publique (`docs/modules/elections/replication-guide.md` du dépôt d'origine) : **publication en cours**, le lien sera ajouté dès sa mise en ligne
+- [Guide de réplication de la plateforme électorale Vie Publique](https://github.com/vie-publique-senegal/vie-publique.sn/blob/develop/docs/modules/elections/replication-guide.md) : méthode générique, dans le dépôt d'origine
 - Documentation du module électoral de Vie Publique : [modèle de données](https://github.com/vie-publique-senegal/vie-publique.sn/blob/develop/docs/modules/elections/elections-model.md), [ordre de saisie](https://github.com/vie-publique-senegal/vie-publique.sn/blob/develop/docs/modules/elections/elections-insertion.md), [géographie](https://github.com/vie-publique-senegal/vie-publique.sn/blob/develop/docs/modules/elections/elections-geographie.md), [dépôt de PV](https://github.com/vie-publique-senegal/vie-publique.sn/blob/develop/docs/modules/elections/pvs-upload-system.md)
 
 ## Contribuer

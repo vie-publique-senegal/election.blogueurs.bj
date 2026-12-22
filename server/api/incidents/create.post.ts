@@ -29,7 +29,18 @@ interface IncidentReportPayload {
   status: string;
 }
 
+// Limite volontairement large : en mobile, beaucoup d'abonnés partagent la même IP.
+const RATE_LIMIT = {
+  name: "incidents-create",
+  max: 10,
+  windowMs: 10 * 60 * 1000,
+  message: "Trop de signalements envoyés depuis votre connexion.",
+};
+
 export default defineEventHandler(async (event) => {
+  // Avant la lecture du formulaire, pour ne pas charger une pièce jointe refusée
+  enforceRateLimit(event, RATE_LIMIT);
+
   try {
     const form = await readMultipartFormData(event);
     if (!form) {

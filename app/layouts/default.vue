@@ -87,6 +87,12 @@
           <p class="text-[10px] sm:text-[11px] leading-relaxed text-gray-400 dark:text-gray-500 max-w-4xl">
             Ce site web a été conçu avec le soutien financier du Election Civic Tech Fund de AfricTivistes. Son contenu relève de la seule responsabilité de l'Association des Blogueurs du Bénin et ne reflète pas nécessairement les opinions de AfricTivistes. Ce fonds est mené dans le cadre des projets AHEAD Africa et Digitalise Youth.
           </p>
+          <p class="mt-3 text-[10px] sm:text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
+            Cette plateforme est un logiciel libre :
+            <a :href="repoUrl" target="_blank" rel="noopener" class="font-bold underline underline-offset-2 hover:text-primary transition-colors">Code source</a>
+            ·
+            <a :href="`${repoUrl}/blob/master/LICENSE`" target="_blank" rel="license noopener" class="font-bold underline underline-offset-2 hover:text-primary transition-colors">Licence AGPL-3.0</a>
+          </p>
         </div>
 
         <div class="mt-6 pt-6 mb-8 border-t border-gray-100 dark:border-gray-700 flex flex-col md:flex-row md:justify-between md:items-center gap-6 md:gap-4">
@@ -109,6 +115,10 @@
 
 <script setup lang="ts">
 import { useElections } from '~/composables/useElections';
+
+// Accès au code source exigé par l'article 13 de l'AGPL-3.0.
+// Une version modifiée doit pointer vers son propre dépôt.
+const repoUrl = 'https://github.com/vie-publique-senegal/election.blogueurs.bj'
 
 const { isEnabled } = useFeatureFlags()
 const { elections } = useElections()

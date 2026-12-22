@@ -25,11 +25,11 @@ Cochez chaque case dans la PR qui traite le point.
   - À faire : retrouver la source réelle. Si c'est GADM, remplacer par des contours sous licence ouverte (OCHA COD-AB ou OpenStreetMap/ODbL) et revérifier les correspondances de noms dans `app/components/lei/LeiCarteBeninInteractive.vue`. Ajouter ensuite un fichier d'attribution dans `public/geojson/`.
   - Ensuite : mettre à jour [REPLICATION.md § 5](REPLICATION.md#5-découpage-administratif-et-données-géographiques) et la section Licence du README.
 
-- [ ] **4. Limiter les abus sur la création de signalements**
+- [ ] **4. Limiter les abus sur la création de signalements** (limitation faite le 22/12/2026, droits Directus à vérifier)
   - Fichier : [`server/api/incidents/create.post.ts`](../server/api/incidents/create.post.ts).
-  - Problème : la route publique `POST /api/incidents/create` écrit dans Directus avec le jeton de service du site (`CMS_API_KEY`), sans limitation de débit. La connexion des observateurs en a une, pas cette route.
-  - Correction proposée : limitation par IP, sur le modèle de `server/api/auth/login.post.ts`, ou au niveau du proxy Coolify.
-  - À vérifier en même temps dans Directus : le rôle du jeton du site doit seulement **créer** dans `incident_reports` et `directus_files`, **sans lecture** sur `incident_reports`, qui contient nom, e-mail et téléphone des signalants.
+  - Problème : la route publique `POST /api/incidents/create` écrit dans Directus avec le jeton de service du site (`CMS_API_KEY`) ; elle n'avait pas de limitation de débit.
+  - Fait : 10 envois par IP toutes les 10 minutes, puis réponse 429 ([`server/utils/rate-limit.ts`](../server/utils/rate-limit.ts)).
+  - Reste à vérifier dans Directus : le rôle du jeton du site doit seulement **créer** dans `incident_reports` et `directus_files`, **sans lecture** sur `incident_reports`, qui contient nom, e-mail et téléphone des signalants.
 
 ## Priorité moyenne
 
@@ -48,9 +48,9 @@ Cochez chaque case dans la PR qui traite le point.
   - Problème : `https://blogueurs.bj/contact` renvoie une 404 et `https://blogueurs.bj` une 500 (vérifié le 16/12/2026).
   - À faire : voir avec l'association quelle adresse utiliser (page de contact fonctionnelle, `mailto:`…).
 
-- [ ] **8. Ajouter un lien vers le code source et la licence sur le site** (à faire en priorité depuis le passage à l'AGPL)
+- [x] **8. Ajouter un lien vers le code source et la licence sur le site** (fait le 22/12/2026)
   - L'AGPL-3.0 (article 13) demande qu'une version modifiée utilisée en ligne offre à ses utilisateurs l'accès à son code source. Le Fonds le suggérait déjà (issue AfricTivistes #65).
-  - À faire : dans le pied de page (`app/layouts/default.vue`), à côté de la mention ECTF, ajouter « Code source » → <https://github.com/vie-publique-senegal/election.blogueurs.bj> et « Licence AGPL-3.0 » → `LICENSE` du dépôt.
+  - Fait : dans le pied de page (`app/layouts/default.vue`), sous la mention ECTF, « Code source » → <https://github.com/vie-publique-senegal/election.blogueurs.bj> et « Licence AGPL-3.0 » → `LICENSE` du dépôt.
 
 ## Hors code (coordination)
 
@@ -58,15 +58,14 @@ Cochez chaque case dans la PR qui traite le point.
   - Les deux plateformes, Sénégal et Bénin, sont passées de la GPL-3.0 à l'**AGPL-3.0** : ce dépôt et `vie-publique-senegal/vie-publique.sn`.
   - Le Fonds a été informé (issue [AfricTivistes/election-civic-tech-fund#65](https://github.com/AfricTivistes/election-civic-tech-fund/issues/65)) de la licence, de la mise en public et de la documentation.
 
-- [ ] **10. Publier le guide de réplication central et le référencer**
-  - Le brouillon `docs/modules/elections/replication-guide.md` existe dans le dépôt `vie-publique-senegal/vie-publique.sn`, mais il n'est pas encore poussé.
-  - Corrections à y apporter avant publication :
+- [ ] **10. Corriger le guide de réplication central** (publié et référencé ici ; corrections restantes)
+  - Le [guide](https://github.com/vie-publique-senegal/vie-publique.sn/blob/develop/docs/modules/elections/replication-guide.md) est en ligne depuis le 16/12/2026 dans le dépôt `vie-publique-senegal/vie-publique.sn`.
+  - Corrections à y apporter :
     - § 15 : le dépôt béninois commence le 16/01/2026, et non en mars. Le site a d'abord utilisé le layer Nuxt `vpsn-elections`, puis il est devenu une application autonome le 10/03/2026 ;
     - § 17 : plateforme du Bénin de janvier à mai 2026 ;
     - § 10 : signaler l'état des scripts d'import béninois (point 1) ;
     - § 12 : préciser que le projet dédié a été choisi après l'abandon du layer ;
     - ajouter le lien vers le guide de saisie AB Bénin.
-  - Une fois le guide en ligne : remplacer « publication en cours » par le lien dans le [README](../README.md#documentation) et en tête de [REPLICATION.md](REPLICATION.md).
 
 - [ ] **11. Vérifier l'ancienne instance Directus de test**
   - L'URL d'une instance Directus de test (hôte `sslip.io` avec adresse IP) apparaît dans l'historique Git (commit `b472c24`, retirée au commit `2261b0d`). Ce n'est pas un secret, mais si l'instance tourne encore, il faut la sécuriser ou l'arrêter. Pas de réécriture d'historique nécessaire.
